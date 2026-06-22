@@ -62,14 +62,26 @@ public actor MLXModelDownloader {
         // 2. Descarcă fișier cu fișier, calculând progress cumulativ
         // (downloadedBytes e mutat doar în actor context — safe)
         downloadedBytes = 0
+        // Contorizăm fișierele deja descărcate complet (resume între sesiuni)
         for entry in manifest {
             let target = dir.appendingPathComponent(entry.path)
             if let size = try? FileManager.default.attributesOfItem(atPath: target.path)[.size] as? Int64,
+               size > 0 {
+                downloadedBytes += size
+            }
+        }
+        progress?(min(1.0, Double(downloadedBytes) / Double(max(1, totalBytes))))
+
+        for entry in manifest {
+            let target = dir.appendingPathComponent(entry.path)
+            // Skip dacă fișierul e deja complet (dimensiunea bate)
+            if let size = try? FileManager.default.attributesOfItem(atPath: target.path)[.size] as? Int64,
                size == entry.size {
-                downloadedBytes += entry.size
-                progress?(min(1.0, Double(downloadedBytes) / Double(max(1, totalBytes))))
                 continue
             }
+            // Scădem bytes-ii deja contorizați dacă fișierul era parțial
+            let previousBytes = (try? FileManager.default.attributesOfItem(atPath: target.path)[.size] as? Int64) ?? 0
+            downloadedBytes -= previousBytes
 
             let bytes = try await downloadFile(modelId: modelId, path: entry.path, to: target)
             downloadedBytes += bytes
@@ -168,7 +180,10 @@ public actor MLXModelDownloader {
         return relevant.map { ManifestEntry(path: $0.path, size: $0.size ?? 100_000_000) }
     }
 
-    /// Descarcă un fișier și returnează numărul de bytes scrisi pe disc.
+    /// Descarcă un fișier cu retry (max 4 încercări), resume parțial și streaming pe disc.
+    /// - Streaming: URLSession.bytes → scrie pe disc în buffere de 512 KB în timp real
+    ///   → .part crește pe disc continuu → sizeOnDisk() reflectă progresul la fiecare poll
+    /// - Resume: dacă .part există, trimitem Range: bytes=X- și continuăm append
     private func downloadFile(
         modelId: String,
         path: String,
@@ -177,20 +192,77 @@ public actor MLXModelDownloader {
         guard let url = URL(string: "https://huggingface.co/\(modelId)/resolve/main/\(path)") else {
             throw DownloadError.fileFetchFailed(file: path, status: -1)
         }
-        var req = URLRequest(url: url)
-        req.timeoutInterval = 120
 
-        let (tempURL, resp) = try await URLSession.shared.download(for: req)
-        guard let http = resp as? HTTPURLResponse, http.statusCode == 200 else {
-            let status = (resp as? HTTPURLResponse)?.statusCode ?? -1
-            throw DownloadError.fileFetchFailed(file: path, status: status)
+        let partURL = destination.appendingPathExtension("part")
+        let fm = FileManager.default
+        let maxAttempts = 8   // mai multe șanse pentru WiFi instabil
+        var lastError: Error = DownloadError.fileFetchFailed(file: path, status: -1)
+
+        for attempt in 1...maxAttempts {
+            do {
+                let existingBytes = (try? fm.attributesOfItem(atPath: partURL.path)[.size] as? Int64) ?? 0
+
+                var req = URLRequest(url: url)
+                req.timeoutInterval = 120  // 2 min idle timeout pentru conexiuni lente
+                if existingBytes > 0 {
+                    req.setValue("bytes=\(existingBytes)-", forHTTPHeaderField: "Range")
+                }
+
+                // Streaming cu URLSession.bytes — datele vin în pachete de rețea
+                // și le scriem pe disc pe măsură ce sosesc (nu așteptăm end-of-file).
+                let (asyncBytes, resp) = try await URLSession.shared.bytes(for: req)
+                let statusCode = (resp as? HTTPURLResponse)?.statusCode ?? -1
+
+                // 200 = download nou, 206 = resume reușit
+                guard statusCode == 200 || statusCode == 206 else {
+                    throw DownloadError.fileFetchFailed(file: path, status: statusCode)
+                }
+
+                // Pregătim fișierul .part pentru scriere
+                if !fm.fileExists(atPath: partURL.path) || statusCode == 200 {
+                    fm.createFile(atPath: partURL.path, contents: nil)
+                }
+                let handle = try FileHandle(forWritingTo: partURL)
+                if statusCode == 206 && existingBytes > 0 {
+                    handle.seekToEndOfFile()
+                }
+
+                // Citim stream în buffere de 512 KB → scriere pe disc în timp real
+                let chunkSize = 512 * 1024
+                var buffer = Data(capacity: chunkSize + 1)
+                do {
+                    for try await byte in asyncBytes {
+                        buffer.append(byte)
+                        if buffer.count >= chunkSize {
+                            handle.write(buffer)
+                            buffer.removeAll(keepingCapacity: true)
+                        }
+                    }
+                    if !buffer.isEmpty { handle.write(buffer) }
+                    handle.closeFile()
+                } catch {
+                    handle.closeFile()
+                    throw error
+                }
+
+                // Download complet — redenumim .part → destinație finală
+                try? fm.removeItem(at: destination)
+                try fm.moveItem(at: partURL, to: destination)
+
+                return (try? fm.attributesOfItem(atPath: destination.path)[.size] as? Int64) ?? 0
+
+            } catch {
+                lastError = error
+                if attempt < maxAttempts {
+                    // Backoff: 2, 4, 8, 16, 32, 60, 60, 60s — capped la 60s
+                    let delay = min(60.0, Double(2 << (attempt - 1)))
+                    try? await Task.sleep(for: .seconds(delay))
+                }
+            }
         }
 
-        let fm = FileManager.default
-        try? fm.removeItem(at: destination)
-        try fm.moveItem(at: tempURL, to: destination)
-
-        return (try? fm.attributesOfItem(atPath: destination.path)[.size] as? Int64) ?? 0
+        // Nu ştergem .part — la retry manual utilizatorul reia de unde s-a oprit
+        throw lastError
     }
 
     private func computeFolderSize(at url: URL) -> Int64 {

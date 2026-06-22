@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"/><title>Solomon · Pot să-mi permit?</title>
+<link rel="stylesheet" href="_shared.css"/>
+<style>
+.calc-display{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.08);
+  border-radius:18px;padding:18px;margin-bottom:14px;
+  text-align:center;
+}
+.calc-display .lbl{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.5px;font-weight:500;}
+.calc-display .price{font-size:48px;font-weight:600;color:#fff;letter-spacing:-2px;font-feature-settings:'tnum';margin-top:4px;}
+.calc-display .price .cur{font-size:20px;color:rgba(255,255,255,0.4);margin-left:6px;font-weight:500;}
+.calc-display .ctx{font-size:13px;color:rgba(255,255,255,0.55);margin-top:4px;}
+.verdict-row{padding:14px 16px;display:flex;align-items:center;gap:10px;}
+.verdict-row + .verdict-row{border-top:1px solid rgba(255,255,255,0.04);}
+.v-ic{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.v-ic.ok{background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.25);}
+.v-ic.warn{background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.25);}
+.v-ic.bad{background:rgba(251,113,133,0.15);border:1px solid rgba(251,113,133,0.3);}
+.v-text{flex:1;font-size:13px;color:rgba(255,255,255,0.85);line-height:1.4;}
+.v-text strong{color:#fff;font-weight:600;}
+.v-num{font-size:13px;font-weight:600;color:#fff;font-feature-settings:'tnum';flex-shrink:0;}
+.v-num.mint{color:var(--mint);}
+.v-num.amber{color:var(--amber);}
+.v-num.rose{color:#FB7185;}
+</style>
+</head><body>
+<div class="iphone">
+  <div class="mesh-1"></div><div class="mesh-2"></div><div class="mesh-3"></div><div class="noise"></div>
+  <div class="layer">
+    <div class="statusbar"><span>9:41</span>
+      <span class="ic">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="none"><path d="M1 8h2v2H1zM5 6h2v4H5zM9 4h2v6H9zM13 1h2v9h-2z" fill="#fff"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10" r="1.5" fill="#fff"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="22" height="11" rx="3" stroke="#fff" stroke-opacity="0.4"/><rect x="3" y="3" width="18" height="7" rx="1.5" fill="#fff"/></svg>
+      </span>
+    </div>
+    <div class="scroll">
+      <div class="appbar with-back">
+        <button class="back"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L4 7l5 5"/></svg></button>
+        <div style="flex:1;text-align:center;">
+          <div class="brand">SOLOMON · ASK</div>
+          <div class="h-page">Pot să-mi permit?</div>
+        </div>
+        <div style="width:38px;"></div>
+      </div>
+
+      <div class="field">
+        <label>OBIECTUL</label>
+        <input class="input" placeholder="iPhone 17 Pro 256GB · Apple Store"/>
+      </div>
+      <div class="calc-display">
+        <div class="lbl">PREȚ</div>
+        <div class="price">5.499<span class="cur">RON</span></div>
+        <div class="ctx">o singură plată · Apple Store</div>
+      </div>
+
+      <!-- HERO verdict -->
+      <div class="hero-wrap">
+        <div class="hero-glow amber"></div>
+        <div class="hero amber">
+          <div class="badge amber"><span class="d"></span><span>VERDICT</span></div>
+          <div class="hero-label">SOLOMON SUGEREAZĂ</div>
+          <div style="font-size:24px;font-weight:600;color:#fff;letter-spacing:-0.6px;margin:6px 0 4px;line-height:1.2;">Da, dar amână 6 săptămâni</div>
+          <div style="font-size:13px;color:rgba(255,255,255,0.65);line-height:1.5;margin-bottom:14px;">
+            La ritmul actual de economisire, în <strong style="color:#fff;">6 săpt.</strong> ai 5.499 RON fără să atingi fondul de urgență sau să tai obiective.
+          </div>
+          <div style="display:flex;gap:8px;">
+            <button class="btn-pri amber" style="flex:1;padding:11px;border-radius:12px;font-size:13px;">Setează target 6 săpt.</button>
+            <button class="btn-sec" style="padding:11px 16px;border-radius:12px;font-size:13px;">Acum</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="sect"><h2>ANALIZĂ</h2><span class="meta">3 verificări</span></div>
+      <div class="list">
+        <div class="verdict-row">
+          <div class="v-ic ok"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#34D399" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7l3 3 5-6"/></svg></div>
+          <div class="v-text">Safe to spend acoperă <strong>40%</strong> din preț azi</div>
+          <div class="v-num mint">3.660</div>
+        </div>
+        <div class="verdict-row">
+          <div class="v-ic warn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#FBBF24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4v4M7 10v.5"/><circle cx="7" cy="7" r="6"/></svg></div>
+          <div class="v-text">Ar tăia <strong>67%</strong> din fondul de urgență</div>
+          <div class="v-num amber">−1.839</div>
+        </div>
+        <div class="verdict-row">
+          <div class="v-ic bad"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#FB7185" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1l6 11H1z"/></svg></div>
+          <div class="v-text">Ar amâna obiectivul <strong>MacBook</strong> cu 3 luni</div>
+          <div class="v-num rose">+3 luni</div>
+        </div>
+      </div>
+
+      <!-- Mini-insight -->
+      <div class="insight">
+        <div class="ic"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l3-3 3 5 4-4"/></svg></div>
+        <div class="body">
+          <div class="head"><span class="l">CALEA SĂNĂTOASĂ</span><span class="t">recomandat</span></div>
+          <p>Pune <strong>+916 RON/săptămână</strong> deoparte. În 6 săpt: cumperi fără regrete + fondul rămâne intact.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

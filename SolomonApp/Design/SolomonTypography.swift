@@ -1,80 +1,106 @@
 import SwiftUI
 
-// MARK: - Solomon Design System v2.0 — Typography (Apple HIG aligned)
+// MARK: - Solomon Design System v3.0 — Typography (Space Grotesk)
 //
-// Refactor Faza 27: aliniere la Apple Human Interface Guidelines.
-// Folosim **direct** font styles native iOS (.largeTitle, .title2, .headline,
-// .body, .footnote, etc.) care:
-//   1. Suportă Dynamic Type automat (accessibility)
-//   2. Au scale corect calibrat per platform
-//   3. Adapt automat la light/dark mode
+// Font primar: Space Grotesk (embedded în app bundle)
+// Folosim fontul oficial Google Fonts, varianta variable.
+// iOS expune instanțele lui cu numele PostScript de mai jos.
 //
-// Aliasurile Solomon (.solH1, .solDisplay etc.) sunt mapate la cele native
-// pentru migrare graduală — NU mai introducem custom sizes.
-//
-// Excepție: hero numbers (Safe-to-Spend, payday amount) folosesc system mono
-// la 40-56pt explicit pentru emphasis vizual cheie.
+// Fallback: .system (dacă fontul nu e disponibil)
+// Hero numbers (Safe-to-Spend) folosesc SpaceGrotesk-Bold cu monospaced fallback.
+
+// MARK: - Font helpers
+
+private func spaceGrotesk(_ weight: SpaceGroteskWeight, size: CGFloat) -> Font {
+    .custom(weight.fontName, size: size)
+}
+
+private enum SpaceGroteskWeight {
+    case light, regular, medium, semibold, bold
+    var fontName: String {
+        switch self {
+        case .light:    return "SpaceGrotesk-Light"
+        case .regular:  return "SpaceGrotesk-Light_Regular"
+        case .medium:   return "SpaceGrotesk-Light_Medium"
+        case .semibold: return "SpaceGrotesk-Light_Medium"
+        case .bold:     return "SpaceGrotesk-Light_Bold"
+        }
+    }
+}
+
+// MARK: - Public Font extension
 
 public extension Font {
 
-    // MARK: - HIG native (preferate)
+    // MARK: - Display / Hero (Solomon signature sizes)
 
-    // Toate astea sunt deja built-in: .largeTitle, .title, .title2, .title3,
-    // .headline, .body, .callout, .subheadline, .footnote, .caption, .caption2
+    /// Hero display 56pt Bold — Wow Moment Safe-to-Spend
+    static let solHeroBig: Font = spaceGrotesk(.bold, size: 56)
 
-    // MARK: - Solomon hero numbers (excepție pentru emphasis)
+    /// Hero 42pt Bold — hero amounts (Safe to Spend card)
+    static let solHero: Font = spaceGrotesk(.bold, size: 42)
 
-    /// Hero number eroic (40pt Bold Mono) — Safe to Spend, Payday amount
-    static let solHero: Font = .system(size: 40, weight: .bold, design: .monospaced)
+    /// Display 32pt Bold — screen heroes
+    static let solDisplay: Font = spaceGrotesk(.bold, size: 32)
+    static let solDisplayLG: Font = spaceGrotesk(.bold, size: 36)
+    static let solDisplayXL: Font = spaceGrotesk(.bold, size: 48)
 
-    /// Big hero (56pt Bold Mono) — Wow Moment Safe-to-Spend
-    static let solHeroBig: Font = .system(size: 56, weight: .bold, design: .monospaced)
+    // MARK: - Headings
 
-    /// Mono inline (16pt Medium) — sume în liste/cards
-    static let solMono: Font = .system(.callout, design: .monospaced).weight(.medium)
+    /// H1 — 28pt Bold
+    static let solH1: Font = spaceGrotesk(.bold, size: 28)
+    static let solHeadingXL: Font = spaceGrotesk(.bold, size: 28)
 
-    /// Mono large (20pt Semibold) — sume în card hero
-    static let solMonoLarge: Font = .system(.title3, design: .monospaced).weight(.semibold)
+    /// H2 — 22pt SemiBold
+    static let solH2: Font = spaceGrotesk(.semibold, size: 22)
+    static let solHeadingMD: Font = spaceGrotesk(.semibold, size: 22)
 
-    // MARK: - Aliases legacy (mapate la HIG native pentru migrare graduală)
+    /// H3 — 18pt SemiBold
+    static let solH3: Font = spaceGrotesk(.semibold, size: 18)
+    static let solHeadingSM: Font = spaceGrotesk(.semibold, size: 18)
 
-    static let solDisplay: Font = .system(size: 40, weight: .bold)
-    static let solDisplayLG: Font = .system(size: 40, weight: .bold)
-    static let solDisplayXL: Font = .system(size: 56, weight: .bold)
+    // MARK: - Body / UI
 
-    static let solH1: Font = .title              // 28pt Regular
-    static let solH2: Font = .title2             // 22pt Regular
-    static let solH3: Font = .title3             // 20pt Regular
-    static let solHeadingXL: Font = .title       // 28pt
-    static let solHeadingMD: Font = .title2      // 22pt
-    static let solHeadingSM: Font = .title3      // 20pt
+    /// Headline — 16pt SemiBold (section titles, card labels)
+    static let solHeadline: Font = spaceGrotesk(.semibold, size: 16)
+    static let solBodyBold: Font = spaceGrotesk(.semibold, size: 16)
 
-    static let solHeadline: Font = .headline     // 17pt Semibold
-    static let solBodyBold: Font = .system(.body, weight: .semibold)  // 17pt Semibold
-    static let solBody: Font = .body             // 17pt Regular
-    static let solBodyLG: Font = .body
-    static let solBodyMD: Font = .callout        // 16pt Regular
-    static let solCallout: Font = .callout       // 16pt
-    static let solSubheadline: Font = .subheadline  // 15pt
-    static let solCaption: Font = .footnote      // 13pt Regular
-    static let solFootnote: Font = .footnote     // 13pt
-    static let solMicro: Font = .caption2        // 11pt
+    /// Body — 15pt Regular (chat text, descriptions)
+    static let solBody: Font = spaceGrotesk(.regular, size: 15)
+    static let solBodyLG: Font = spaceGrotesk(.regular, size: 16)
+    static let solBodyMD: Font = spaceGrotesk(.regular, size: 15)
+    static let solCallout: Font = spaceGrotesk(.medium, size: 15)
 
-    /// Mono small (13pt Medium)
-    static let solMonoSM: Font = .system(.footnote, design: .monospaced).weight(.medium)
-    /// Mono medium (16pt Medium) — alias pentru solMono
-    static let solMonoMD: Font = .system(.callout, design: .monospaced).weight(.medium)
-    /// Mono amount inline standard
-    static let solMonoAmount: Font = .system(.callout, design: .monospaced).weight(.medium)
-    /// Mono large inline (20pt)
-    static let solMonoLG: Font = .system(.title3, design: .monospaced).weight(.semibold)
+    /// Subheadline — 14pt Medium
+    static let solSubheadline: Font = spaceGrotesk(.medium, size: 14)
+
+    /// Caption — 12pt Regular
+    static let solCaption: Font = spaceGrotesk(.regular, size: 12)
+    static let solFootnote: Font = spaceGrotesk(.regular, size: 13)
+
+    /// Micro — 11pt Light
+    static let solMicro: Font = spaceGrotesk(.light, size: 11)
+
+    // MARK: - Mono amounts (Space Grotesk cu monospacedDigit)
+
+    /// Mono inline — 16pt Medium (sume în liste/cards)
+    static let solMono: Font = spaceGrotesk(.medium, size: 16)
+    static let solMonoMD: Font = spaceGrotesk(.medium, size: 16)
+    static let solMonoAmount: Font = spaceGrotesk(.medium, size: 16)
+
+    /// Mono large — 20pt SemiBold (sume în card hero)
+    static let solMonoLarge: Font = spaceGrotesk(.semibold, size: 20)
+    static let solMonoLG: Font = spaceGrotesk(.semibold, size: 20)
+
+    /// Mono small — 13pt Medium
+    static let solMonoSM: Font = spaceGrotesk(.medium, size: 13)
 }
 
 // MARK: - View modifier helpers
 
 public extension View {
 
-    /// Aplică stilul de sumă (mono + primary green)
+    /// Aplică stilul de sumă (Space Grotesk Medium + Volt)
     func solMoneyStyle(size: Font = .solMono, color: Color = .solPrimary) -> some View {
         self.font(size).foregroundStyle(color)
     }
@@ -86,15 +112,15 @@ public extension View {
 
     /// Text muted style (alias)
     func solMutedStyle() -> some View {
-        self.font(.body).foregroundStyle(Color.solMuted)
+        self.font(.solBody).foregroundStyle(Color.solMuted)
     }
 
     /// Section header style — uppercase footnote tracked
     func solSectionHeader() -> some View {
         self
-            .font(.footnote)
+            .font(.solMicro)
             .foregroundStyle(.secondary)
             .textCase(.uppercase)
-            .tracking(0.5)
+            .tracking(0.6)
     }
 }

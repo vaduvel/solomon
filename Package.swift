@@ -17,13 +17,12 @@ let package = Package(
         .library(name: "SolomonMoments", targets: ["SolomonMoments"])
     ],
     dependencies: [
-        // Faza 26B: MLXLLM real inference via shareup/mlx-swift-lm
-        // (fork care expune MLXLLM/MLXLMCommon/MLXVLM ca SPM products separate —
-        // Apple oficial nu le publica).
-        .package(url: "https://github.com/shareup/mlx-swift-lm", from: "0.0.14"),
-        // MLXHuggingFace macros expand la cod care folosește HubClient și AutoTokenizer
+        // ml-explore/mlx-swift-lm 3.31.3 — pachet oficial cu suport nativ Gemma 4 text+vision
+        // (PR #180 + #185 merged April 2026 → MLXLLM + MLXVLM + MLXLMCommon + MLXHuggingFace)
+        .package(url: "https://github.com/ml-explore/mlx-swift-lm", from: "3.31.3"),
+        // HuggingFace tokenizer — explicit în 3.x (era tranzitiv în 2.x)
         .package(url: "https://github.com/huggingface/swift-huggingface.git", from: "0.9.0"),
-        .package(url: "https://github.com/huggingface/swift-transformers", exact: "0.1.20")
+        .package(url: "https://github.com/huggingface/swift-transformers", from: "0.1.20")
     ],
     targets: [
         .target(name: "SolomonCore"),
@@ -36,12 +35,13 @@ let package = Package(
                 .product(name: "MLXLLM", package: "mlx-swift-lm"),
                 .product(name: "MLXLMCommon", package: "mlx-swift-lm"),
                 .product(name: "MLXHuggingFace", package: "mlx-swift-lm"),
+                .product(name: "MLXVLM", package: "mlx-swift-lm"),   // vision — Gemma 4 multimodal
                 .product(name: "HuggingFace", package: "swift-huggingface"),
                 .product(name: "Transformers", package: "swift-transformers")
             ],
             swiftSettings: [
-                // Macro-urile mlx-swift-lm 0.0.14 produc cod cu Sendable issues sub
-                // Swift 6 strict concurrency. Folosim modul minimal (warning-uri doar).
+                // HuggingFace + Tokenizers nu sunt complet Sendable în Swift 6.
+                // Folosim .v5 mode pentru SolomonLLM (warning-uri, nu erori).
                 .swiftLanguageMode(.v5)
             ]
         ),

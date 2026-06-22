@@ -63,7 +63,7 @@ struct AnalysisView: View {
                         Spacer(minLength: 32)
                     }
                     .padding(.horizontal, 18)
-                    .padding(.top, SolSpacing.sm)
+                    .padding(.top, SolSpacing.base)
                 }
             }
             .toolbar(.hidden, for: .navigationBar)
@@ -124,12 +124,15 @@ struct AnalysisView: View {
                 barsChart
                     .padding(.top, 6)
 
-                // Bar labels
+                // Bar labels — reale + proiectate (cu →)
+                let displayMonths = vm.forecastMonths.isEmpty ? fallbackBars : vm.forecastMonths
                 HStack {
-                    ForEach(barLabels.indices, id: \.self) { i in
-                        Text(barLabels[i])
-                            .font(.system(size: 10))
-                            .foregroundStyle(Color.white.opacity(0.35))
+                    ForEach(displayMonths) { m in
+                        Text(m.isProjected ? "\(m.label)→" : m.label)
+                            .font(.system(size: 9))
+                            .foregroundStyle(m.isProjected
+                                ? Color.solBlueExact.opacity(0.50)
+                                : Color.white.opacity(0.35))
                             .frame(maxWidth: .infinity)
                     }
                 }
@@ -139,87 +142,94 @@ struct AnalysisView: View {
         }
     }
 
-    /// Bars din 7 săptămâni — folosim `vm.monthlyTrend` extins (sau valori procentuale fallback dacă < 7).
+    /// Bars din forecastMonths — 3 reale + 1 curentă + 3 proiectate (punctate).
     @ViewBuilder
     private var barsChart: some View {
-        let heights = barHeights
-        let activeIdx = activeBarIndex
-        let overIdx = overBarIndex
+        let months = vm.forecastMonths.isEmpty ? fallbackBars : vm.forecastMonths
+        let maxAmt = months.map { $0.amount }.max() ?? 1
 
         HStack(alignment: .bottom, spacing: 6) {
-            ForEach(heights.indices, id: \.self) { i in
-                let pct = heights[i]
-                let state: BarState = {
-                    if i == overIdx { return .over }
-                    if i == activeIdx { return .active }
-                    return .calm
-                }()
-
-                RoundedRectangle(cornerRadius: 6, style: .continuous)
-                    .fill(barFill(state))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 6, style: .continuous)
-                            .stroke(barStroke(state), lineWidth: 1)
-                    )
-                    .shadow(color: state == .active ? Color.solBlueExact.opacity(0.4) : .clear, radius: 12)
-                    .frame(maxWidth: .infinity)
-                    .frame(height: max(20, 120 * pct))
+            ForEach(months) { m in
+                let pct = max(0.15, min(1.0, m.amount / maxAmt))
+                barView(month: m, heightFraction: pct)
             }
         }
         .frame(height: 120)
-    }
 
-    private enum BarState { case calm, active, over }
-
-    private func barFill(_ s: BarState) -> LinearGradient {
-        switch s {
-        case .calm:
-            return LinearGradient(
-                colors: [Color.solBlueExact.opacity(0.40), Color.solBlueExact.opacity(0.10)],
-                startPoint: .top, endPoint: .bottom
-            )
-        case .active:
-            return LinearGradient(
-                colors: [Color.solBlueExact, Color.solBlueExact.opacity(0.30)],
-                startPoint: .top, endPoint: .bottom
-            )
-        case .over:
-            return LinearGradient(
-                colors: [Color.solRoseExact, Color.solRoseExact.opacity(0.20)],
-                startPoint: .top, endPoint: .bottom
-            )
+        // Rândul cu summary proiecții
+        if vm.forecastSummary != nil {
+            forecastSummaryRow
         }
     }
 
-    private func barStroke(_ s: BarState) -> Color {
-        switch s {
-        case .calm:   return Color.solBlueExact.opacity(0.15)
-        case .active: return Color.solBlueExact.opacity(0.30)
-        case .over:   return Color.solRoseExact.opacity(0.30)
+    @ViewBuilder
+    private func barView(month: MonthForecast, heightFraction: Double) -> some View {
+        let color: Color = month.isRisk ? Color.solRoseExact
+            : month.isCurrentMonth ? Color.solBlueExact
+            : month.isProjected ? Color.solBlueExact.opacity(0.35)
+            : Color.solBlueExact.opacity(0.55)
+
+        RoundedRectangle(cornerRadius: 6, style: .continuous)
+            .fill(
+                LinearGradient(
+                    colors: [color, color.opacity(0.15)],
+                    startPoint: .top, endPoint: .bottom
+                )
+            )
+            .overlay(
+                RoundedRectangle(cornerRadius: 6, style: .continuous)
+                    .strokeBorder(
+                        month.isProjected
+                            ? (month.isRisk ? Color.solRoseExact.opacity(0.5) : Color.solBlueExact.opacity(0.25))
+                            : Color.clear,
+                        style: StrokeStyle(lineWidth: 1, dash: month.isProjected ? [4, 3] : [])
+                    )
+            )
+            .shadow(color: month.isCurrentMonth ? Color.solBlueExact.opacity(0.4) : .clear, radius: 10)
+            .frame(maxWidth: .infinity)
+            .frame(height: max(20, 120 * heightFraction))
+            .opacity(month.isProjected && !month.isCurrentMonth ? 0.75 : 1.0)
+    }
+
+    @ViewBuilder
+    private var forecastSummaryRow: some View {
+        if let s = vm.forecastSummary {
+            HStack(spacing: 0) {
+                forecastPill(label: "30 zile", value: s.month1Balance > 0 ? "+\(s.month1Balance) RON" : "—")
+                Spacer(minLength: 4)
+                forecastPill(label: "3 luni", value: s.month3Balance > 0 ? "\(s.month3Balance) RON" : "—")
+                Spacer(minLength: 4)
+                forecastPill(label: "6 luni", value: s.month6GoalPercent > 0 ? "obiectiv \(s.month6GoalPercent)%" : "—")
+            }
+            .padding(.top, 8)
         }
     }
 
-    /// 7 înălțimi normalizate (0...1) din monthlyTrend (rezamplat) sau fallback decorativ.
-    private var barHeights: [Double] {
-        let trend = vm.monthlyTrend
-        let fallback: [Double] = [0.42, 0.58, 0.88, 0.64, 0.72, 0.38, 0.54]
-        guard !trend.isEmpty else { return fallback }
-
-        // Dacă avem măcar valori, le mapăm la 7 sloturi (cu repeat dacă e nevoie)
-        let maxVal = max(trend.map { $0.amount }.max() ?? 1, 1)
-        var out: [Double] = []
-        for i in 0..<7 {
-            let idx = trend.count == 1 ? 0 : Int(round(Double(i) * Double(trend.count - 1) / 6.0))
-            let v = trend[min(idx, trend.count - 1)].amount / maxVal
-            out.append(min(max(v, 0.15), 1.0))
+    @ViewBuilder
+    private func forecastPill(label: String, value: String) -> some View {
+        VStack(spacing: 2) {
+            Text(value)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(Color.white.opacity(0.85))
+                .monospacedDigit()
+            Text(label)
+                .font(.system(size: 9, weight: .medium))
+                .foregroundStyle(Color.white.opacity(0.35))
+                .tracking(0.5)
         }
-        return out
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 5)
+        .background(Color.white.opacity(0.05))
+        .clipShape(RoundedRectangle(cornerRadius: 6, style: .continuous))
     }
 
-    private var activeBarIndex: Int { 4 }
-    private var overBarIndex: Int { 2 }
-
-    private let barLabels: [String] = ["S1", "S2", "S3 ↑", "S4", "S5 ←", "S6", "S7"]
+    private var fallbackBars: [MonthForecast] {
+        let vals: [Double] = [0.42, 0.58, 0.88, 0.64, 0.72, 0.38, 0.54]
+        return vals.enumerated().map { i, v in
+            MonthForecast(label: "—", amount: v, isProjected: i >= 3,
+                          isCurrentMonth: i == 2, goalProgressPercent: 0, isRisk: false)
+        }
+    }
 
     private var heroBigAmount: String {
         let v = vm.currentMonthSpentRON
@@ -232,7 +242,7 @@ struct AnalysisView: View {
 
     private var deltaWithArrow: String {
         guard !vm.deltaPercentText.isEmpty, vm.deltaPercentText != "—" else {
-            return "↑ +12% vs luna trecută"
+            return "fără reper luna trecută"
         }
         let arrow = vm.deltaIsWarning ? "↑" : "↓"
         return "\(arrow) \(vm.deltaPercentText) vs luna trecută"
@@ -253,25 +263,27 @@ struct AnalysisView: View {
 
     @ViewBuilder
     private var insightDetectionCard: some View {
-        SolInsightCard(
-            icon: "exclamationmark.triangle.fill",
-            label: "SOLOMON · DETECȚIE",
-            timestamp: "săpt. 3",
-            accent: .rose
-        ) {
-            VStack(alignment: .leading, spacing: 12) {
-                (Text("Cheltuielile pe ")
-                    + Text("Mâncare livrată").bold()
-                    + Text(" au crescut ")
-                    + Text("+187 RON").foregroundColor(.solRoseExact)
-                    + Text(" săptămâna 3. Pattern: vineri-seară Glovo + sâmbătă Bolt Food."))
-                    .font(.system(size: 13))
-                    .foregroundStyle(Color.white.opacity(0.75))
-                    .lineSpacing(2)
+        if vm.hasDetection {
+            SolInsightCard(
+                icon: "exclamationmark.triangle.fill",
+                label: "SOLOMON · DETECȚIE",
+                timestamp: vm.detectionPeriodLabel,
+                accent: .rose
+            ) {
+                VStack(alignment: .leading, spacing: 12) {
+                    (Text("Cheltuieli pe ")
+                        + Text(vm.detectionCategoryName).bold()
+                        + Text(": ")
+                        + Text(vm.detectionAmountText).foregroundColor(.solRoseExact)
+                        + Text(" — \(vm.detectionBodyText)"))
+                        .font(.system(size: 13))
+                        .foregroundStyle(Color.white.opacity(0.75))
+                        .lineSpacing(2)
 
-                HStack(spacing: 8) {
-                    SolPrimaryButton("Setează limită", accent: .rose) { }
-                    SolSecondaryButton("Vezi tranzacții") { }
+                    HStack(spacing: 8) {
+                        SolPrimaryButton("Setează limită", accent: .rose) { }
+                        SolSecondaryButton("Vezi tranzacții") { }
+                    }
                 }
             }
         }
@@ -282,19 +294,25 @@ struct AnalysisView: View {
         HStack(spacing: 10) {
             SolStatCard(
                 label: "VENIT",
-                name: "Salariu + freelance",
-                value: "8.450 RON",
-                meta: "+450 vs martie",
-                metaAccent: .mint,
+                name: vm.incomeSourceText,
+                value: vm.estimatedIncome > 0
+                    ? "\(formatThousands(vm.estimatedIncome)) RON"
+                    : "—",
+                meta: vm.deltaPercentText == "—" || vm.deltaPercentText.isEmpty
+                    ? "din profil"
+                    : "cheltuit \(vm.deltaPercentText) față de luna trecută",
+                metaAccent: vm.deltaIsWarning ? .rose : .mint,
                 icon: "chart.line.uptrend.xyaxis",
                 iconAccent: .mint
             )
             SolStatCard(
                 label: "RATE ECON.",
                 name: "din venit",
-                value: "31%",
-                meta: "țintă 35%",
-                metaAccent: nil,
+                value: vm.savingsRatePercent > 0
+                    ? "\(vm.savingsRatePercent)%"
+                    : "—",
+                meta: "țintă \(vm.savingsRateTarget)%",
+                metaAccent: vm.savingsRatePercent >= vm.savingsRateTarget ? .mint : nil,
                 icon: "plus",
                 iconAccent: .violet
             )
@@ -461,18 +479,43 @@ final class AnalysisViewModel {
     var deltaPercentText: String = ""
     var savingsText: String = ""
     var deltaIsWarning: Bool = false
+
+    // Venit & rată economisire (reale din profil)
+    var estimatedIncome: Int = 0
+    var incomeSourceText: String = "Salariu estimat"
+    var savingsRatePercent: Int = 0
+    var savingsRateTarget: Int = 20
+
+    // Detecție pattern reală
+    var hasDetection: Bool = false
+    var detectionCategoryName: String = ""
+    var detectionAmountText: String = ""
+    var detectionPeriodLabel: String = ""
+    var detectionBodyText: String = ""
+
+    // Forecast 6 luni
+    var forecastMonths: [MonthForecast] = []
+    var forecastSummary: ForecastSummary? = nil
+
     /// Guard împotriva fetch-urilor concurente (NU împotriva re-fetch — în-flight only).
     private var isLoading: Bool = false
     /// Cache key bazat pe (count, latest date) — invalidează când userul adaugă/șterge tranzacții.
     private var lastSnapshotKey: String = ""
 
     private var transactionRepo: (any TransactionRepository)?
+    private var profileRepo: CoreDataUserProfileRepository?
+    private var goalRepo: CoreDataGoalRepository?
+    private var oblRepo: CoreDataObligationRepository?
     private let patternDetector = PatternDetector()
     private let cashFlowAnalyzer = CashFlowAnalyzer()
+    private let forecastEngine = ForecastEngine()
 
     func configure(persistence: SolomonPersistenceController) {
         let ctx = persistence.container.viewContext
         self.transactionRepo = CoreDataTransactionRepository(context: ctx)
+        self.profileRepo = CoreDataUserProfileRepository(context: ctx)
+        self.goalRepo = CoreDataGoalRepository(context: ctx)
+        self.oblRepo = CoreDataObligationRepository(context: ctx)
     }
 
     func load() async {
@@ -564,6 +607,60 @@ final class AnalysisViewModel {
         } else {
             savingsText = "0 RON"
         }
+
+        // Venit real din profil
+        if let profile = try? profileRepo?.fetchProfile() {
+            let salaryMid = profile.financials.salaryRange.midpointRON
+            let secondary = profile.financials.hasSecondaryIncome
+                ? Int(profile.financials.secondaryIncomeAvg?.amount ?? 0)
+                : 0
+            estimatedIncome = salaryMid + secondary
+            incomeSourceText = secondary > 0 ? "Salariu + freelance" : "Salariu estimat"
+        }
+
+        // Rată economisire reală
+        if estimatedIncome > 0 {
+            let spent = min(currentMonthSpentRON, estimatedIncome)
+            savingsRatePercent = max(0, Int(((Double(estimatedIncome) - Double(spent)) / Double(estimatedIncome)) * 100))
+        }
+
+        // Detecție pattern reală — primul frequency spike sau weekend spike
+        if let spike = report.frequencySpikes.first {
+            hasDetection = true
+            detectionCategoryName = spike.category.displayNameRO
+            detectionAmountText = "+\(spike.amountLast7Days.amount) RON"
+            detectionPeriodLabel = "7 zile"
+            let merchant = spike.merchantDominant.map { " (\($0))" } ?? ""
+            detectionBodyText = "\(spike.countLast7Days) tranzacții\(merchant) în ultimele 7 zile. Proiecție lunară: ~\(spike.monthlyProjection.amount) RON."
+        } else if report.weekendSpike.isSignificant {
+            hasDetection = true
+            let r = String(format: "%.1f", report.weekendSpike.ratio)
+            detectionCategoryName = "Weekend"
+            detectionAmountText = "\(r)x"
+            detectionPeriodLabel = "weekend vs weekday"
+            detectionBodyText = "Cheltuiești \(r)x mai mult în weekend față de zilele de lucru. Weekend avg: \(report.weekendSpike.weekendAvgPerDay.amount) RON/zi vs \(report.weekendSpike.weekdayAvgPerDay.amount) RON/zi în săptămână."
+        } else {
+            hasDetection = false
+        }
+
+        // Forecast 6 luni
+        let activeGoals = (try? goalRepo?.fetchAll())?.filter { $0.amountSaved.amount < $0.amountTarget.amount } ?? []
+        let obligations = (try? oblRepo?.fetchAll()) ?? []
+        let historicalData = monthlyTrend.map { (label: $0.label, amount: $0.amount) }
+
+        // Spending mediu lunar din ultimele 3 luni
+        let avgMonthlySpending = monthlyTrend.isEmpty ? 0
+            : Int(monthlyTrend.map { $0.amount }.reduce(0, +) / Double(monthlyTrend.count))
+
+        let (months, summary) = forecastEngine.forecast(
+            monthlyIncomeEstimate: estimatedIncome,
+            monthlySpendingAvg: avgMonthlySpending,
+            obligations: obligations,
+            goals: activeGoals,
+            historicalMonths: historicalData
+        )
+        forecastMonths = months
+        forecastSummary = summary
     }
 
     // MARK: - Helpers

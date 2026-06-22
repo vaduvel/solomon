@@ -1,0 +1,699 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<title>Solomon — TodayView (iOS 26 Liquid Glass)</title>
+<meta name="viewport" content="width=1200, initial-scale=1" />
+<style>
+  :root {
+    /* Replicăm token-urile Solomon (semantic dark, iOS 26) */
+    --sol-canvas: #0a0b0d;       /* systemGroupedBackground dark */
+    --sol-card: rgba(28,28,30,0.72);
+    --sol-fg: #ffffff;
+    --sol-muted: rgba(235,235,245,0.60);
+    --sol-muted-2: rgba(235,235,245,0.30);
+    --sol-mint: #00E5A0;          /* brand */
+    --sol-cyan: #5AC8FA;
+    --sol-warning: #FF9F0A;
+    --sol-danger: #FF453A;
+    --sol-separator: rgba(84,84,88,0.65);
+
+    /* SolSpacing */
+    --sp-xs: 4px; --sp-sm: 8px; --sp-md: 12px; --sp-base: 16px;
+    --sp-lg: 20px; --sp-xl: 24px; --sp-xxl: 32px; --sp-xxxl: 40px;
+    --sp-h: 48px; --sp-hh: 64px;
+
+    /* SolRadius */
+    --r-sm: 8px; --r-md: 10px; --r-lg: 12px; --r-xl: 16px; --r-xxl: 28px;
+  }
+
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #16181c;
+    font-family: -apple-system, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    color: var(--sol-fg);
+    min-height: 100vh;
+  }
+
+  .stage {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px;
+    background:
+      radial-gradient(circle at 30% 20%, rgba(0,229,160,0.06), transparent 40%),
+      radial-gradient(circle at 70% 80%, rgba(90,200,250,0.05), transparent 40%),
+      #16181c;
+  }
+
+  /* iPhone 17 Pro frame */
+  .device {
+    width: 402px; height: 874px;
+    border-radius: 56px;
+    background: #1a1a1c;
+    padding: 12px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.05),
+      0 30px 80px rgba(0,0,0,0.6),
+      0 8px 24px rgba(0,0,0,0.4);
+    position: relative;
+  }
+  .device .screen {
+    width: 100%; height: 100%;
+    border-radius: 46px;
+    background: var(--sol-canvas);
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+  }
+
+  /* Dynamic Island */
+  .island {
+    position: absolute; top: 12px; left: 50%;
+    transform: translateX(-50%);
+    width: 124px; height: 36px;
+    background: #000;
+    border-radius: 22px;
+    z-index: 30;
+  }
+
+  /* Ambient mesh backdrop — teal top-left, blue bottom-right, deep mid */
+  .ambient {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(80% 60% at 0% 0%,    rgba(0,229,160,0.28), transparent 55%),
+      radial-gradient(70% 55% at 100% 100%,rgba(40,140,255,0.22), transparent 55%),
+      radial-gradient(40% 35% at 50% 50%,  rgba(5,8,12,0.95), transparent 70%),
+      var(--sol-canvas);
+    animation: pulse 9s ease-in-out infinite alternate;
+  }
+  @keyframes pulse {
+    0%   { filter: brightness(0.92) saturate(1.0); }
+    100% { filter: brightness(1.10) saturate(1.15); }
+  }
+  .grain {
+    position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 3px 3px;
+    pointer-events: none;
+    mix-blend-mode: overlay;
+    opacity: 0.6;
+  }
+
+  /* Status bar */
+  .statusbar {
+    position: relative; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 32px 8px;
+    font-size: 17px; font-weight: 600;
+  }
+  .statusbar .icons { display: flex; gap: 6px; align-items: center; }
+  .bars { width: 19px; height: 12px; }
+
+  /* Nav title */
+  .navtitle {
+    position: relative; z-index: 5;
+    padding: var(--sp-sm) var(--sp-lg) var(--sp-base);
+  }
+  .navtitle h1 {
+    margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em;
+  }
+
+  .navrow {
+    position: relative; z-index: 25;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--sp-sm) var(--sp-base) var(--sp-base);
+  }
+  .navrow h1 {
+    margin: 0; font-size: 34px; font-weight: 700; letter-spacing: -0.02em;
+    padding-left: var(--sp-xs);
+  }
+  .navrow .actions { display: flex; gap: var(--sp-sm); }
+  /* Toolbar buttons — glass cu border subtil. Bell are accent mint. */
+  .tb-btn {
+    position: relative;
+    width: 38px; height: 38px; border-radius: 9999px;
+    background: rgba(255,255,255,0.06);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    display: flex; align-items: center; justify-content: center;
+    border: 0.5px solid rgba(255,255,255,0.12);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.10) inset,
+      0 4px 12px rgba(0,0,0,0.20);
+  }
+  .tb-btn.alert {
+    border-color: rgba(0,229,160,0.45);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.10) inset,
+      0 0 0 0.5px rgba(0,229,160,0.20),
+      0 4px 16px rgba(0,229,160,0.18);
+  }
+  .tb-btn .badge-dot {
+    position: absolute; top: 6px; right: 6px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--sol-mint);
+    box-shadow: 0 0 10px var(--sol-mint), 0 0 0 2px var(--sol-canvas);
+  }
+
+  /* Scroll body */
+  .scroll {
+    position: relative; z-index: 5;
+    height: calc(100% - 95px);
+    overflow-y: auto;
+    padding-bottom: var(--sp-hh);
+  }
+  .scroll::-webkit-scrollbar { display: none; }
+
+  .stack { display: flex; flex-direction: column; gap: var(--sp-xl); }
+
+  /* Greeting */
+  .greeting {
+    padding: 0 var(--sp-lg);
+    display: flex; flex-direction: column; gap: var(--sp-xs);
+  }
+  .greeting .hello {
+    font-size: 15px; color: var(--sol-muted); font-weight: 400;
+  }
+  .greeting .name {
+    font-size: 34px; font-weight: 700; letter-spacing: -0.02em;
+    line-height: 1.1;
+  }
+
+  /* Hero glass card — Apple Wallet 2026 vibe */
+  .hero-wrap { padding: 0 var(--sp-lg); position: relative; }
+  .hero {
+    position: relative;
+    border-radius: var(--r-xxl);
+    background:
+      linear-gradient(180deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.02) 100%);
+    backdrop-filter: blur(50px) saturate(200%);
+    -webkit-backdrop-filter: blur(50px) saturate(200%);
+    padding: var(--sp-xxl) var(--sp-lg);
+    overflow: hidden;
+    border: 0.5px solid rgba(255,255,255,0.30);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.12) inset,
+      0 -1px 0 rgba(255,255,255,0.04) inset,
+      0 12px 40px rgba(0,0,0,0.35),
+      0 0 0 0.5px rgba(0,229,160,0.18);
+  }
+  .hero::before {
+    content: ""; position: absolute; inset: 0;
+    border-radius: var(--r-xxl); padding: 0.5px;
+    background: linear-gradient(135deg,
+      rgba(0,229,160,0.55),
+      rgba(90,200,250,0.30) 40%,
+      rgba(255,255,255,0.10) 100%);
+    -webkit-mask:
+      linear-gradient(#000 0 0) content-box,
+      linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+            mask-composite: exclude;
+    pointer-events: none;
+  }
+  .hero .ring {
+    position: absolute;
+    width: 380px; height: 380px;
+    left: 50%; top: 50%;
+    transform: translate(-50%, -50%);
+    border-radius: 50%;
+    background: conic-gradient(
+      from 0deg,
+      rgba(0,229,160,0.22),
+      rgba(90,200,250,0.18),
+      rgba(0,229,160,0.10),
+      rgba(90,200,250,0.22),
+      rgba(0,229,160,0.22)
+    );
+    filter: blur(48px);
+    animation: spin 16s linear infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+  @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+  .hero-inner { position: relative; z-index: 1; display: flex; flex-direction: column; gap: var(--sp-md); align-items: center; text-align: center; }
+  .hero-label {
+    display: inline-flex; align-items: center; gap: var(--sp-xs);
+    font-size: 13px; font-weight: 600; color: var(--sol-muted);
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .hero-label svg { color: var(--sol-mint); }
+  /* Hero amount — display style cu glow + compressed width */
+  .hero-amount-wrap {
+    position: relative;
+    display: flex; align-items: baseline; justify-content: center;
+    gap: var(--sp-sm);
+  }
+  .hero-amount-wrap::before {
+    content: ""; position: absolute;
+    inset: -10% -10%;
+    background: radial-gradient(ellipse at center, rgba(0,229,160,0.35), transparent 60%);
+    filter: blur(24px);
+    z-index: -1;
+    pointer-events: none;
+  }
+  .hero-amount {
+    font-family: -apple-system, "SF Pro Display", system-ui;
+    font-size: 64px; font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1.0;
+    font-stretch: 75%; /* .compressed */
+    background: linear-gradient(135deg, #FFFFFF 0%, var(--sol-mint) 50%, var(--sol-cyan) 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 40px rgba(0,229,160,0.25);
+  }
+  .hero-amount-currency {
+    font-family: -apple-system, "SF Pro Display", system-ui;
+    font-size: 22px; font-weight: 600;
+    color: var(--sol-mint);
+    opacity: 0.85;
+    letter-spacing: 0.02em;
+  }
+  .hero-perday {
+    font-size: 13px; color: var(--sol-muted);
+  }
+
+  /* CTA */
+  .cta-wrap { padding: 0 var(--sp-lg); }
+  .cta {
+    display: flex; align-items: center; gap: var(--sp-md);
+    padding: var(--sp-base) var(--sp-base);
+    min-height: var(--sp-hh);
+    border-radius: var(--r-xl);
+    background: linear-gradient(135deg, #00E5A0 0%, #1FB8FF 100%);
+    color: var(--sol-canvas);
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.20) inset,
+      0 8px 24px rgba(0,229,160,0.25);
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  .cta:active { transform: scale(0.98); }
+  .cta .icon-bubble {
+    width: 48px; height: 48px; border-radius: 50%;
+    background: rgba(255,255,255,0.18);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cta .text { display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .cta .text .title { font-size: 17px; font-weight: 600; }
+  .cta .text .sub { font-size: 13px; opacity: 0.78; }
+  .cta .arrow { font-size: 16px; font-weight: 800; }
+
+  /* Tight banner */
+  .tight {
+    margin: 0 var(--sp-lg);
+    padding: var(--sp-md) var(--sp-base);
+    display: flex; align-items: center; gap: var(--sp-sm);
+    border-radius: var(--r-lg);
+    background: rgba(255,159,10,0.12);
+    border: 1px solid rgba(255,159,10,0.30);
+    color: var(--sol-warning);
+    font-size: 13px; font-weight: 500;
+  }
+  .tight svg { animation: pulse-svg 2s ease-in-out infinite; }
+  @keyframes pulse-svg { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+
+  /* Section header — semibold + sparkle accent mint */
+  .section-header {
+    display: flex; align-items: center; gap: var(--sp-sm);
+    padding: 0 var(--sp-lg);
+    font-size: 12px; color: rgba(235,235,245,0.72); font-weight: 600;
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .section-header .sparkle {
+    color: var(--sol-mint);
+    font-size: 14px;
+    text-shadow: 0 0 8px rgba(0,229,160,0.6);
+  }
+  .section-header.mint { color: var(--sol-fg); font-weight: 600; }
+
+  /* Moment card */
+  .moment-wrap { padding: 0 var(--sp-lg); }
+  .moment {
+    border-radius: var(--r-xl);
+    background: rgba(28,28,30,0.55);
+    backdrop-filter: blur(30px) saturate(180%);
+    -webkit-backdrop-filter: blur(30px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: var(--sp-xl);
+    display: flex; flex-direction: column; gap: var(--sp-md);
+    box-shadow: 0 4px 16px rgba(0,0,0,0.2);
+  }
+  .moment .head { display: flex; align-items: center; gap: var(--sp-sm); }
+  .moment .icon-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(0,229,160,0.18);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--sol-mint); flex-shrink: 0;
+  }
+  .moment .titles { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .moment .titles .t { font-size: 20px; font-weight: 600; letter-spacing: -0.01em; }
+  .moment .titles .s { font-size: 13px; color: var(--sol-muted); }
+  .moment .badge {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.08em;
+    padding: 4px 10px; border-radius: 9999px;
+    background: rgba(0,229,160,0.16); color: var(--sol-mint);
+    text-transform: uppercase;
+  }
+  .moment hr {
+    border: 0; border-top: 1px solid var(--sol-separator);
+    margin: 0; opacity: 0.5;
+  }
+  .moment .body {
+    font-size: 16px; line-height: 1.5; color: var(--sol-fg);
+  }
+  .moment .footer {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 13px; color: var(--sol-muted);
+  }
+  .moment .footer .more { color: var(--sol-mint); font-weight: 500; }
+
+  /* History cards */
+  .history-rail {
+    display: flex; gap: var(--sp-md);
+    padding: var(--sp-xs) var(--sp-lg) var(--sp-md);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+  }
+  .history-rail::-webkit-scrollbar { display: none; }
+  .history-card {
+    flex: 0 0 224px;
+    height: 160px;
+    border-radius: var(--r-lg);
+    background: rgba(28,28,30,0.55);
+    backdrop-filter: blur(20px) saturate(180%);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255,255,255,0.06);
+    padding: var(--sp-base);
+    display: flex; flex-direction: column; gap: var(--sp-sm);
+    scroll-snap-align: start;
+  }
+  .history-card.warn { border-color: rgba(255,159,10,0.20); }
+  .history-card.danger { border-color: rgba(255,69,58,0.20); }
+  .history-card .head {
+    display: flex; align-items: center; gap: var(--sp-sm);
+  }
+  .history-card .ic {
+    width: 24px; height: 24px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,229,160,0.18); color: var(--sol-mint);
+  }
+  .history-card.warn .ic { background: rgba(255,159,10,0.18); color: var(--sol-warning); }
+  .history-card.danger .ic { background: rgba(255,69,58,0.18); color: var(--sol-danger); }
+  .history-card .when {
+    font-size: 11px; font-weight: 600; color: var(--sol-muted);
+    text-transform: uppercase; letter-spacing: 0.05em;
+  }
+  .history-card .htitle {
+    font-size: 15px; font-weight: 600; line-height: 1.2;
+    overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  }
+  .history-card .hbody {
+    font-size: 13px; color: var(--sol-muted); line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Right panel — code reference */
+  .layout {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 32px; align-items: center;
+    max-width: 1500px;
+    width: 100%;
+  }
+  .notes {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px; line-height: 1.6;
+    max-width: 320px;
+  }
+  .notes h2 {
+    color: #fff; font-size: 18px; font-weight: 600;
+    margin: 0 0 12px;
+  }
+  .notes h3 {
+    color: var(--sol-mint); font-size: 12px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.08em;
+    margin: 20px 0 6px;
+  }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .notes li { margin-bottom: 4px; }
+  .notes code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    background: rgba(255,255,255,0.06);
+    padding: 1px 5px; border-radius: 4px;
+    color: var(--sol-cyan); font-size: 12px;
+  }
+  .notes-right { text-align: left; }
+
+  /* Side title */
+  .side-title {
+    color: rgba(255,255,255,0.4);
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 0.15em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="layout">
+
+    <div class="notes">
+      <div class="side-title">Solomon · Tab 1</div>
+      <h2>TodayView — iOS 26 Liquid Glass</h2>
+      <p>Hero copilot financiar. Tot ce vede user-ul "today": ce poate cheltui, ce sugerează Solomon, alerte critice.</p>
+
+      <h3>Materiale</h3>
+      <ul>
+        <li><code>.ultraThinMaterial</code> pe hero</li>
+        <li><code>.regularMaterial</code> pe MomentCard + history</li>
+        <li>MeshGradient ambient cu pulse 8s</li>
+        <li>AngularGradient ring în spatele hero</li>
+      </ul>
+
+      <h3>Tipografie</h3>
+      <ul>
+        <li><code>.largeTitle.bold</code> nume user</li>
+        <li><code>.solHeroBig</code> 56pt mono — Safe to Spend</li>
+        <li><code>.secondary</code> meta</li>
+      </ul>
+
+      <h3>SF Symbols 6</h3>
+      <ul>
+        <li><code>shield.lefthalf.filled</code> .pulse</li>
+        <li><code>sparkle.magnifyingglass</code> hero CTA</li>
+        <li><code>variableColor.iterative</code> loading</li>
+      </ul>
+    </div>
+
+    <div class="device">
+      <div class="screen">
+        <div class="ambient"></div>
+        <div class="grain"></div>
+        <div class="island"></div>
+
+        <div class="statusbar">
+          <span>9:41</span>
+          <div class="icons">
+            <svg class="bars" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="0.7" fill="#fff"/><rect x="4.8" y="5" width="3.2" height="7" rx="0.7" fill="#fff"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx="0.7" fill="#fff"/><rect x="14.4" y="0" width="3.2" height="12" rx="0.7" fill="#fff"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z" fill="#fff"/><path d="M8.5 6.8C9.9 6.8 11.1 7.3 12 8.2L13.1 7.1C11.8 5.9 10.2 5.1 8.5 5.1C6.8 5.1 5.2 5.9 3.9 7.1L5 8.2C5.9 7.3 7.1 6.8 8.5 6.8Z" fill="#fff"/><circle cx="8.5" cy="10.5" r="1.5" fill="#fff"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" stroke="#fff" stroke-opacity="0.35" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/></svg>
+          </div>
+        </div>
+
+        <div class="navrow">
+          <h1>Solomon</h1>
+          <div class="actions">
+            <button class="tb-btn" aria-label="Adaugă">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="tb-btn alert" aria-label="Alerte">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="#00E5A0"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.91V4a1 1 0 1 0-2 0v1.09A6 6 0 0 0 6 11v5l-2 2v1h16v-1z"/></svg>
+              <span class="badge-dot"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scroll">
+          <div class="stack">
+
+            <!-- Greeting -->
+            <div class="greeting">
+              <span class="hello">Bună dimineața</span>
+              <span class="name">Andrei</span>
+            </div>
+
+            <!-- Hero -->
+            <div class="hero-wrap">
+              <div class="hero">
+                <div class="ring"></div>
+                <div class="hero-inner">
+                  <span class="hero-label">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z"/></svg>
+                    Safe to Spend
+                  </span>
+                  <span class="hero-amount-wrap">
+                    <span class="hero-amount">2.847</span>
+                    <span class="hero-amount-currency">RON</span>
+                  </span>
+                  <span class="hero-perday">≈ 158 RON/zi · 18 zile rămase</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-wrap">
+              <div class="cta">
+                <div class="icon-bubble">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/><path d="M11 8v.01M11 11v3"/></svg>
+                </div>
+                <div class="text">
+                  <span class="title">Pot să-mi permit?</span>
+                  <span class="sub">Întreabă Solomon înainte să cumperi</span>
+                </div>
+                <span class="arrow">↗</span>
+              </div>
+            </div>
+
+            <!-- Tight banner -->
+            <div class="tight">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 21h22L12 2zm0 6 7.5 13h-15L12 8zm-1 4v4h2v-4h-2zm0 5v2h2v-2h-2z"/></svg>
+              <span>Buget strâns — atenție la cheltuielile mici</span>
+            </div>
+
+            <!-- Solomon insight -->
+            <div>
+              <div class="section-header mint">
+                <span class="sparkle">✦</span>
+                Solomon spune
+              </div>
+
+              <div class="moment-wrap" style="margin-top: var(--sp-sm);">
+                <div class="moment">
+                  <div class="head">
+                    <div class="icon-circle">
+                      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M9 11h-2v6h2v-6zm4 0h-2v6h2v-6zm5-7h-3.5l-1-1h-5l-1 1H4v2h14V4zm-1 3H7v12c0 1.1.9 2 2 2h6c1.1 0 2-.9 2-2V7z" opacity="0.2"/><path d="M19 4h-3.5l-1-1h-5l-1 1H5v2h14V4zM6 19a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V7H6v12zm2-10h8v10H8V9z"/></svg>
+                    </div>
+                    <div class="titles">
+                      <span class="t">Audit abonamente</span>
+                      <span class="s">Lunar — verificare automată</span>
+                    </div>
+                    <span class="badge">−104 lei</span>
+                  </div>
+                  <hr/>
+                  <div class="body">
+                    Am găsit 3 abonamente pe care nu le-ai folosit luna asta: <b>Netflix</b>, <b>HBO Max</b> și <b>Spotify</b>. Împreună fac 104 RON/lună — adică 1.248 RON pe an. Le anulăm pe cele neactive?
+                  </div>
+                  <div class="footer">
+                    <span>acum 12 min</span>
+                    <span class="more">Citește tot</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- History -->
+            <div>
+              <div class="section-header">
+                <span class="sparkle" style="color: rgba(235,235,245,0.50); text-shadow: none;">○</span>
+                Istoric
+              </div>
+
+              <div class="history-rail">
+                <div class="history-card">
+                  <div class="head">
+                    <div class="ic">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M21 7H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm-9 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                    </div>
+                    <span class="when">acum 3h</span>
+                  </div>
+                  <span class="htitle">Salariul a intrat 🎉</span>
+                  <span class="hbody">Banii au ajuns! Ai 5.200 RON intrați. Am rezervat 1.500 RON pentru obligații fixe — rămâi cu 3.660 RON liberi.</span>
+                </div>
+
+                <div class="history-card warn">
+                  <div class="head">
+                    <div class="ic">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-7 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm0-6.5L10 13l2 2 3.5-3.5L14 10l-2 1.5z"/></svg>
+                    </div>
+                    <span class="when">ieri</span>
+                  </div>
+                  <span class="htitle">Plată care urmează</span>
+                  <span class="hbody">Pe 1 mai ai rata Credius — 540 RON. Ai banii pregătiți. Verifică să nu te prindă fără.</span>
+                </div>
+
+                <div class="history-card danger">
+                  <div class="head">
+                    <div class="ic">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 16h-2v-2h2v2zm0-4h-2v-6h2v6z"/></svg>
+                    </div>
+                    <span class="when">2 zile</span>
+                  </div>
+                  <span class="htitle">Atenție — presiune</span>
+                  <span class="hbody">Soldul scade 4 luni la rând. Obligațiile depășesc venitul cu 380 RON/lună. CSALB poate ajuta cu renegocierea.</span>
+                </div>
+
+                <div class="history-card">
+                  <div class="head">
+                    <div class="ic">
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor"><path d="M3 17h2v-7H3v7zm4 0h2V7H7v10zm4 0h2v-4h-2v4zm4 0h2V4h-2v13zm4 0h2v-9h-2v9z"/></svg>
+                    </div>
+                    <span class="when">duminică</span>
+                  </div>
+                  <span class="htitle">Săptămâna ta</span>
+                  <span class="hbody">Ai cheltuit 412 RON săptămâna asta — sub media de 480. Cea mai mare ieșire: Mega Image, 156 RON.</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes notes-right">
+      <div class="side-title">Layout · iPhone 17 Pro</div>
+      <h2>Spacing tokens</h2>
+      <p>Niciun pixel hardcoded — totul prin <code>SolSpacing.*</code> / <code>SolRadius.*</code>.</p>
+
+      <h3>Hero</h3>
+      <ul>
+        <li>radius <code>SolRadius.xxl</code> (28pt)</li>
+        <li>vertical <code>SolSpacing.xxl</code> (32pt)</li>
+        <li>border gradient mint→cyan→separator</li>
+        <li>conic ring blur 32pt în spate</li>
+      </ul>
+
+      <h3>CTA "Pot?"</h3>
+      <ul>
+        <li>min-height <code>SolSpacing.hh</code> (64pt)</li>
+        <li><code>LinearGradient.solPrimaryCTA</code></li>
+        <li>icon bubble 48×48 cu glass inner</li>
+      </ul>
+
+      <h3>History rail</h3>
+      <ul>
+        <li>card 224×160 (din tokens × multipli)</li>
+        <li>border tinted după <code>moment.accentColor</code></li>
+        <li>scroll-snap horizontal</li>
+      </ul>
+
+      <h3>Animații</h3>
+      <ul>
+        <li>ambient pulse 8s alternate</li>
+        <li>conic spin 16s linear</li>
+        <li>hero scale-in 0.7s spring</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

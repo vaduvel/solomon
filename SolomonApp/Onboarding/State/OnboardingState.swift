@@ -110,6 +110,20 @@ final class OnboardingState {
     var firstGoalTargetText: String = ""
     var firstGoalDeadline: Date = Calendar.current.date(byAdding: .month, value: 6, to: Date()) ?? Date()
 
+    func declaredGoal() -> Goal? {
+        guard let targetRON = Int(firstGoalTargetText.trimmingCharacters(in: .whitespacesAndNewlines)),
+              targetRON > 0 else { return nil }
+
+        let destination = firstGoalDestination.trimmingCharacters(in: .whitespacesAndNewlines)
+        return Goal(
+            kind: firstGoalKind,
+            destination: destination.isEmpty ? nil : destination,
+            amountTarget: Money(targetRON),
+            amountSaved: Money(0),
+            deadline: firstGoalDeadline
+        )
+    }
+
     // MARK: - Ecran 7 — Permisiuni
 
     var gmailConnected: Bool = false
@@ -212,11 +226,15 @@ final class OnboardingState {
                 )
             }
 
-        // ATOMIC: profile + consent + obligations într-o singură tranzacție
+        // Goal declarat în ecranul 6 (opțional — doar dacă suma e validă)
+        let goals = [declaredGoal()].compactMap { $0 }
+
+        // ATOMIC: profile + consent + obligations + goals într-o singură tranzacție
         try onboardingPersistence.persistOnboardingFinal(
             profile: profile,
             consent: consent,
-            obligations: obligations
+            obligations: obligations,
+            goals: goals
         )
 
         // Doar după succes: persistăm metadata în UserDefaults și marcăm complete

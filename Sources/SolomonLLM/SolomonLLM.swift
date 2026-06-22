@@ -13,6 +13,20 @@ import SolomonCore
 /// - `MockLLMProvider` din SolomonMoments — pentru teste unitare
 public protocol LLMProvider: Sendable {
     func generate(systemPrompt: String, userContext: String, maxWords: Int) async throws -> String
+    func generate(systemPrompt: String, userContext: String, maxWords: Int, imageData: Data?) async throws -> String
+}
+
+public extension LLMProvider {
+    /// Default implementation — ignoră imaginea, apelează varianta text-only.
+    /// MLXLLMProvider suprascrie această metodă pentru inferență VLM reală.
+    func generate(
+        systemPrompt: String,
+        userContext: String,
+        maxWords: Int,
+        imageData: Data?
+    ) async throws -> String {
+        try await generate(systemPrompt: systemPrompt, userContext: userContext, maxWords: maxWords)
+    }
 }
 
 // MARK: - LLM errors

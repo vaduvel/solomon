@@ -1,0 +1,762 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8" />
+<title>Solomon — TodayView v2 (Premium 2026)</title>
+<meta name="viewport" content="width=1200, initial-scale=1" />
+<style>
+  :root {
+    --sol-canvas: #06080a;
+    --sol-fg: #ffffff;
+    --sol-muted: rgba(235,235,245,0.62);
+    --sol-muted-2: rgba(235,235,245,0.32);
+    --sol-mint: #00E5A0;
+    --sol-mint-deep: #00B884;
+    --sol-cyan: #5AC8FA;
+    --sol-warning: #FFB340;
+    --sol-danger: #FF5C55;
+    --sol-separator: rgba(120,120,128,0.30);
+    --sol-card-bg: rgba(20,24,28,0.62);
+    --sol-card-border: rgba(0,229,160,0.18);
+
+    --sp-xs: 4px; --sp-sm: 8px; --sp-md: 12px; --sp-base: 16px;
+    --sp-lg: 20px; --sp-xl: 24px; --sp-xxl: 32px; --sp-xxxl: 40px;
+    --sp-h: 48px; --sp-hh: 64px;
+
+    --r-sm: 8px; --r-md: 10px; --r-lg: 12px; --r-xl: 16px; --r-xxl: 28px;
+  }
+
+  * { box-sizing: border-box; -webkit-font-smoothing: antialiased; }
+  html, body {
+    margin: 0; padding: 0;
+    background: #0a0c10;
+    font-family: -apple-system, "SF Pro Text", "SF Pro Display", system-ui, sans-serif;
+    color: var(--sol-fg);
+    min-height: 100vh;
+  }
+
+  .stage {
+    min-height: 100vh;
+    display: flex; align-items: center; justify-content: center;
+    padding: 40px;
+    background:
+      radial-gradient(circle at 25% 15%, rgba(0,229,160,0.06), transparent 45%),
+      radial-gradient(circle at 80% 85%, rgba(90,200,250,0.05), transparent 45%),
+      #0a0c10;
+  }
+
+  .device {
+    width: 402px; height: 874px;
+    border-radius: 56px;
+    background: #16191e;
+    padding: 12px;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.05),
+      0 30px 80px rgba(0,0,0,0.7),
+      0 8px 24px rgba(0,0,0,0.5);
+    position: relative;
+  }
+  .device .screen {
+    width: 100%; height: 100%;
+    border-radius: 46px;
+    background: var(--sol-canvas);
+    overflow: hidden;
+    position: relative;
+    isolation: isolate;
+  }
+
+  .island {
+    position: absolute; top: 12px; left: 50%;
+    transform: translateX(-50%);
+    width: 124px; height: 36px;
+    background: #000;
+    border-radius: 22px;
+    z-index: 30;
+  }
+
+  /* Ambient — teal top-left, deep blue bottom-right */
+  .ambient {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(75% 55% at 0% 0%,    rgba(0,229,160,0.32), transparent 55%),
+      radial-gradient(70% 50% at 100% 100%,rgba(40,140,255,0.20), transparent 55%),
+      radial-gradient(45% 35% at 60% 45%,  rgba(2,4,6,0.85), transparent 65%),
+      var(--sol-canvas);
+    animation: pulse 9s ease-in-out infinite alternate;
+  }
+  @keyframes pulse {
+    0%   { filter: brightness(0.92) saturate(1.0); }
+    100% { filter: brightness(1.10) saturate(1.18); }
+  }
+
+  /* Status bar */
+  .statusbar {
+    position: relative; z-index: 20;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 18px 32px 8px;
+    font-size: 17px; font-weight: 600;
+  }
+  .statusbar .icons { display: flex; gap: 6px; align-items: center; }
+
+  .navrow {
+    position: relative; z-index: 25;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--sp-sm) var(--sp-base) var(--sp-base);
+  }
+  .navrow .greet { display: flex; flex-direction: column; gap: 2px; padding-left: var(--sp-xs); }
+  .navrow .hello { font-size: 13px; color: var(--sol-muted); font-weight: 500; letter-spacing: 0.02em; }
+  .navrow .name { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; line-height: 1.1; }
+  .navrow .actions { display: flex; gap: var(--sp-sm); }
+
+  .tb-btn {
+    position: relative;
+    width: 40px; height: 40px; border-radius: 9999px;
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(24px) saturate(180%);
+    -webkit-backdrop-filter: blur(24px) saturate(180%);
+    display: flex; align-items: center; justify-content: center;
+    border: 0.5px solid rgba(255,255,255,0.12);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.08) inset, 0 4px 12px rgba(0,0,0,0.25);
+  }
+  .tb-btn.alert {
+    border-color: rgba(0,229,160,0.50);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.10) inset,
+      0 0 0 0.5px rgba(0,229,160,0.25),
+      0 4px 16px rgba(0,229,160,0.22);
+  }
+  .tb-btn .badge-dot {
+    position: absolute; top: 7px; right: 7px;
+    width: 9px; height: 9px; border-radius: 50%;
+    background: var(--sol-mint);
+    box-shadow: 0 0 10px var(--sol-mint), 0 0 0 2px var(--sol-canvas);
+  }
+
+  .scroll {
+    position: relative; z-index: 5;
+    height: calc(100% - 95px);
+    overflow-y: auto;
+    padding-bottom: var(--sp-hh);
+  }
+  .scroll::-webkit-scrollbar { display: none; }
+  .stack { display: flex; flex-direction: column; gap: var(--sp-base); }
+
+  /* Premium glass card primitive */
+  .gcard {
+    position: relative;
+    border-radius: var(--r-xl);
+    background: var(--sol-card-bg);
+    backdrop-filter: blur(40px) saturate(190%);
+    -webkit-backdrop-filter: blur(40px) saturate(190%);
+    border: 0.5px solid rgba(255,255,255,0.08);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.06) inset,
+      0 8px 24px rgba(0,0,0,0.30);
+    overflow: hidden;
+  }
+  .gcard.accent {
+    border-color: var(--sol-card-border);
+    box-shadow:
+      0 1px 0 rgba(255,255,255,0.08) inset,
+      0 0 0 0.5px rgba(0,229,160,0.10),
+      0 8px 28px rgba(0,0,0,0.35);
+  }
+
+  /* HERO — Safe to Spend, number-first */
+  .hero-wrap { padding: 0 var(--sp-base); }
+  .hero {
+    padding: var(--sp-lg);
+    border-radius: var(--r-xxl);
+    border: 0.5px solid rgba(0,229,160,0.30);
+    background: linear-gradient(180deg, rgba(0,30,22,0.55) 0%, rgba(8,14,18,0.65) 100%);
+    backdrop-filter: blur(50px) saturate(200%);
+    -webkit-backdrop-filter: blur(50px) saturate(200%);
+    box-shadow:
+      0 1px 0 rgba(0,229,160,0.18) inset,
+      0 12px 40px rgba(0,0,0,0.45);
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-glow {
+    position: absolute; inset: -20%;
+    background: radial-gradient(50% 60% at 30% 10%, rgba(0,229,160,0.35), transparent 60%);
+    filter: blur(40px); pointer-events: none; z-index: 0;
+  }
+  .hero-row {
+    position: relative; z-index: 1;
+    display: flex; justify-content: space-between; align-items: center;
+    margin-bottom: var(--sp-md);
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 700; color: var(--sol-mint);
+    letter-spacing: 0.14em; text-transform: uppercase;
+  }
+  .hero-pill {
+    font-size: 11px; font-weight: 600; color: var(--sol-mint);
+    background: rgba(0,229,160,0.14);
+    border: 0.5px solid rgba(0,229,160,0.35);
+    padding: 4px 10px; border-radius: 9999px;
+    letter-spacing: 0.04em;
+  }
+  .hero-amount {
+    position: relative; z-index: 1;
+    font-family: -apple-system, "SF Pro Display", system-ui;
+    font-size: 78px; font-weight: 700;
+    letter-spacing: -0.05em; line-height: 0.92;
+    font-stretch: 75%;
+    background: linear-gradient(180deg, #FFFFFF 0%, #00E5A0 70%, #00B884 100%);
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    text-shadow: 0 0 60px rgba(0,229,160,0.25);
+  }
+  .hero-amount .unit {
+    font-size: 32px; font-weight: 600; letter-spacing: -0.02em;
+    margin-left: var(--sp-sm);
+    background: linear-gradient(180deg, rgba(255,255,255,0.85), rgba(0,229,160,0.85));
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+  }
+  .hero-meta {
+    position: relative; z-index: 1;
+    margin-top: var(--sp-md);
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: var(--sp-md);
+    border-top: 0.5px solid rgba(255,255,255,0.08);
+  }
+  .hero-meta .meta-cell { display: flex; flex-direction: column; gap: 2px; }
+  .hero-meta .meta-cell .k { font-size: 10px; color: var(--sol-muted); text-transform: uppercase; letter-spacing: 0.10em; font-weight: 600; }
+  .hero-meta .meta-cell .v { font-size: 14px; font-weight: 600; color: var(--sol-fg); font-feature-settings: "tnum"; }
+  .hero-meta .meta-cell .v.mint { color: var(--sol-mint); }
+
+  /* Spend rail (3-up mini-cards) */
+  .spend-rail {
+    padding: 0 var(--sp-base);
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-sm);
+  }
+  .spend-cell {
+    border-radius: var(--r-lg);
+    padding: var(--sp-md);
+    background: rgba(20,24,28,0.55);
+    border: 0.5px solid rgba(255,255,255,0.06);
+    backdrop-filter: blur(20px);
+    display: flex; flex-direction: column; gap: 6px;
+  }
+  .spend-cell .cell-k { font-size: 10px; color: var(--sol-muted); text-transform: uppercase; letter-spacing: 0.08em; font-weight: 600; }
+  .spend-cell .cell-v { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; font-feature-settings: "tnum"; }
+  .spend-cell .cell-meta { font-size: 11px; color: var(--sol-muted); }
+  .spend-cell .cell-meta.mint { color: var(--sol-mint); font-weight: 600; }
+  .spend-cell .cell-meta.warn { color: var(--sol-warning); font-weight: 600; }
+
+  /* CTA */
+  .cta-wrap { padding: 0 var(--sp-base); }
+  .cta {
+    display: flex; align-items: center; gap: var(--sp-md);
+    padding: var(--sp-base);
+    min-height: var(--sp-hh);
+    border-radius: var(--r-xl);
+    background: linear-gradient(135deg, #00E5A0 0%, #00B884 60%, #1FB8FF 100%);
+    color: #06120E;
+    box-shadow:
+      0 0 0 1px rgba(255,255,255,0.20) inset,
+      0 8px 24px rgba(0,229,160,0.30);
+    position: relative; overflow: hidden;
+  }
+  .cta::before {
+    content: ""; position: absolute; top: -50%; right: -20%;
+    width: 200px; height: 200px;
+    background: radial-gradient(circle, rgba(255,255,255,0.30), transparent 60%);
+    filter: blur(30px);
+  }
+  .cta .icon-bubble {
+    position: relative; z-index: 1;
+    width: 44px; height: 44px; border-radius: 50%;
+    background: rgba(0,30,22,0.30);
+    border: 0.5px solid rgba(255,255,255,0.40);
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .cta .text { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; flex: 1; }
+  .cta .text .title { font-size: 17px; font-weight: 700; letter-spacing: -0.01em; }
+  .cta .text .sub { font-size: 12px; opacity: 0.78; font-weight: 500; }
+  .cta .arrow { position: relative; z-index: 1; font-size: 20px; font-weight: 800; }
+
+  /* Section header */
+  .section-header {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--sp-md) var(--sp-base) var(--sp-xs);
+  }
+  .section-header .label {
+    display: flex; align-items: center; gap: var(--sp-sm);
+    font-size: 11px; color: var(--sol-fg); font-weight: 700;
+    letter-spacing: 0.16em; text-transform: uppercase;
+  }
+  .section-header .sparkle {
+    color: var(--sol-mint);
+    font-size: 12px;
+    text-shadow: 0 0 10px rgba(0,229,160,0.7);
+  }
+  .section-header .more {
+    font-size: 12px; color: var(--sol-mint); font-weight: 600;
+  }
+
+  /* MOMENT card — flagship */
+  .moment-wrap { padding: 0 var(--sp-base); }
+  .moment {
+    padding: var(--sp-lg);
+    border-radius: var(--r-xl);
+    border: 0.5px solid var(--sol-card-border);
+    background: linear-gradient(180deg, rgba(20,28,32,0.65) 0%, rgba(10,14,18,0.70) 100%);
+    backdrop-filter: blur(40px) saturate(180%);
+    -webkit-backdrop-filter: blur(40px) saturate(180%);
+    box-shadow: 0 1px 0 rgba(0,229,160,0.10) inset, 0 8px 28px rgba(0,0,0,0.35);
+    display: flex; flex-direction: column; gap: var(--sp-md);
+  }
+  .moment .head { display: flex; align-items: center; gap: var(--sp-sm); }
+  .moment .icon-circle {
+    width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(135deg, rgba(0,229,160,0.30), rgba(0,184,132,0.10));
+    border: 0.5px solid rgba(0,229,160,0.40);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--sol-mint); flex-shrink: 0;
+  }
+  .moment .titles { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .moment .titles .t { font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  .moment .titles .s { font-size: 12px; color: var(--sol-muted); font-weight: 500; }
+  .moment .badge {
+    font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+    padding: 5px 10px; border-radius: 9999px;
+    background: rgba(0,229,160,0.16); color: var(--sol-mint);
+    border: 0.5px solid rgba(0,229,160,0.35);
+    font-feature-settings: "tnum";
+  }
+
+  /* Sub-list inside moment */
+  .sub-list { display: flex; flex-direction: column; gap: var(--sp-xs); }
+  .sub-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: var(--sp-sm) var(--sp-md);
+    background: rgba(255,255,255,0.03);
+    border: 0.5px solid rgba(255,255,255,0.05);
+    border-radius: var(--r-md);
+  }
+  .sub-row .left { display: flex; align-items: center; gap: var(--sp-sm); }
+  .sub-row .dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: var(--sol-mint);
+    box-shadow: 0 0 6px rgba(0,229,160,0.6);
+  }
+  .sub-row .name { font-size: 14px; font-weight: 500; }
+  .sub-row .amt { font-size: 13px; font-weight: 600; color: var(--sol-mint); font-feature-settings: "tnum"; }
+
+  .moment .body {
+    font-size: 14px; line-height: 1.5; color: rgba(235,235,245,0.85);
+  }
+  .moment .actions-row { display: flex; gap: var(--sp-sm); margin-top: var(--sp-xs); }
+  .btn-mint {
+    flex: 1; padding: 12px; border-radius: var(--r-lg);
+    background: var(--sol-mint); color: #06120E;
+    font-size: 14px; font-weight: 700; letter-spacing: -0.005em;
+    border: none; box-shadow: 0 4px 14px rgba(0,229,160,0.30);
+  }
+  .btn-ghost {
+    padding: 12px var(--sp-base); border-radius: var(--r-lg);
+    background: rgba(255,255,255,0.05);
+    border: 0.5px solid rgba(255,255,255,0.10);
+    color: var(--sol-fg); font-size: 14px; font-weight: 600;
+  }
+
+  /* Goal card with progress */
+  .goal-wrap { padding: 0 var(--sp-base); }
+  .goal {
+    padding: var(--sp-lg);
+    border-radius: var(--r-xl);
+    border: 0.5px solid rgba(255,255,255,0.08);
+    background: var(--sol-card-bg);
+    backdrop-filter: blur(40px);
+    -webkit-backdrop-filter: blur(40px);
+    display: flex; flex-direction: column; gap: var(--sp-md);
+  }
+  .goal-head { display: flex; justify-content: space-between; align-items: flex-start; }
+  .goal-head .left .ck {
+    font-size: 10px; color: var(--sol-muted); text-transform: uppercase; letter-spacing: 0.10em; font-weight: 600;
+  }
+  .goal-head .left .gt { font-size: 17px; font-weight: 700; margin-top: 2px; letter-spacing: -0.01em; }
+  .goal-head .right { text-align: right; }
+  .goal-head .pct {
+    font-family: -apple-system, "SF Pro Display", system-ui;
+    font-size: 28px; font-weight: 700; letter-spacing: -0.03em;
+    font-stretch: 75%;
+    background: linear-gradient(135deg, #FFFFFF, var(--sol-mint));
+    -webkit-background-clip: text;
+            background-clip: text;
+    color: transparent;
+    line-height: 1;
+  }
+  .goal-head .of { font-size: 11px; color: var(--sol-muted); margin-top: 2px; font-feature-settings: "tnum"; }
+
+  .progress-track {
+    height: 8px; border-radius: 9999px;
+    background: rgba(255,255,255,0.06);
+    overflow: hidden; position: relative;
+  }
+  .progress-fill {
+    height: 100%; border-radius: 9999px;
+    background: linear-gradient(90deg, var(--sol-mint-deep), var(--sol-mint));
+    box-shadow: 0 0 12px rgba(0,229,160,0.50);
+    position: relative;
+  }
+  .progress-fill::after {
+    content: ""; position: absolute; right: 0; top: 0; bottom: 0;
+    width: 12px;
+    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.6));
+  }
+
+  .goal-stats {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 12px;
+  }
+  .goal-stats .saved { color: var(--sol-mint); font-weight: 600; font-feature-settings: "tnum"; }
+  .goal-stats .target { color: var(--sol-muted); font-feature-settings: "tnum"; }
+
+  /* History rail */
+  .history-rail {
+    display: flex; gap: var(--sp-sm);
+    padding: var(--sp-xs) var(--sp-base) var(--sp-md);
+    overflow-x: auto;
+  }
+  .history-rail::-webkit-scrollbar { display: none; }
+  .history-card {
+    flex: 0 0 220px; height: 156px;
+    border-radius: var(--r-lg);
+    background: rgba(20,24,28,0.55);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 0.5px solid rgba(255,255,255,0.06);
+    padding: var(--sp-md);
+    display: flex; flex-direction: column; gap: var(--sp-sm);
+  }
+  .history-card.warn { border-color: rgba(255,179,64,0.30); }
+  .history-card.danger { border-color: rgba(255,92,85,0.32); }
+  .history-card .head { display: flex; align-items: center; gap: var(--sp-sm); }
+  .history-card .ic {
+    width: 26px; height: 26px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    background: rgba(0,229,160,0.18); color: var(--sol-mint);
+  }
+  .history-card.warn .ic { background: rgba(255,179,64,0.18); color: var(--sol-warning); }
+  .history-card.danger .ic { background: rgba(255,92,85,0.20); color: var(--sol-danger); }
+  .history-card .when {
+    font-size: 10px; font-weight: 700; color: var(--sol-muted);
+    text-transform: uppercase; letter-spacing: 0.08em;
+  }
+  .history-card .htitle { font-size: 14px; font-weight: 700; line-height: 1.2; }
+  .history-card .hbody {
+    font-size: 12px; color: var(--sol-muted); line-height: 1.4;
+    display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  /* Layout */
+  .layout {
+    display: grid; grid-template-columns: 1fr auto 1fr;
+    gap: 32px; align-items: center;
+    max-width: 1500px; width: 100%;
+  }
+  .notes {
+    color: rgba(255,255,255,0.6);
+    font-size: 13px; line-height: 1.6;
+    max-width: 320px;
+  }
+  .notes h2 { color: #fff; font-size: 18px; font-weight: 600; margin: 0 0 12px; }
+  .notes h3 {
+    color: var(--sol-mint); font-size: 11px; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 0.10em;
+    margin: 18px 0 6px;
+  }
+  .notes ul { margin: 0; padding-left: 18px; }
+  .notes li { margin-bottom: 4px; }
+  .notes code {
+    font-family: ui-monospace, "SF Mono", Menlo, monospace;
+    background: rgba(0,229,160,0.10); padding: 1px 5px; border-radius: 4px;
+    color: var(--sol-mint); font-size: 12px;
+  }
+  .side-title {
+    color: rgba(255,255,255,0.4);
+    font-size: 11px; font-weight: 700;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+</style>
+</head>
+<body>
+
+<div class="stage">
+  <div class="layout">
+
+    <div class="notes">
+      <div class="side-title">Solomon · v2</div>
+      <h2>Premium financial 2026</h2>
+      <p>Combinație: Liquid Glass iOS 26 + densitate informațională din referința financial coaching. Number-first, modular cards, mint accent.</p>
+
+      <h3>Hero schimbat</h3>
+      <ul>
+        <li>78pt compressed cu unit "RON" subtil</li>
+        <li>3-up grid sub el (Cheltuit / Per zi / Următor salariu)</li>
+        <li>Pill "Sigur" mint — health indicator</li>
+        <li>Glow radial top-left în card</li>
+      </ul>
+
+      <h3>Moment card upgrade</h3>
+      <ul>
+        <li>Sub-list cu rows individuale (Netflix, HBO, Spotify)</li>
+        <li>Fiecare cu dot mint + sumă pe dreapta</li>
+        <li>2 CTA-uri: "Anulează tot" mint solid + "Decid eu" ghost</li>
+      </ul>
+
+      <h3>Goal card nou</h3>
+      <ul>
+        <li>Target: Vacanță 5.000 RON</li>
+        <li>Progress bar mint cu glow + shine</li>
+        <li>% mare în dreapta, gradient mint</li>
+      </ul>
+    </div>
+
+    <div class="device">
+      <div class="screen">
+        <div class="ambient"></div>
+        <div class="island"></div>
+
+        <div class="statusbar">
+          <span>9:41</span>
+          <div class="icons">
+            <svg width="19" height="12" viewBox="0 0 19 12"><rect x="0" y="7.5" width="3.2" height="4.5" rx="0.7" fill="#fff"/><rect x="4.8" y="5" width="3.2" height="7" rx="0.7" fill="#fff"/><rect x="9.6" y="2.5" width="3.2" height="9.5" rx="0.7" fill="#fff"/><rect x="14.4" y="0" width="3.2" height="12" rx="0.7" fill="#fff"/></svg>
+            <svg width="17" height="12" viewBox="0 0 17 12"><path d="M8.5 3.2C10.8 3.2 12.9 4.1 14.4 5.6L15.5 4.5C13.7 2.7 11.2 1.5 8.5 1.5C5.8 1.5 3.3 2.7 1.5 4.5L2.6 5.6C4.1 4.1 6.2 3.2 8.5 3.2Z" fill="#fff"/><circle cx="8.5" cy="10.5" r="1.5" fill="#fff"/></svg>
+            <svg width="27" height="13" viewBox="0 0 27 13"><rect x="0.5" y="0.5" width="23" height="12" rx="3.5" stroke="#fff" stroke-opacity="0.35" fill="none"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#fff"/></svg>
+          </div>
+        </div>
+
+        <div class="navrow">
+          <div class="greet">
+            <span class="hello">Bună dimineața,</span>
+            <span class="name">Andrei</span>
+          </div>
+          <div class="actions">
+            <button class="tb-btn" aria-label="Adaugă">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
+            </button>
+            <button class="tb-btn alert" aria-label="Alerte">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="#00E5A0"><path d="M12 22a2 2 0 0 0 2-2h-4a2 2 0 0 0 2 2zm6-6V11a6 6 0 0 0-5-5.91V4a1 1 0 1 0-2 0v1.09A6 6 0 0 0 6 11v5l-2 2v1h16v-1z"/></svg>
+              <span class="badge-dot"></span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scroll">
+          <div class="stack">
+
+            <!-- HERO -->
+            <div class="hero-wrap">
+              <div class="hero">
+                <div class="hero-glow"></div>
+                <div class="hero-row">
+                  <span class="hero-eyebrow">✦ Safe to Spend</span>
+                  <span class="hero-pill">Sigur · 18 zile</span>
+                </div>
+                <div class="hero-amount">2.847<span class="unit">RON</span></div>
+                <div class="hero-meta">
+                  <div class="meta-cell">
+                    <span class="k">Per zi</span>
+                    <span class="v mint">158 RON</span>
+                  </div>
+                  <div class="meta-cell">
+                    <span class="k">Cheltuit luna</span>
+                    <span class="v">1.353 RON</span>
+                  </div>
+                  <div class="meta-cell">
+                    <span class="k">Salariu</span>
+                    <span class="v">17 mai</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- CTA -->
+            <div class="cta-wrap" style="margin-top: var(--sp-sm);">
+              <div class="cta">
+                <div class="icon-bubble">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="m20 20-3.5-3.5"/></svg>
+                </div>
+                <div class="text">
+                  <span class="title">Pot să-mi permit?</span>
+                  <span class="sub">Întreabă Solomon înainte să cumperi</span>
+                </div>
+                <span class="arrow">↗</span>
+              </div>
+            </div>
+
+            <!-- SOLOMON SPUNE -->
+            <div class="section-header">
+              <span class="label"><span class="sparkle">✦</span> Solomon spune</span>
+              <span class="more">acum 12 min</span>
+            </div>
+
+            <div class="moment-wrap">
+              <div class="moment">
+                <div class="head">
+                  <div class="icon-circle">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+                  </div>
+                  <div class="titles">
+                    <span class="t">Audit abonamente</span>
+                    <span class="s">3 inactive · economisești lunar</span>
+                  </div>
+                  <span class="badge">−104 lei</span>
+                </div>
+
+                <div class="sub-list">
+                  <div class="sub-row">
+                    <div class="left">
+                      <span class="dot"></span>
+                      <span class="name">Netflix Standard</span>
+                    </div>
+                    <span class="amt">−45 RON</span>
+                  </div>
+                  <div class="sub-row">
+                    <div class="left">
+                      <span class="dot"></span>
+                      <span class="name">HBO Max</span>
+                    </div>
+                    <span class="amt">−35 RON</span>
+                  </div>
+                  <div class="sub-row">
+                    <div class="left">
+                      <span class="dot"></span>
+                      <span class="name">Spotify Premium</span>
+                    </div>
+                    <span class="amt">−24 RON</span>
+                  </div>
+                </div>
+
+                <div class="body">
+                  Nu le-ai folosit luna asta. Le anulez pe toate? Recuperezi <b style="color: var(--sol-mint);">1.248 RON</b> pe an.
+                </div>
+
+                <div class="actions-row">
+                  <button class="btn-mint">Anulează tot</button>
+                  <button class="btn-ghost">Decid eu</button>
+                </div>
+              </div>
+            </div>
+
+            <!-- GOAL -->
+            <div class="section-header">
+              <span class="label"><span class="sparkle">✦</span> Obiectivul tău</span>
+              <span class="more">Vezi tot →</span>
+            </div>
+
+            <div class="goal-wrap">
+              <div class="goal">
+                <div class="goal-head">
+                  <div class="left">
+                    <span class="ck">Vacanță Grecia</span>
+                    <span class="gt">August 2026</span>
+                  </div>
+                  <div class="right">
+                    <div class="pct">57%</div>
+                    <div class="of">2.850 / 5.000 RON</div>
+                  </div>
+                </div>
+                <div class="progress-track">
+                  <div class="progress-fill" style="width: 57%;"></div>
+                </div>
+                <div class="goal-stats">
+                  <span class="saved">+450 RON luna asta</span>
+                  <span class="target">Mai sunt 4 luni</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- HISTORY -->
+            <div class="section-header">
+              <span class="label">Istoric</span>
+              <span class="more">Toate</span>
+            </div>
+
+            <div class="history-rail">
+              <div class="history-card">
+                <div class="head">
+                  <div class="ic">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M21 7H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h18a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1zm-9 8a3 3 0 1 1 0-6 3 3 0 0 1 0 6z"/></svg>
+                  </div>
+                  <span class="when">acum 3h</span>
+                </div>
+                <span class="htitle">Salariul a intrat 🎉</span>
+                <span class="hbody">5.200 RON intrați. Am rezervat 1.500 pentru obligații. Liber: 3.660 RON.</span>
+              </div>
+              <div class="history-card warn">
+                <div class="head">
+                  <div class="ic">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M19 4h-1V2h-2v2H8V2H6v2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm-7 14a4 4 0 1 1 0-8 4 4 0 0 1 0 8z"/></svg>
+                  </div>
+                  <span class="when">ieri</span>
+                </div>
+                <span class="htitle">Plată Credius</span>
+                <span class="hbody">Pe 1 mai — 540 RON. Ai banii pregătiți.</span>
+              </div>
+              <div class="history-card danger">
+                <div class="head">
+                  <div class="ic">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 1 21h22L12 2zm1 16h-2v-2h2v2zm0-4h-2v-6h2v6z"/></svg>
+                  </div>
+                  <span class="when">2 zile</span>
+                </div>
+                <span class="htitle">Presiune financiară</span>
+                <span class="hbody">Soldul scade 4 luni. Obligații depășesc venit cu 380 RON.</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notes">
+      <div class="side-title">Direcție 2026</div>
+      <h2>Premium choices</h2>
+
+      <h3>Tipografie</h3>
+      <ul>
+        <li>SF Pro <code>font-stretch: 75%</code> — compressed, premium</li>
+        <li>Hero 78pt cu gradient white→mint→deep</li>
+        <li>Numere cu <code>tabular-nums</code> peste tot</li>
+      </ul>
+
+      <h3>Color treatment</h3>
+      <ul>
+        <li>Mint accent peste tot (border 0.5pt, dot, glow)</li>
+        <li>Deep green tint pe hero bg (rgba 0,30,22)</li>
+        <li>Card border 0.5pt mint 18% — Wallet vibe</li>
+      </ul>
+
+      <h3>Densitate</h3>
+      <ul>
+        <li>Sub-lists în carduri (subscription rows)</li>
+        <li>3-up meta grid sub hero (per zi/cheltuit/salariu)</li>
+        <li>Goal cu progress + glow shine la capăt</li>
+      </ul>
+
+      <h3>Acțiuni clare</h3>
+      <ul>
+        <li>2 CTA-uri pe MomentCard: solid mint + ghost</li>
+        <li>Hero pill "Sigur" — health pulse status</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+</body>
+</html>

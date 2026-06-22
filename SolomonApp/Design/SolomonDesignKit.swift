@@ -13,15 +13,19 @@ import SwiftUI
 //   - SolSectionHeader (h2 + meta)
 //   - Brand logo helpers (ING, BT, Netflix, Spotify, etc.)
 
-// MARK: - Precise palette (din _shared.css :root)
+// MARK: - Precise palette (Solomon DS v2 — Volt edition)
+//
+// Accent primary: Volt #C5E84B (galben-verde vibrant)
+// BG: #0B0C0E · Surface: #16181C · FG: #F2EEE6
+// Moss: #8AA08A · Rust: #B85530
 
 public extension Color {
-    /// #34D399 — mint primary (vibrant, accent)
-    static let solMintExact   = Color(red: 0x34/255, green: 0xD3/255, blue: 0x99/255)
-    /// #10B981 — mint deep (gradient end)
-    static let solMintDeep    = Color(red: 0x10/255, green: 0xB9/255, blue: 0x81/255)
-    /// #6EE7B7 — mint light (text on dark)
-    static let solMintLight   = Color(red: 0x6E/255, green: 0xE7/255, blue: 0xB7/255)
+    /// #C5E84B — Volt (accent primary, înlocuiește mint)
+    static let solMintExact   = Color(red: 0xC5/255, green: 0xE8/255, blue: 0x4B/255)
+    /// #9AB83C — Volt deep (gradient end, text pe fundal Volt)
+    static let solMintDeep    = Color(red: 0x9A/255, green: 0xB8/255, blue: 0x3C/255)
+    /// #D8F082 — Volt light (text accent pe dark)
+    static let solMintLight   = Color(red: 0xD8/255, green: 0xF0/255, blue: 0x82/255)
     /// #60A5FA — blue
     static let solBlueExact   = Color(red: 0x60/255, green: 0xA5/255, blue: 0xFA/255)
     /// #3B82F6 — blue deep
@@ -38,9 +42,17 @@ public extension Color {
     static let solVioletExact = Color(red: 0x8B/255, green: 0x5C/255, blue: 0xF6/255)
     /// #7C3AED — violet deep
     static let solVioletDeep  = Color(red: 0x7C/255, green: 0x3A/255, blue: 0xED/255)
+    /// #8AA08A — Moss (secondary green, muted accents)
+    static let solMossExact   = Color(red: 0x8A/255, green: 0xA0/255, blue: 0x8A/255)
+    /// #B85530 — Rust (warning/alert cald)
+    static let solRustExact   = Color(red: 0xB8/255, green: 0x55/255, blue: 0x30/255)
 
-    /// Background canvas exact #050505
-    static let solCanvasDark  = Color(red: 0x05/255, green: 0x05/255, blue: 0x05/255)
+    /// Background canvas #0B0C0E (aproape negru, cald)
+    static let solCanvasDark  = Color(red: 0x0B/255, green: 0x0C/255, blue: 0x0E/255)
+    /// Surface elevated #16181C
+    static let solSurfaceExact = Color(red: 0x16/255, green: 0x18/255, blue: 0x1C/255)
+    /// Foreground warm white #F2EEE6
+    static let solFGWarm      = Color(red: 0xF2/255, green: 0xEE/255, blue: 0xE6/255)
 
     /// Hairline white 0.06 — pentru row separators
     static let solHairline    = Color.white.opacity(0.06)
@@ -617,7 +629,7 @@ public struct SolPrimaryButton: View {
 
     private var textColor: Color {
         switch accent {
-        case .mint:   return Color(red: 0x05/255, green: 0x2E/255, blue: 0x16/255)
+        case .mint:   return Color(red: 0x0B/255, green: 0x0C/255, blue: 0x0E/255) // dark pe Volt
         case .blue:   return Color.white
         case .amber:  return Color(red: 0x45/255, green: 0x1A/255, blue: 0x03/255)
         case .rose:   return Color.white

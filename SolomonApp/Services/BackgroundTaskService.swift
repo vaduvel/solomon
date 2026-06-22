@@ -76,6 +76,7 @@ final class BackgroundTaskService {
     }
 
     private func scheduleRefresh() {
+        cancelPendingTask(identifier: Self.taskIdRefresh)
         let request = BGAppRefreshTaskRequest(identifier: Self.taskIdRefresh)
         // Minimum 3 ore — iOS poate întârzia mai mult
         request.earliestBeginDate = Date(timeIntervalSinceNow: 3 * 60 * 60)
@@ -90,6 +91,7 @@ final class BackgroundTaskService {
     }
 
     private func scheduleWeekly() {
+        cancelPendingTask(identifier: Self.taskIdWeekly)
         let request = BGProcessingTaskRequest(identifier: Self.taskIdWeekly)
         request.earliestBeginDate = nextSundayEvening()
         request.requiresNetworkConnectivity = false
@@ -100,6 +102,10 @@ final class BackgroundTaskService {
         } catch {
             Logger.bgTask.warning("BG weekly submit failed: \(error.localizedDescription, privacy: .public)")
         }
+    }
+
+    private func cancelPendingTask(identifier: String) {
+        BGTaskScheduler.shared.cancel(taskRequestWithIdentifier: identifier)
     }
 
     private func nextSundayEvening() -> Date {

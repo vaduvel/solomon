@@ -8,14 +8,16 @@ import SwiftUI
 struct ContentView: View {
 
     @State private var selectedTab = 0
+    @State private var todayVM = TodayViewModel()
 
     var body: some View {
         TabView(selection: $selectedTab) {
 
-            TodayView()
+            TodayView(vm: todayVM)
                 .tabItem {
                     Label("Azi", systemImage: "house.fill")
                 }
+                .badge(todayVM.hasUnreadAlert ? 1 : 0)
                 .tag(0)
 
             AnalysisView()
@@ -30,11 +32,17 @@ struct ContentView: View {
                 }
                 .tag(2)
 
+            ChatView()
+                .tabItem {
+                    Label("Chat", systemImage: "message.fill")
+                }
+                .tag(3)
+
             SettingsView()
                 .tabItem {
                     Label("Setări", systemImage: "gearshape.fill")
                 }
-                .tag(3)
+                .tag(4)
         }
         .tint(Color.solPrimary)
         .onChange(of: selectedTab) { _, _ in Haptics.selection() }

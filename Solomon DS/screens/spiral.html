@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"/><title>Solomon · Spirală</title>
+<link rel="stylesheet" href="_shared.css"/>
+<style>
+.spiral-bars{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;height:80px;align-items:flex-end;margin:14px 0 10px;}
+.sb{background:rgba(251,113,133,0.4);border-radius:3px;border:1px solid rgba(251,113,133,0.4);}
+.sb.peak{background:linear-gradient(180deg,#FB7185,rgba(251,113,133,0.3));box-shadow:0 0 12px rgba(251,113,133,0.5);border-color:rgba(251,113,133,0.6);}
+.sb.calm{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);}
+.sb-labels{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,0.35);}
+.tx-row{padding:13px 16px;display:flex;align-items:center;gap:12px;}
+.tx-row + .tx-row{border-top:1px solid rgba(255,255,255,0.04);}
+.tx-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;color:#fff;font-weight:700;font-size:11px;}
+</style>
+</head><body>
+<div class="iphone">
+  <div class="mesh-1 mesh-rose-1"></div><div class="mesh-2 mesh-rose-1"></div><div class="mesh-3"></div><div class="noise"></div>
+  <div class="layer">
+    <div class="statusbar"><span>9:41</span>
+      <span class="ic">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="none"><path d="M1 8h2v2H1zM5 6h2v4H5zM9 4h2v6H9zM13 1h2v9h-2z" fill="#fff"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10" r="1.5" fill="#fff"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="22" height="11" rx="3" stroke="#fff" stroke-opacity="0.4"/><rect x="3" y="3" width="18" height="7" rx="1.5" fill="#fff"/></svg>
+      </span>
+    </div>
+    <div class="scroll">
+      <div class="appbar with-back">
+        <button class="back"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2L4 7l5 5"/></svg></button>
+        <div style="flex:1;text-align:center;">
+          <div class="brand" style="color:#FB7185;">⚠ SOLOMON · ALERTĂ</div>
+          <div class="h-page">Spirală detectată</div>
+        </div>
+        <div style="width:38px;"></div>
+      </div>
+
+      <!-- HERO -->
+      <div class="hero-wrap">
+        <div class="hero-glow rose"></div>
+        <div class="hero rose">
+          <div class="badge rose"><span class="d"></span><span>CRITIC</span></div>
+          <div class="hero-label">PESTE BUGET · 7 ZILE CONSECUTIVE</div>
+          <div class="amt">
+            <span class="big" style="color:#FB7185;text-shadow:0 0 30px rgba(251,113,133,0.25);">+847</span><span class="cur">RON</span>
+          </div>
+          <div class="amt-meta">
+            <span style="color:#FB7185;">↑ +124 RON/zi peste limită</span>
+          </div>
+          <div class="spiral-bars">
+            <div class="sb calm" style="height:35%;"></div>
+            <div class="sb calm" style="height:42%;"></div>
+            <div class="sb" style="height:55%;"></div>
+            <div class="sb" style="height:68%;"></div>
+            <div class="sb" style="height:78%;"></div>
+            <div class="sb peak" style="height:92%;"></div>
+            <div class="sb peak" style="height:100%;"></div>
+          </div>
+          <div class="sb-labels">
+            <span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S ↑</span><span>D ↑</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSIGHT -->
+      <div class="insight rose">
+        <div class="ic rose"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="#FB7185" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1l1 4 4 1-4 1-1 4-1-4-4-1 4-1z"/></svg></div>
+        <div class="body">
+          <div class="head"><span class="l rose">PATTERN DETECTAT</span><span class="t">acum 12 min</span></div>
+          <p>Vinerea seară + sâmbăta dimineață: <strong>Glovo + Bolt + Uber Eats</strong>. La fel ca martie. <span class="accent-rose">847 RON</span> fără să-ți dai seama.</p>
+          <div class="btn-row">
+            <button class="btn-pri rose">Blochează 48h</button>
+            <button class="btn-sec">Văd, rezolv</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Trigger transactions -->
+      <div class="sect"><h2>TRANZACȚIILE PROBLEMATICE</h2><span class="meta">5 azi</span></div>
+      <div class="list">
+        <div class="tx-row">
+          <div class="tx-ic" style="background:linear-gradient(135deg,#FFC244,#FFA200);color:#1a1a1a;">G</div>
+          <div style="flex:1;">
+            <div style="font-size:14px;color:#fff;font-weight:500;">Glovo</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);">vineri 22:14 · burger</div>
+          </div>
+          <div style="text-align:right;"><div style="font-size:14px;color:#FB7185;font-weight:600;font-feature-settings:'tnum';">−87,50</div><div style="font-size:10px;color:rgba(255,255,255,0.35);">RON</div></div>
+        </div>
+        <div class="tx-row">
+          <div class="tx-ic" style="background:linear-gradient(135deg,#3B82F6,#2563EB);color:#fff;">B</div>
+          <div style="flex:1;">
+            <div style="font-size:14px;color:#fff;font-weight:500;">Bolt</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);">sâmbătă 02:31 · acasă</div>
+          </div>
+          <div style="text-align:right;"><div style="font-size:14px;color:#FB7185;font-weight:600;font-feature-settings:'tnum';">−42,00</div><div style="font-size:10px;color:rgba(255,255,255,0.35);">RON</div></div>
+        </div>
+        <div class="tx-row">
+          <div class="tx-ic" style="background:linear-gradient(135deg,#FFC244,#FFA200);color:#1a1a1a;">G</div>
+          <div style="flex:1;">
+            <div style="font-size:14px;color:#fff;font-weight:500;">Glovo</div>
+            <div style="font-size:11px;color:rgba(255,255,255,0.4);">sâmbătă 13:08 · pizza</div>
+          </div>
+          <div style="text-align:right;"><div style="font-size:14px;color:#FB7185;font-weight:600;font-feature-settings:'tnum';">−112,00</div><div style="font-size:10px;color:rgba(255,255,255,0.35);">RON</div></div>
+        </div>
+      </div>
+
+      <!-- Resilience -->
+      <div class="insight">
+        <div class="ic"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l3 3 7-7"/></svg></div>
+        <div class="body">
+          <div class="head"><span class="l">RECUPERARE · PLAN</span><span class="t">3 zile</span></div>
+          <p>Cumpără gata-de-mâncat azi (40 RON). 2 mese acasă vineri și sâmbătă. Recuperezi <span class="accent">623 RON</span> până luni.</p>
+          <div class="btn-row">
+            <button class="btn-pri">Activează modul recuperare</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>

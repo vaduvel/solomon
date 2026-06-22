@@ -25,13 +25,14 @@ public final class OnboardingPersistence {
         self.context = context
     }
 
-    /// Salvează profil + consent + obligații atomic, într-o singură tranzacție Core Data.
+    /// Salvează profil + consent + obligații + goals atomic, într-o singură tranzacție Core Data.
     ///
     /// - Throws: orice eroare Core Data; pe error context-ul e rollback automat.
     public func persistOnboardingFinal(
         profile: UserProfile,
         consent: UserConsent,
-        obligations: [Obligation]
+        obligations: [Obligation],
+        goals: [Goal] = []
     ) throws {
         do {
             // 1. Profil + consent în același CDUserProfile singleton
@@ -49,7 +50,17 @@ public final class OnboardingPersistence {
                 oblObj.populate(from: obligation)
             }
 
-            // 3. Single atomic save — totul sau nimic
+            // 3. Goals (upsert după id)
+            for goal in goals {
+                let req = CDGoal.fetchRequest()
+                req.predicate = NSPredicate(format: "id == %@", goal.id as CVarArg)
+                req.fetchLimit = 1
+                let existing = try context.fetch(req).first
+                let goalObj = existing ?? CDGoal(context: context)
+                goalObj.populate(from: goal)
+            }
+
+            // 4. Single atomic save — totul sau nimic
             try context.save()
         } catch {
             // Rollback toate schimbările acumulate dacă apare orice eroare

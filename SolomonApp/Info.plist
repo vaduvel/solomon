@@ -34,6 +34,20 @@
 	</array>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>GEMINI_API_KEY</key>
+	<string>AIzaSyDNykpUW4FdTqt4-CJmZJFJVZfrB3GFURw</string>
+	<key>NSCameraUsageDescription</key>
+	<string>Solomon fotografiază chitanțe și extrase bancare pentru analiză financiară locală.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>Solomon transcrie comenzile tale vocale local pe telefon, fără cloud.</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Solomon accesează galeria pentru a analiza fotografii financiare.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>Solomon recunoaște vocea ta local pentru a completa mesajele în chat.</string>
+	<key>UIAppFonts</key>
+	<array>
+		<string>SpaceGrotesk-Regular.ttf</string>
+	</array>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>fetch</string>

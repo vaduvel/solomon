@@ -50,13 +50,16 @@ public enum BankNotificationParser {
     public static func parse(
         raw: String,
         date: Date = Date(),
-        decimalHint: DecimalFormatHint = .auto
+        decimalHint: DecimalFormatHint = .auto,
+        bankName: String? = nil
     ) -> Transaction? {
         let normalized = raw
             .trimmingCharacters(in: .whitespacesAndNewlines)
             .replacingOccurrences(of: "\u{00A0}", with: " ") // non-breaking space
 
-        guard let extracted = extractAmountAndMerchant(from: normalized, decimalHint: decimalHint) else { return nil }
+        let resolvedHint = decimalHint == .auto ? Self.decimalHint(for: bankName) : decimalHint
+
+        guard let extracted = extractAmountAndMerchant(from: normalized, decimalHint: resolvedHint) else { return nil }
 
         // IFN check first — dacă merchant matches IFN registry, override la loansIFN
         let merchantClean = extracted.merchant ?? ""
@@ -73,7 +76,8 @@ public enum BankNotificationParser {
         // EUR/USD tratate fals ca RON.
         guard extracted.currency == "RON" else { return nil }
 
-        let moneyAmount = Money.fromRON(NSDecimalNumber(decimal: extracted.amount).doubleValue)
+        let normalizedAmount = abs(NSDecimalNumber(decimal: extracted.amount).doubleValue)
+        let moneyAmount = Money.fromRON(normalizedAmount)
 
         // FAZA A1: ID deterministic pe baza conținutului + minut.  Re-parse-ul
         // aceleiași notificări produce același UUID → repository.upsert detectează
@@ -95,11 +99,23 @@ public enum BankNotificationParser {
         )
     }
 
+    /// Backward-compatible overload pentru apeluri vechi din cod/teste care folosesc doar
+    /// semnătura inițială fără `bankName`.
+    public static func parse(
+        raw: String,
+        date: Date = Date(),
+        decimalHint: DecimalFormatHint = .auto
+    ) -> Transaction? {
+        parse(raw: raw, date: date, decimalHint: decimalHint, bankName: nil)
+    }
+
     /// Detectează dacă textul arată ca o notificare bancară (nu neapărat parsabilă complet).
     public static func looksLikeBankNotification(_ raw: String) -> Bool {
-        let lower = raw.lowercased()
+        let lower = raw
+            .lowercased()
+            .folding(options: .diacriticInsensitive, locale: Locale(identifier: "ro_RO"))
         let hasMoney = amountPattern.firstMatch(in: raw, range: NSRange(raw.startIndex..., in: raw)) != nil
-        let hasKeyword = bankKeywords.contains { lower.contains($0) }
+        let hasKeyword = bankKeywords.contains { lower.contains($0) } || lower.contains("sum")
         return hasMoney && hasKeyword
     }
 
@@ -126,7 +142,7 @@ public enum BankNotificationParser {
     static let amountPattern: NSRegularExpression = {
         // Grup 1: suma (cu punct mii + virgulă/punct zecimal)
         // Grup 2: valuta
-        let pattern = #"(\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?)\s*(RON|EUR|USD|GBP|CHF|HUF)"#
+        let pattern = #"([+-]?(?:\d{1,3}(?:[.,]\d{3})*(?:[.,]\d{1,2})?|\d+(?:[.,]\d{1,2})?))\s*(RON|EUR|USD|GBP|CHF|HUF|LEI)"#
         guard let re = try? NSRegularExpression(pattern: pattern, options: .caseInsensitive) else {
             preconditionFailure("BankNotificationParser.amountPattern: invalid pattern — fix the regex string literal")
         }
@@ -135,10 +151,11 @@ public enum BankNotificationParser {
 
     static let bankKeywords = [
         "plată", "plata", "platit", "plătit", "plătit",
-        "tranzacție", "tranzactie", "debitare", "credit",
+        "tranzacție", "tranzactie", "tranzactia", "debitare", "credit",
         "card", "transfer", "retragere", "retras",
-        "ai plătit", "ai platit", "ai efectuat",
-        "payment", "purchase"
+        "ai plătit", "ai platit", "ai efectuat", "ai autorizat",
+        "payment", "purchase",
+        "homebank", "ing romania", "alimentare cont", "reîncărcare", "depunere", "acord"
     ]
 
     // MARK: - Amount + Merchant Extraction
@@ -156,7 +173,7 @@ public enum BankNotificationParser {
         else { return nil }
 
         let amountStr = String(text[amountRange])
-        let currency = String(text[currencyRange]).uppercased()
+        let currency = normalizeCurrency(String(text[currencyRange]))
 
         guard let amount = parseDecimal(amountStr, hint: decimalHint) else { return nil }
 
@@ -194,9 +211,13 @@ public enum BankNotificationParser {
             }
         }
 
-        // Elimina sufixe tip dată/ora
+        // Elimina sufixe tip dată/ora, sold, cont sau cod intern de terminal.
         let datePatterns = [
+            #"\s+RO-\d+.*$"#,                         // LIDL RO-174...
+            #"\s+(din|în|in)\s+contul.*$"#,           // ...din contul 999...
+            #"\s+sold[:\s].*$"#,                      // Sold: 16.04 RON
             #"\s+\d{2}[./]\d{2}[./]\d{4}.*$"#,   // 27/04/2026
+            #"\s+\d{2}[-]\d{2}[-]\d{4}.*$"#,      // 22-05-2026
             #"\s+\d{2}[./]\d{2}[./]\d{2}.*$"#,   // 27/04/26
             #"\s+\d{2}:\d{2}.*$"#,                 // 14:30
             #"\s+la ora.*$"#,
@@ -227,7 +248,47 @@ public enum BankNotificationParser {
         }
 
         let trimmed = result.trimmingCharacters(in: .whitespacesAndNewlines)
-        return trimmed.isEmpty ? nil : trimmed
+        if !trimmed.isEmpty { return trimmed }
+
+        return extractMerchantBeforeAmount(from: fullText)
+    }
+
+    /// Unele notificări compacte afișează merchantul înaintea sumei:
+    /// `ING Romania\nLidl\n71,12 RON`.
+    private static func extractMerchantBeforeAmount(from text: String) -> String? {
+        let range = NSRange(text.startIndex..., in: text)
+        guard
+            let match = amountPattern.firstMatch(in: text, range: range),
+            let amountRange = Range(match.range, in: text)
+        else { return nil }
+
+        let prefix = String(text[..<amountRange.lowerBound])
+        let cleanupSet = CharacterSet.whitespacesAndNewlines
+            .union(CharacterSet(charactersIn: ":•-"))
+        let candidates = prefix
+            .components(separatedBy: .newlines)
+            .map { $0.trimmingCharacters(in: cleanupSet) }
+            .filter { !$0.isEmpty }
+            .filter { !isBankAppLabel($0) }
+
+        return candidates.last
+    }
+
+    private static func isBankAppLabel(_ value: String) -> Bool {
+        let lower = value.lowercased()
+        let labels = [
+            "ing romania",
+            "homebank",
+            "bt pay",
+            "banca transilvania",
+            "raiffeisen",
+            "bcr",
+            "cec bank",
+            "revolut",
+            "alpha bank",
+            "garanti"
+        ]
+        return labels.contains { lower == $0 || lower.hasPrefix("\($0):") }
     }
 
     // MARK: - Direction Detection
@@ -320,5 +381,25 @@ public enum BankNotificationParser {
             return trimmed.capitalized
         }
         return trimmed
+    }
+
+    // MARK: - Private helpers
+
+    /// Sugerează hint de parse numeric pe baza numelui băncii.
+    public static func decimalHint(for bankName: String?) -> DecimalFormatHint {
+        guard
+            let bankName,
+            !bankName.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+        else { return .auto }
+
+        let normalized = bankName
+            .lowercased()
+            .folding(options: .diacriticInsensitive, locale: Locale(identifier: "ro_RO"))
+        return normalized.contains("revolut") ? .us : .european
+    }
+
+    private static func normalizeCurrency(_ raw: String) -> String {
+        let upper = raw.uppercased().trimmingCharacters(in: .whitespacesAndNewlines)
+        return upper == "LEI" ? "RON" : upper
     }
 }

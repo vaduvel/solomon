@@ -76,7 +76,7 @@ struct OnboardingScreen9WowMoment: View {
                                 .foregroundStyle(Color.white.opacity(0.85))
                                 .fixedSize(horizontal: false, vertical: true)
                                 .lineSpacing(3)
-                        } else if isGenerating {
+                } else if isGenerating {
                             VStack(alignment: .leading, spacing: 8) {
                                 skeletonLine(width: .infinity)
                                 skeletonLine(width: 240)
@@ -88,6 +88,50 @@ struct OnboardingScreen9WowMoment: View {
                                 .font(.system(size: 14))
                                 .foregroundStyle(Color.white.opacity(0.7))
                                 .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+
+                    // Quick "start diagnostic" card
+                    SolInsightCard(
+                        icon: "waveform.path.ecg",
+                        label: "ACOPERIRE DE BAZĂ",
+                        timestamp: "începutul aplicației",
+                        accent: .blue
+                    ) {
+                        VStack(alignment: .leading, spacing: 8) {
+                            Text(coverageSummaryText)
+                                .font(.system(size: 14))
+                                .foregroundStyle(Color.white.opacity(0.82))
+                                .fixedSize(horizontal: false, vertical: true)
+                                .lineSpacing(2)
+
+                            Text(onboardingNextActionHint)
+                                .font(.system(size: 12))
+                                .foregroundStyle(Color.white.opacity(0.65))
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
+                    }
+
+                    SolInsightCard(
+                        icon: "target",
+                        label: "PLAN DE START — AZI",
+                        timestamp: "3 pași mici",
+                        accent: .mint
+                    ) {
+                        VStack(alignment: .leading, spacing: 10) {
+                            ForEach(onboardingStartActions, id: \.self) { action in
+                                HStack(alignment: .top, spacing: 8) {
+                                    Image(systemName: "checkmark.circle.fill")
+                                        .font(.system(size: 12, weight: .semibold))
+                                        .foregroundStyle(Color.solMintExact)
+                                        .padding(.top, 2)
+                                    Text(action)
+                                        .font(.system(size: 13))
+                                        .foregroundStyle(Color.white.opacity(0.82))
+                                        .fixedSize(horizontal: false, vertical: true)
+                                        .lineSpacing(2)
+                                }
+                            }
                         }
                     }
 
@@ -163,6 +207,7 @@ struct OnboardingScreen9WowMoment: View {
             salaryRange: state.salaryRange ?? .range5to8,
             salaryFrequency: .monthly(dayOfMonth: state.paydayDay),
             hasSecondaryIncome: state.hasSecondaryIncome,
+            secondaryIncomeAvg: state.hasSecondaryIncome ? Money(state.secondaryIncomeApprox) : nil,
             primaryBank: state.primaryBank ?? .other
         )
         let profile = UserProfile(demographics: demographic, financials: financial)
@@ -186,16 +231,23 @@ struct OnboardingScreen9WowMoment: View {
             transactions: [],
             obligations: obligations,
             subscriptions: [],
-            goals: []
+            goals: state.declaredGoal().map { [$0] } ?? []
         )
 
         let engine = MomentEngine(llm: ModelDownloadService.shared.makeLLMProvider())
         do {
             let output = try await engine.generateWowMoment(snapshot: snapshot)
-            llmResponse = output.llmResponse
+            llmResponse = Self.cleanReport(output.llmResponse)
         } catch {
             llmResponse = nil
         }
+    }
+
+    private static func cleanReport(_ text: String) -> String {
+        text
+            .replacingOccurrences(of: "**", with: "")
+            .replacingOccurrences(of: "__", with: "")
+            .trimmingCharacters(in: .whitespacesAndNewlines)
     }
 
     // MARK: - Derived
@@ -206,6 +258,50 @@ struct OnboardingScreen9WowMoment: View {
 
     private var salaryMidpoint: Int {
         state.salaryRange?.midpointRON ?? SolomonDefaults.salaryMidpointFallbackRON
+    }
+
+    private var declaredGoal: Goal? {
+        state.declaredGoal()
+    }
+
+    private var coverageSummaryText: String {
+        if let bankName = state.primaryBank?.displayNameRO {
+            return "Ai setat banca principală: \(bankName). În următoarea etapă, conectarea acesteia aduce transparență reală asupra ieșirilor recurente."
+        }
+        return "Ai completat profilul de bază. Datele tale sunt încă orientative, dar deja ai un cadru clar pentru primul diagnostic."
+    }
+
+    private var onboardingNextActionHint: String {
+        if state.primaryBank == nil {
+            return "Fără sursă conectată, diagnosticul tinde să fie estimativ."
+        }
+        if declaredGoal == nil {
+            return "Setează un obiectiv clar ca Solomon să îți optimizeze acțiunile."
+        }
+        if !state.pushAllowed {
+            return "Activează notificările mai târziu; ai nevoie de ele pentru alertă de risc."
+        }
+        return "Surse combinate: mai jos ai pașii care cresc acuratețea în 24h."
+    }
+
+    private var onboardingStartActions: [String] {
+        var actions: [String] = []
+        if state.primaryBank != nil {
+            actions.append("Conectează banca din Setări → Open Banking după ce intri în aplicație.")
+        }
+        if !state.pushAllowed {
+            actions.append("Dacă vrei alerte relevante, activează notificările.")
+        }
+        if state.draftObligations.isEmpty {
+            actions.append("Adaugă o obligație fixă (chirie, rată, abonament) ca să vedem presiunea reală.")
+        }
+        if state.pushAllowed {
+            actions.append("Lasă-ți fluxul de plăți în mișcare 7 zile: Solomon îți va rafina riscul lunar.")
+        }
+        if actions.count < 3 {
+            actions.append("Verifică luna aceasta la intrare: dacă scade disponibilul, oprește impulsul mic.")
+        }
+        return actions
     }
 
     private var totalObligations: Int {

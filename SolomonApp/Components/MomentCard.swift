@@ -17,6 +17,7 @@ public struct MomentCard: View {
     // MARK: - State
 
     @State private var isExpanded = false
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     // MARK: - Init
 
@@ -52,7 +53,7 @@ public struct MomentCard: View {
                 .font(.system(size: 14))
                 .foregroundStyle(Color.white.opacity(0.85))
                 .lineSpacing(2)
-                .animation(.easeInOut(duration: 0.25), value: isExpanded)
+                .animation(.snappy(duration: 0.25), value: isExpanded)
 
             // Footer — timp generat + expand button mint
             HStack {
@@ -91,6 +92,7 @@ public struct MomentCard: View {
                 .stroke(Color.white.opacity(0.08), lineWidth: 1)
         )
         .shadow(color: Color.black.opacity(0.4), radius: 20, x: 0, y: 8)
+        .transition(.scale(scale: 0.98).combined(with: .opacity))
     }
 
     // MARK: - Sub-views
@@ -110,6 +112,8 @@ public struct MomentCard: View {
                 .foregroundStyle(accent.color)
         }
         .frame(width: 36, height: 36)
+        .scaleEffect(reduceMotion ? 1.0 : 0.98)
+        .animation(.spring(response: 0.5, dampingFraction: 0.85), value: isExpanded)
         .shadow(color: accent.color.opacity(0.18), radius: 10)
     }
 
@@ -135,6 +139,8 @@ public struct MomentCard: View {
             .overlay(
                 Capsule().stroke(accent.color.opacity(0.25), lineWidth: 1)
             )
+            .scaleEffect(reduceMotion ? 1.0 : (isExpanded ? 1.0 : 1.02))
+            .animation(.easeInOut(duration: 1.2).repeatForever(autoreverses: true), value: isExpanded)
         }
     }
 

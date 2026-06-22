@@ -27,11 +27,14 @@ public final class SmartLLMProvider: LLMProvider, @unchecked Sendable {
     /// - Parameters:
     ///   - primary: providerul preferat (MLX/Ollama)
     ///   - fallback: providerul de safety net (default Template)
-    ///   - timeout: cât așteptăm primary înainte să cădem pe fallback (default 25s)
+    ///   - timeout: cât așteptăm primary înainte să cădem pe fallback
+    ///             Default 90s — primul inference MLX pe iPhone include Metal shader compilation
+    ///             care poate dura 30-60s. 25s era prea scurt și provoca fallback la template
+    ///             chiar dacă modelul era loaded și funcțional.
     public init(
         primary: any LLMProvider,
         fallback: any LLMProvider = TemplateLLMProvider(),
-        timeout: TimeInterval = 25
+        timeout: TimeInterval = 90
     ) {
         self.primary = primary
         self.fallback = fallback
@@ -43,16 +46,26 @@ public final class SmartLLMProvider: LLMProvider, @unchecked Sendable {
         userContext: String,
         maxWords: Int
     ) async throws -> String {
+        try await generate(systemPrompt: systemPrompt, userContext: userContext, maxWords: maxWords, imageData: nil)
+    }
+
+    /// Varianta multimodal — forwardează imageData la primary; fallback Template ignoră imaginea.
+    public func generate(
+        systemPrompt: String,
+        userContext: String,
+        maxWords: Int,
+        imageData: Data?
+    ) async throws -> String {
         do {
             return try await withTimeout(seconds: timeout) {
                 try await self.primary.generate(
                     systemPrompt: systemPrompt,
                     userContext: userContext,
-                    maxWords: maxWords
+                    maxWords: maxWords,
+                    imageData: imageData
                 )
             }
         } catch {
-            // Log pentru observability (fără PII)
             Self.logger.warning("Primary LLM failed (\(type(of: self.primary), privacy: .public)) → fallback Template: \(error.localizedDescription, privacy: .public)")
             return try await fallback.generate(
                 systemPrompt: systemPrompt,

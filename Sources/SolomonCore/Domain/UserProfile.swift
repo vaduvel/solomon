@@ -145,6 +145,73 @@ public struct FinancialProfile: Codable, Sendable, Hashable {
     }
 }
 
+// MARK: - FinancialPersonality (Asoltanie — "Dragă, unde-s banii?")
+
+/// Cele 4 tipuri financiare descrise de Adrian Asoltanie în cartea "Dragă, unde-s banii?".
+/// Nu există tip bun sau prost — fiecare are puncte forte și slabe.
+public enum FinancialPersonality: String, Codable, Sendable, Hashable, CaseIterable {
+    case spender    // Cheltuitorul — trăiește pentru azi, cheltuie ușor
+    case saver      // Economul — pune deoparte instinctiv, uneori prea precaut
+    case avoider    // Evitantul — refuză să discute despre bani, anxietate
+    case monk       // Călugărul — indiferent, nu se uită în cont
+
+    public var displayNameRO: String {
+        switch self {
+        case .spender: return "Cheltuitor"
+        case .saver:   return "Econom"
+        case .avoider: return "Evitant"
+        case .monk:    return "Călugăr"
+        }
+    }
+
+    public var descriptionRO: String {
+        switch self {
+        case .spender: return "Trăiește pentru azi, cheltuie ușor, e generos."
+        case .saver:   return "Pune deoparte instinctiv, planifică, uneori prea precaut."
+        case .avoider: return "Evită subiectul banilor, simte anxietate când îl deschide."
+        case .monk:    return "Indiferent față de bani, nu se uită în cont, lasă lucrurile să curgă."
+        }
+    }
+
+    public var emoji: String {
+        switch self {
+        case .spender: return "💸"
+        case .saver:   return "🏦"
+        case .avoider: return "🙈"
+        case .monk:    return "🧘"
+        }
+    }
+}
+
+// MARK: - Partner (Solomon Doi)
+
+/// Partenerul de viață, dacă userul activează "Solomon Doi" (couples mode).
+/// Modelul reflectă framework-ul Asoltanie: cunoști tipul partenerului ca să comunici sănătos.
+public struct Partner: Codable, Sendable, Hashable {
+    public var name: String
+    public var addressing: Addressing
+    public var financialPersonality: FinancialPersonality
+    public var monthlyIncomeRON: Int?           // opțional — partenerul poate prefera intimitate
+    public var sharedThresholdRON: Int          // pragul de achiziție comună (Asoltanie)
+    public var meetingDayOfMonth: Int           // ziua lunii pentru întâlnirea financiară (default 5)
+
+    public init(
+        name: String,
+        addressing: Addressing,
+        financialPersonality: FinancialPersonality,
+        monthlyIncomeRON: Int? = nil,
+        sharedThresholdRON: Int = 500,
+        meetingDayOfMonth: Int = 5
+    ) {
+        self.name = name
+        self.addressing = addressing
+        self.financialPersonality = financialPersonality
+        self.monthlyIncomeRON = monthlyIncomeRON
+        self.sharedThresholdRON = sharedThresholdRON
+        self.meetingDayOfMonth = meetingDayOfMonth
+    }
+}
+
 // MARK: - UserProfile
 
 /// Profilul complet al unui utilizator Solomon (combinația de mai sus).
@@ -152,8 +219,37 @@ public struct UserProfile: Codable, Sendable, Hashable {
     public var demographics: DemographicProfile
     public var financials: FinancialProfile
 
-    public init(demographics: DemographicProfile, financials: FinancialProfile) {
+    /// Tipul financiar al userului (opțional — setat în onboarding sau Settings)
+    public var financialPersonality: FinancialPersonality?
+
+    /// Partenerul, dacă "Solomon Doi" e activat
+    public var partner: Partner?
+
+    public init(
+        demographics: DemographicProfile,
+        financials: FinancialProfile,
+        financialPersonality: FinancialPersonality? = nil,
+        partner: Partner? = nil
+    ) {
         self.demographics = demographics
         self.financials = financials
+        self.financialPersonality = financialPersonality
+        self.partner = partner
+    }
+
+    /// True dacă userul are couples mode activat
+    public var isCouplesMode: Bool { partner != nil }
+
+    // Decode safe — câmpurile noi pot lipsi în profiluri vechi
+    private enum CodingKeys: String, CodingKey {
+        case demographics, financials, financialPersonality, partner
+    }
+
+    public init(from decoder: Decoder) throws {
+        let c = try decoder.container(keyedBy: CodingKeys.self)
+        demographics = try c.decode(DemographicProfile.self, forKey: .demographics)
+        financials = try c.decode(FinancialProfile.self, forKey: .financials)
+        financialPersonality = try? c.decode(FinancialPersonality.self, forKey: .financialPersonality)
+        partner = try? c.decode(Partner.self, forKey: .partner)
     }
 }

@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"/><title>Solomon · Obiective</title>
+<link rel="stylesheet" href="_shared.css"/>
+<style>
+.ring-wrap{display:flex;align-items:center;gap:18px;}
+.ring{width:120px;height:120px;flex-shrink:0;position:relative;}
+.ring svg{transform:rotate(-90deg);}
+.ring .pct{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring .pct .v{font-size:28px;font-weight:600;color:#fff;font-feature-settings:'tnum';letter-spacing:-0.8px;}
+.ring .pct .l{font-size:10px;color:rgba(255,255,255,0.4);font-weight:500;letter-spacing:0.4px;margin-top:-2px;}
+.goal-row{padding:14px 16px;}
+.goal-row + .goal-row{border-top:1px solid rgba(255,255,255,0.04);}
+.goal-head{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.goal-ic{width:38px;height:38px;border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.goal-name{flex:1;}
+.goal-name .nm{font-size:14px;font-weight:500;color:#fff;}
+.goal-name .deadline{font-size:11px;color:rgba(255,255,255,0.4);margin-top:1px;}
+.goal-progress{height:6px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden;margin-bottom:6px;}
+.goal-progress div{height:100%;border-radius:3px;}
+.goal-meta{display:flex;justify-content:space-between;font-size:11px;}
+.goal-meta .left{color:rgba(255,255,255,0.6);font-feature-settings:'tnum';}
+.goal-meta .left strong{color:#fff;font-weight:600;}
+.goal-meta .right{color:rgba(255,255,255,0.4);font-feature-settings:'tnum';}
+</style>
+</head><body>
+<div class="iphone">
+  <div class="mesh-1"></div><div class="mesh-2"></div><div class="mesh-3"></div><div class="noise"></div>
+  <div class="layer">
+    <div class="statusbar"><span>9:41</span>
+      <span class="ic">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="none"><path d="M1 8h2v2H1zM5 6h2v4H5zM9 4h2v6H9zM13 1h2v9h-2z" fill="#fff"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10" r="1.5" fill="#fff"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="22" height="11" rx="3" stroke="#fff" stroke-opacity="0.4"/><rect x="3" y="3" width="18" height="7" rx="1.5" fill="#fff"/></svg>
+      </span>
+    </div>
+    <div class="scroll">
+      <div class="appbar">
+        <div>
+          <div class="brand">SOLOMON · OBIECTIVE</div>
+          <div class="h-greet">Pe drum</div>
+        </div>
+        <div class="actions">
+          <button class="iconbtn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></button>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <div class="hero-wrap">
+        <div class="hero-glow"></div>
+        <div class="hero">
+          <div class="badge"><span class="d"></span><span>3 ACTIVE</span></div>
+          <div class="ring-wrap">
+            <div class="ring">
+              <svg width="120" height="120" viewBox="0 0 120 120">
+                <defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#34D399"/><stop offset="1" stop-color="#10B981"/></linearGradient></defs>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="9"/>
+                <circle cx="60" cy="60" r="50" fill="none" stroke="url(#rg)" stroke-width="9" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="135" filter="drop-shadow(0 0 6px rgba(52,211,153,0.4))"/>
+              </svg>
+              <div class="pct"><div class="v">57%</div><div class="l">PROGRES</div></div>
+            </div>
+            <div style="flex:1;">
+              <div class="hero-label">ACUMULAT TOTAL</div>
+              <div class="amt" style="margin-top:2px;">
+                <span class="big" style="font-size:30px;letter-spacing:-1px;">11.450</span><span class="cur">RON</span>
+              </div>
+              <div style="font-size:12px;color:rgba(255,255,255,0.5);margin-top:2px;">din 20.000 țintă</div>
+              <div style="display:flex;gap:6px;margin-top:14px;">
+                <span class="chip mint">+450 lună</span>
+                <span class="chip muted">19 luni</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSIGHT -->
+      <div class="insight">
+        <div class="ic"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="7" r="5"/><path d="M7 4v3l2 1"/></svg></div>
+        <div class="body">
+          <div class="head"><span class="l">SOLOMON · PROIECȚIE</span><span class="t">recalc azi</span></div>
+          <p>Dacă ții ritmul de <strong>+450 RON/lună</strong>, ajungi la fond de urgență în <span class="accent">decembrie 2027</span>. Cu <strong>+200/lună</strong> extra: august 2027.</p>
+          <div class="btn-row">
+            <button class="btn-pri">Crește contribuția</button>
+            <button class="btn-sec">Vezi proiecție</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- LISTA -->
+      <div class="sect"><h2>OBIECTIVELE TALE</h2><span class="meta">3 active</span></div>
+      <div class="list">
+        <div class="goal-row">
+          <div class="goal-head">
+            <div class="goal-ic" style="background:linear-gradient(135deg,rgba(52,211,153,0.18),rgba(52,211,153,0.06));border:1px solid rgba(52,211,153,0.25);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 13h12M3 13V8h10v5"/><path d="M5 8V5l3-3 3 3v3"/></svg></div>
+            <div class="goal-name">
+              <div class="nm">Fond de urgență</div>
+              <div class="deadline">6 luni cheltuieli · până dec 2027</div>
+            </div>
+            <span class="chip mint">on track</span>
+          </div>
+          <div class="goal-progress"><div style="width:57%;background:linear-gradient(90deg,#34D399,#10B981);box-shadow:0 0 8px rgba(52,211,153,0.4);"></div></div>
+          <div class="goal-meta"><span class="left"><strong>11.450</strong> / 20.000 RON</span><span class="right">+450/lună</span></div>
+        </div>
+        <div class="goal-row">
+          <div class="goal-head">
+            <div class="goal-ic" style="background:linear-gradient(135deg,rgba(96,165,250,0.18),rgba(96,165,250,0.06));border:1px solid rgba(96,165,250,0.2);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 11l4-7 3 5 4-3 1 5z"/><path d="M2 14h12"/></svg></div>
+            <div class="goal-name">
+              <div class="nm">Vacanță Norvegia</div>
+              <div class="deadline">iulie 2026 · 14 luni</div>
+            </div>
+            <span class="chip warn">restant</span>
+          </div>
+          <div class="goal-progress"><div style="width:32%;background:linear-gradient(90deg,#60A5FA,#3B82F6);"></div></div>
+          <div class="goal-meta"><span class="left"><strong>2.560</strong> / 8.000 RON</span><span class="right">+180/lună · țintă 388</span></div>
+        </div>
+        <div class="goal-row">
+          <div class="goal-head">
+            <div class="goal-ic" style="background:linear-gradient(135deg,rgba(139,92,246,0.18),rgba(139,92,246,0.06));border:1px solid rgba(139,92,246,0.2);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8B5CF6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="12" height="9" rx="1.5"/><path d="M5 5V3l3-1 3 1v2"/></svg></div>
+            <div class="goal-name">
+              <div class="nm">MacBook Pro</div>
+              <div class="deadline">ian 2026 · 8 luni</div>
+            </div>
+            <span class="chip mint">on track</span>
+          </div>
+          <div class="goal-progress"><div style="width:71%;background:linear-gradient(90deg,#8B5CF6,#7C3AED);"></div></div>
+          <div class="goal-meta"><span class="left"><strong>9.940</strong> / 14.000 RON</span><span class="right">+520/lună</span></div>
+        </div>
+      </div>
+
+      <button class="btn-sec full" style="background:rgba(255,255,255,0.03);border:1px dashed rgba(255,255,255,0.15);color:rgba(255,255,255,0.6);">+ Adaugă obiectiv nou</button>
+    </div>
+
+    <div class="tabbar">
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l8-6 8 6v9a1 1 0 01-1 1h-4v-6H8v6H4a1 1 0 01-1-1z"/></svg><span class="lbl off">Acasă</span></button>
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"><path d="M3 18V8M8 18V4M13 18v-7M18 18v-3"/></svg><span class="lbl off">Analiză</span></button>
+      <button class="nav active"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="11" r="3"/></svg><span class="lbl on">Obiective</span></button>
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="8" r="4"/><path d="M3 19c0-3.5 3.5-6 8-6s8 2.5 8 6"/></svg><span class="lbl off">Profil</span></button>
+    </div>
+  </div>
+</div>
+</body></html>

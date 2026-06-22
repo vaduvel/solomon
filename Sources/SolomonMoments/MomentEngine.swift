@@ -73,7 +73,7 @@ public final class MomentEngine {
         // Validare §7.3 — dacă eșuează retry cu TemplateLLMProvider (fallback garantat valid)
         let validation = validator.validate(
             output: initial.llmResponse,
-            criticalNumbers: [],    // orchestratorul nu expune numerele critice direct; validăm RO + length
+            criticalNumbers: collectCriticalNumbers(snapshot: snapshot),
             maxWords: 150
         )
         if !validation.passed {
@@ -84,6 +84,22 @@ public final class MomentEngine {
         }
 
         return initial
+    }
+
+    private func collectCriticalNumbers(snapshot: Snapshot) -> [Int] {
+        let obligationsTotal = snapshot.obligations.reduce(0) { $0 + $1.amount.amount }
+        let activeGoals = snapshot.goals
+            .filter { $0.amountSaved.amount < $0.amountTarget.amount }
+            .prefix(3)
+            .flatMap { [$0.amountSaved.amount, $0.amountTarget.amount, max(0, $0.amountTarget.amount - $0.amountSaved.amount)] }
+
+        let txs = snapshot.transactions.suffix(20)
+        let inIncoming = txs.filter { $0.isIncoming }.reduce(0) { $0 + $1.amount.amount }
+        let inOutgoing = txs.filter { $0.isOutgoing }.reduce(0) { $0 + $1.amount.amount }
+        let unique = Set([obligationsTotal, inIncoming, inOutgoing] + activeGoals)
+        return Array(unique)
+            .filter { $0 > 0 }
+            .sorted()
     }
 
     public func selectedType(snapshot: Snapshot) -> MomentType? {

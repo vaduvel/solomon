@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8"/>
+<title>Solomon · Design Overview</title>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<style>
+  html,body{margin:0;padding:0;height:100%;background:#f0eee9;font-family:-apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow:hidden;}
+  #root{width:100%;height:100%;}
+  .frame{display:block;width:100%;height:100%;border:0;background:#050608;border-radius:24px;overflow:hidden;}
+  .ds-card{background:#fff;border-radius:6px;overflow:hidden;width:100%;height:100%;}
+  .ds-card iframe{width:100%;height:100%;border:0;display:block;}
+</style>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script type="text/babel" src="design-canvas.jsx"></script>
+<script type="text/babel" src="tweaks-panel.jsx"></script>
+</head>
+<body>
+<div id="root"></div>
+
+<script type="text/babel">
+const W = 360, H = 720;       // mobile artboards
+const DOC_W = 1200, DOC_H = 760;  // tokens / components docs
+
+// Reusable iframe artboard for our HTML screens
+const Frame = ({ src }) => <iframe className="frame" src={src} loading="lazy" />;
+
+// Doc artboard (tokens/components pages have light dark surfaces inside)
+const DocFrame = ({ src }) => (
+  <div style={{width:'100%',height:'100%',background:'#0A0B0E',borderRadius:6,overflow:'hidden'}}>
+    <iframe className="frame" src={src} loading="lazy" style={{borderRadius:0}}/>
+  </div>
+);
+
+// Inline cover slate
+const Cover = () => (
+  <div style={{
+    width:'100%',height:'100%',background:'#050608',color:'#fff',
+    display:'flex',flexDirection:'column',justifyContent:'space-between',
+    padding:'48px 40px',boxSizing:'border-box',
+    borderRadius:6,
+    backgroundImage:'radial-gradient(60% 50% at 30% 20%, rgba(0,200,150,0.18), transparent 60%), radial-gradient(40% 40% at 80% 90%, rgba(0,200,150,0.10), transparent 60%)',
+    fontFamily:'-apple-system,BlinkMacSystemFont,system-ui,sans-serif',
+  }}>
+    <div>
+      <div style={{display:'flex',alignItems:'center',gap:10,marginBottom:32}}>
+        <div style={{width:36,height:36,borderRadius:9,background:'linear-gradient(135deg,#00C896,#005C44)',display:'flex',alignItems:'center',justifyContent:'center',fontSize:14,fontWeight:800,color:'#04140E',boxShadow:'0 0 24px rgba(0,200,150,0.5)'}}>S</div>
+        <div style={{fontSize:13,fontWeight:700,letterSpacing:'0.18em',textTransform:'uppercase',color:'rgba(255,255,255,0.6)'}}>Solomon</div>
+      </div>
+      <div style={{fontSize:56,fontWeight:700,letterSpacing:'-0.025em',lineHeight:1.05,marginBottom:16}}>Banking pentru<br/>oameni cu obligații.</div>
+      <div style={{fontSize:18,color:'rgba(255,255,255,0.65)',maxWidth:540,lineHeight:1.5}}>Un consilier financiar AI care înțelege presiunea reală — credite, rate, salariu lunar — și îți spune <i>azi</i> ce poți cheltui fără să ratezi nimic.</div>
+    </div>
+    <div style={{display:'flex',justifyContent:'space-between',alignItems:'flex-end',fontSize:11,fontFamily:'ui-monospace,monospace',letterSpacing:'0.1em',textTransform:'uppercase',color:'rgba(255,255,255,0.4)'}}>
+      <div>Hi-fi prototype · v0.1</div>
+      <div>RO · 2026</div>
+    </div>
+  </div>
+);
+
+const Principles = () => {
+  const items = [
+    ['01', 'Tonul e calm, nu agresiv', 'Un consilier care îți vorbește direct, fără emoji, fără hype. Verde mint pentru bani, niciun gradient zgomotos.'],
+    ['02', 'Cifrele conduc', 'Tipografia tabular monospace evidențiază sumele. Tot UI-ul se așază în jurul lor.'],
+    ['03', 'Materiale, nu culori', 'Sticla iOS 26 (mat-thin/regular/thick) construiește profunzime fără saturație. Mintul rămâne pentru accent.'],
+    ['04', 'Ritm editorial', 'Numere mari (01, 02) introduc secțiuni — îți simți povestea financiară, nu doar datele.'],
+  ];
+  return (
+    <div style={{width:'100%',height:'100%',background:'#fafaf7',color:'#1a1a1a',padding:'56px 64px',boxSizing:'border-box',borderRadius:6,fontFamily:'-apple-system,BlinkMacSystemFont,system-ui,sans-serif',display:'flex',flexDirection:'column',gap:32}}>
+      <div>
+        <div style={{fontSize:11,fontWeight:700,letterSpacing:'0.18em',textTransform:'uppercase',color:'rgba(0,0,0,0.45)'}}>Principii de design</div>
+        <div style={{fontSize:42,fontWeight:700,letterSpacing:'-0.02em',marginTop:8}}>Patru reguli care țin sistemul împreună.</div>
+      </div>
+      <div style={{display:'grid',gridTemplateColumns:'1fr 1fr',gap:'28px 40px',flex:1}}>
+        {items.map(([n,t,d])=>(
+          <div key={n} style={{display:'flex',gap:16}}>
+            <div style={{fontFamily:'ui-monospace,monospace',fontSize:13,fontWeight:700,color:'#00946F',letterSpacing:'0.1em'}}>{n}</div>
+            <div>
+              <div style={{fontSize:18,fontWeight:700,letterSpacing:'-0.01em',marginBottom:6}}>{t}</div>
+              <div style={{fontSize:14,color:'rgba(0,0,0,0.6)',lineHeight:1.55}}>{d}</div>
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────────────
+// TWEAKS — global palette/density toggles
+// ─────────────────────────────────────────────────────
+const TWEAKS_DEFAULTS = /*EDITMODE-BEGIN*/{
+  "showLabels": true,
+  "compactSpacing": true
+}/*EDITMODE-END*/;
+
+function Tweaks() {
+  const [t, setTweak] = useTweaks(TWEAKS_DEFAULTS);
+  React.useEffect(()=>{
+    document.documentElement.style.setProperty('--dc-gap', t.compactSpacing ? '40px' : '80px');
+  }, [t.compactSpacing]);
+  return (
+    <TweaksPanel title="Solomon · Canvas">
+      <TweakSection label="Vizualizare">
+        <TweakToggle label="Etichete artboards" value={t.showLabels} onChange={v=>setTweak('showLabels',v)}/>
+        <TweakToggle label="Spațiere compactă" value={t.compactSpacing} onChange={v=>setTweak('compactSpacing',v)}/>
+      </TweakSection>
+      <TweakSection label="Notă">
+        <div style={{fontSize:12,color:'rgba(60,50,40,0.7)',lineHeight:1.5}}>
+          Fiecare artboard se poate deschide fullscreen pentru focus. Trage de mâner ca să reordonezi.
+        </div>
+      </TweakSection>
+    </TweaksPanel>
+  );
+}
+
+// ─────────────────────────────────────────────────────
+// CANVAS
+// ─────────────────────────────────────────────────────
+function App() {
+  return (
+    <>
+      <DesignCanvas docTitle="Solomon · Hi-Fi Design System" docSubtitle="O aplicație financiară pentru România · 11 ecrane · iOS 26 materials">
+
+        <DCSection id="intro" title="Intro" subtitle="Despre produs și principii">
+          <DCArtboard id="cover" label="Cover · pitch" width={760} height={500}>
+            <Cover/>
+          </DCArtboard>
+          <DCArtboard id="principles" label="Principii de design" width={760} height={500}>
+            <Principles/>
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="foundations" title="Fundație" subtitle="Tokens & componente — sursa de adevăr">
+          <DCArtboard id="tokens" label="Design tokens · culori, type, materiale, motion" width={DOC_W} height={DOC_H}>
+            <DocFrame src="ds/tokens.html"/>
+          </DCArtboard>
+          <DCArtboard id="components" label="Componente · butoane, carduri, pills, forms" width={DOC_W} height={DOC_H}>
+            <DocFrame src="ds/components.html"/>
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="primary" title="Ecrane principale" subtitle="Fluxul zilnic — Wallet, Analiză, Obiective, Setări">
+          <DCArtboard id="wallet" label="Wallet · home · Safe to Spend" width={W} height={H}>
+            <Frame src="screens/wallet.html"/>
+          </DCArtboard>
+          <DCArtboard id="analysis" label="Analiză · breakdown lunar" width={W} height={H}>
+            <Frame src="screens/analysis.html"/>
+          </DCArtboard>
+          <DCArtboard id="goals" label="Obiective · vacanță, urgență, tehnologie" width={W} height={H}>
+            <Frame src="screens/goals.html"/>
+          </DCArtboard>
+          <DCArtboard id="settings" label="Setări · profil, Solomon AI, alerte" width={W} height={H}>
+            <Frame src="screens/settings.html"/>
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="solomon" title="Solomon AI" subtitle="Insight-uri active — momentele unde Solomon intervine">
+          <DCArtboard id="audit" label="Audit abonamente · −104 RON/lună" width={W} height={H}>
+            <Frame src="screens/subscription-audit.html"/>
+          </DCArtboard>
+          <DCArtboard id="afford" label="Pot să-mi permit? · calculator" width={W} height={H}>
+            <Frame src="screens/can-i-afford.html"/>
+          </DCArtboard>
+          <DCArtboard id="alerts" label="Alerte · sheet" width={W} height={H}>
+            <Frame src="screens/alerts.html"/>
+          </DCArtboard>
+          <DCArtboard id="spiral" label="Spiral · alertă critică + plan" width={W} height={H}>
+            <Frame src="screens/spiral.html"/>
+          </DCArtboard>
+        </DCSection>
+
+        <DCSection id="forms" title="Forms · pattern" subtitle="Editare obiectiv & abonament — câmpuri grupate, tabular numerics">
+          <DCArtboard id="goal-edit" label="Editare obiectiv · auto-deduce" width={W} height={H}>
+            <Frame src="screens/goal-edit.html"/>
+          </DCArtboard>
+          <DCArtboard id="sub-edit" label="Editare abonament · usage detail" width={W} height={H}>
+            <Frame src="screens/sub-edit.html"/>
+          </DCArtboard>
+        </DCSection>
+
+      </DesignCanvas>
+      <Tweaks/>
+    </>
+  );
+}
+
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
+</script>
+</body>
+</html>

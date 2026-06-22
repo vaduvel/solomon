@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"/><title>Solomon · Analiză</title>
+<link rel="stylesheet" href="_shared.css"/>
+<style>
+.bars{display:flex;align-items:flex-end;gap:6px;height:120px;margin:14px 0 16px;padding:0 2px;}
+.bar{flex:1;background:linear-gradient(180deg,rgba(96,165,250,0.4),rgba(96,165,250,0.1));border-radius:6px;position:relative;border:1px solid rgba(96,165,250,0.15);}
+.bar.active{background:linear-gradient(180deg,var(--blue),rgba(96,165,250,0.3));box-shadow:0 0 16px rgba(96,165,250,0.4);}
+.bar.over{background:linear-gradient(180deg,var(--rose),rgba(251,113,133,0.2));border-color:rgba(251,113,133,0.3);}
+.bar-labels{display:flex;justify-content:space-between;font-size:10px;color:rgba(255,255,255,0.35);padding:0 2px;}
+.cat-row{padding:13px 16px;display:flex;align-items:center;gap:12px;}
+.cat-row + .cat-row{border-top:1px solid rgba(255,255,255,0.04);}
+.cat-bar{height:4px;background:rgba(255,255,255,0.05);border-radius:2px;margin-top:6px;overflow:hidden;}
+.cat-bar div{height:100%;border-radius:2px;}
+.cat-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+</style>
+</head><body>
+<div class="iphone">
+  <div class="mesh-1 mesh-blue-1"></div><div class="mesh-2"></div><div class="mesh-3"></div><div class="noise"></div>
+  <div class="layer">
+    <div class="statusbar"><span>9:41</span>
+      <span class="ic">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="none"><path d="M1 8h2v2H1zM5 6h2v4H5zM9 4h2v6H9zM13 1h2v9h-2z" fill="#fff"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10" r="1.5" fill="#fff"/><path d="M8 2.5c2.4 0 4.6.9 6.3 2.4l1.4-1.5C13.6 1.4 10.9.3 8 .3S2.4 1.4.3 3.4l1.4 1.5C3.4 3.4 5.6 2.5 8 2.5z" fill="#fff"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="22" height="11" rx="3" stroke="#fff" stroke-opacity="0.4"/><rect x="3" y="3" width="18" height="7" rx="1.5" fill="#fff"/></svg>
+      </span>
+    </div>
+    <div class="scroll">
+      <div class="appbar">
+        <div>
+          <div class="brand">SOLOMON · ANALIZĂ</div>
+          <div class="h-greet">Aprilie</div>
+        </div>
+        <div class="actions">
+          <button class="iconbtn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M2 4h10M2 7h10M2 10h7"/></svg></button>
+          <button class="iconbtn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><path d="M7 1v12M2 6l5-5 5 5"/></svg></button>
+        </div>
+      </div>
+
+      <div class="pills">
+        <div class="pill">Săpt.</div>
+        <div class="pill active">Lună</div>
+        <div class="pill">3 luni</div>
+        <div class="pill">An</div>
+      </div>
+
+      <!-- HERO breakdown -->
+      <div class="hero-wrap">
+        <div class="hero-glow blue"></div>
+        <div class="hero blue">
+          <div class="badge blue"><span class="d"></span><span>CHELTUIT</span></div>
+          <div class="hero-label">TOTAL APRILIE · 22 ZILE</div>
+          <div class="amt">
+            <span class="big">4.187</span><span class="dec">,40</span><span class="cur">RON</span>
+          </div>
+          <div class="amt-meta">
+            <span style="color:var(--rose)">↑ +12% vs martie</span><span class="div"></span><span>190/zi</span>
+          </div>
+          <div class="bars">
+            <div class="bar" style="height:42%;"></div>
+            <div class="bar" style="height:58%;"></div>
+            <div class="bar over" style="height:88%;"></div>
+            <div class="bar" style="height:64%;"></div>
+            <div class="bar active" style="height:72%;"></div>
+            <div class="bar" style="height:38%;"></div>
+            <div class="bar" style="height:54%;"></div>
+          </div>
+          <div class="bar-labels">
+            <span>S1</span><span>S2</span><span>S3 ↑</span><span>S4</span><span>S5 ←</span><span>S6</span><span>S7</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSIGHT -->
+      <div class="insight rose">
+        <div class="ic rose"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="#FB7185" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1l6 11H1z"/><path d="M7 5v3M7 10v.5"/></svg></div>
+        <div class="body">
+          <div class="head"><span class="l rose">SOLOMON · DETECȚIE</span><span class="t">săpt. 3</span></div>
+          <p>Cheltuielile pe <strong>Mâncare livrată</strong> au crescut <span class="accent-rose">+187 RON</span> săptămâna 3. Pattern: vineri-seară Glovo + sâmbătă Bolt Food.</p>
+          <div class="btn-row">
+            <button class="btn-pri rose">Setează limită</button>
+            <button class="btn-sec">Vezi tranzacții</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats">
+        <div class="stat">
+          <div class="top">
+            <div class="stat-ic mint"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round"><path d="M2 12L7 7l3 3 4-5"/></svg></div>
+            <span class="lbl">VENIT</span>
+          </div>
+          <div class="nm">Salariu + freelance</div>
+          <div class="val">8.450 RON</div>
+          <div class="meta mint">+450 vs martie</div>
+        </div>
+        <div class="stat">
+          <div class="top">
+            <div class="stat-ic violet"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#8B5CF6" stroke-width="1.6" stroke-linecap="round"><path d="M2 7h10M7 2v10"/></svg></div>
+            <span class="lbl">RATE ECON.</span>
+          </div>
+          <div class="nm">din venit</div>
+          <div class="val">31%</div>
+          <div class="meta muted">țintă 35%</div>
+        </div>
+      </div>
+
+      <!-- CATEGORII -->
+      <div class="sect"><h2>CATEGORII · APRILIE</h2><span class="meta">5 din 12</span></div>
+      <div class="list">
+        <div class="cat-row">
+          <div class="cat-ic" style="background:linear-gradient(135deg,rgba(251,113,133,0.18),rgba(251,113,133,0.06));border:1px solid rgba(251,113,133,0.25);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FB7185" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h10v6a1 1 0 01-1 1H4a1 1 0 01-1-1z"/><path d="M5 6V4a3 3 0 016 0v2"/></svg></div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:14px;color:#fff;font-weight:500;">Mâncare livrată</span>
+              <span style="font-size:14px;color:#FB7185;font-weight:600;font-feature-settings:'tnum';">847 RON</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
+              <span style="font-size:11px;color:rgba(255,255,255,0.4);">peste limită 600</span>
+              <span class="chip rose">+247</span>
+            </div>
+            <div class="cat-bar"><div style="width:100%;background:linear-gradient(90deg,#FB7185,#E11D48);"></div></div>
+          </div>
+        </div>
+        <div class="cat-row">
+          <div class="cat-ic" style="background:linear-gradient(135deg,rgba(96,165,250,0.18),rgba(96,165,250,0.06));border:1px solid rgba(96,165,250,0.2);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 8h12M2 8l3-5h6l3 5M2 8v5h12V8"/><circle cx="5" cy="11" r="1"/><circle cx="11" cy="11" r="1"/></svg></div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:14px;color:#fff;font-weight:500;">Transport</span>
+              <span style="font-size:14px;color:#fff;font-weight:600;font-feature-settings:'tnum';">412 RON</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
+              <span style="font-size:11px;color:rgba(255,255,255,0.4);">limită 500</span>
+              <span class="chip mint">-88</span>
+            </div>
+            <div class="cat-bar"><div style="width:82%;background:linear-gradient(90deg,#60A5FA,#3B82F6);"></div></div>
+          </div>
+        </div>
+        <div class="cat-row">
+          <div class="cat-ic" style="background:linear-gradient(135deg,rgba(251,191,36,0.18),rgba(251,191,36,0.06));border:1px solid rgba(251,191,36,0.2);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 4h12v9H2z"/><path d="M2 7h12"/></svg></div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:14px;color:#fff;font-weight:500;">Cumpărături zilnice</span>
+              <span style="font-size:14px;color:#fff;font-weight:600;font-feature-settings:'tnum';">682 RON</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
+              <span style="font-size:11px;color:rgba(255,255,255,0.4);">limită 800</span>
+              <span class="chip warn">85%</span>
+            </div>
+            <div class="cat-bar"><div style="width:85%;background:linear-gradient(90deg,#FBBF24,#F59E0B);"></div></div>
+          </div>
+        </div>
+        <div class="cat-row">
+          <div class="cat-ic" style="background:linear-gradient(135deg,rgba(139,92,246,0.18),rgba(139,92,246,0.06));border:1px solid rgba(139,92,246,0.2);"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#8B5CF6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="6"/><path d="M8 5v3l2 1"/></svg></div>
+          <div style="flex:1;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:14px;color:#fff;font-weight:500;">Subscriptii</span>
+              <span style="font-size:14px;color:#fff;font-weight:600;font-feature-settings:'tnum';">218 RON</span>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-top:2px;">
+              <span style="font-size:11px;color:rgba(255,255,255,0.4);">12 active · 3 nefolosite</span>
+              <span class="chip muted">audit</span>
+            </div>
+            <div class="cat-bar"><div style="width:54%;background:linear-gradient(90deg,#8B5CF6,#7C3AED);"></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabbar">
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l8-6 8 6v9a1 1 0 01-1 1h-4v-6H8v6H4a1 1 0 01-1-1z"/></svg><span class="lbl off">Acasă</span></button>
+      <button class="nav active"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round"><path d="M3 18V8M8 18V4M13 18v-7M18 18v-3"/></svg><span class="lbl on">Analiză</span></button>
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="11" r="3"/></svg><span class="lbl off">Obiective</span></button>
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="8" r="4"/><path d="M3 19c0-3.5 3.5-6 8-6s8 2.5 8 6"/></svg><span class="lbl off">Profil</span></button>
+    </div>
+  </div>
+</div>
+</body></html>

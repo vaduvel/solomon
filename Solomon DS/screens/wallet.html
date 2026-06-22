@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"/><title>Solomon · Acasă</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg:#050505;
+  --mint:#34D399;
+  --mint-2:#10B981;
+  --mint-light:#6EE7B7;
+  --blue:#60A5FA;
+  --amber:#FBBF24;
+  --violet:#8B5CF6;
+  --fg:#fff;
+  --fg-2:rgba(255,255,255,0.55);
+  --fg-3:rgba(255,255,255,0.40);
+  --fg-4:rgba(255,255,255,0.25);
+  --hairline:rgba(255,255,255,0.06);
+  --hairline-2:rgba(255,255,255,0.04);
+  --glass-1:rgba(255,255,255,0.04);
+  --glass-2:rgba(255,255,255,0.015);
+}
+body{
+  font-family:-apple-system,'SF Pro Display',system-ui,sans-serif;
+  background:#1a1a1a;min-height:100vh;
+  display:flex;justify-content:center;align-items:center;padding:32px;
+}
+.iphone{
+  width:393px;height:852px;background:var(--bg);
+  border-radius:48px;overflow:hidden;position:relative;
+  border:1px solid rgba(255,255,255,0.06);
+  box-shadow:0 0 0 8px #1d1d1d, 0 0 0 9px rgba(255,255,255,0.04);
+}
+/* Mesh */
+.mesh-1,.mesh-2,.mesh-3{position:absolute;pointer-events:none;z-index:0;filter:blur(60px);}
+.mesh-1{top:-100px;left:-80px;width:380px;height:380px;background:radial-gradient(circle,rgba(52,211,153,0.18) 0%,rgba(52,211,153,0.04) 40%,transparent 70%);}
+.mesh-2{top:200px;right:-120px;width:320px;height:320px;background:radial-gradient(circle,rgba(96,165,250,0.12) 0%,rgba(96,165,250,0.02) 40%,transparent 70%);filter:blur(50px);}
+.mesh-3{bottom:100px;left:-60px;width:280px;height:280px;background:radial-gradient(circle,rgba(139,92,246,0.10) 0%,rgba(139,92,246,0.02) 40%,transparent 70%);filter:blur(50px);}
+.noise{position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,0.015) 1px,transparent 1px);background-size:3px 3px;pointer-events:none;z-index:1;}
+.layer{position:relative;z-index:2;height:100%;}
+
+.statusbar{display:flex;justify-content:space-between;align-items:center;padding:16px 28px 8px;font-size:15px;color:#fff;font-weight:600;font-feature-settings:'tnum';}
+.statusbar .ic{display:flex;gap:6px;align-items:center;}
+.scroll{padding:8px 24px 100px;}
+
+.appbar{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:24px;padding-top:8px;}
+.brand{font-size:11px;color:rgba(255,255,255,0.45);letter-spacing:1.4px;font-weight:600;text-transform:uppercase;}
+.h-greet{font-size:28px;font-weight:600;color:#fff;letter-spacing:-0.5px;margin-top:4px;white-space:nowrap;}
+.actions{display:flex;gap:8px;}
+.iconbtn{
+  width:38px;height:38px;border-radius:12px;
+  background:var(--glass-1);backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.08);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);
+  position:relative;color:#fff;
+}
+.iconbtn .dot{position:absolute;top:8px;right:8px;width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);}
+
+/* HERO */
+.hero-wrap{position:relative;margin-bottom:16px;}
+.hero-glow{position:absolute;top:-10px;right:20px;width:120px;height:120px;background:radial-gradient(circle,rgba(52,211,153,0.25) 0%,transparent 70%);filter:blur(30px);pointer-events:none;}
+.hero{
+  background:linear-gradient(155deg,rgba(52,211,153,0.08) 0%,rgba(52,211,153,0.02) 50%,rgba(255,255,255,0.02) 100%);
+  backdrop-filter:blur(40px);
+  border:1px solid rgba(52,211,153,0.18);
+  border-radius:24px;padding:24px;position:relative;overflow:hidden;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.06), 0 20px 40px -20px rgba(0,0,0,0.5);
+}
+.hero::before{content:'';position:absolute;top:0;left:0;right:0;height:1px;background:linear-gradient(90deg,transparent,rgba(52,211,153,0.4),transparent);}
+.badge{
+  position:absolute;top:20px;right:20px;
+  display:flex;align-items:center;gap:6px;
+  padding:5px 10px;
+  background:rgba(52,211,153,0.08);
+  border:1px solid rgba(52,211,153,0.2);
+  border-radius:100px;backdrop-filter:blur(10px);
+}
+.badge .d{width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 10px var(--mint);}
+.badge span{font-size:10px;color:var(--mint-light);font-weight:600;letter-spacing:0.6px;}
+.hero-label{font-size:11px;color:rgba(255,255,255,0.45);font-weight:500;letter-spacing:0.7px;}
+.amt{
+  display:flex;align-items:baseline;gap:4px;margin-top:6px;
+  font-feature-settings:'tnum';font-variant-numeric:tabular-nums;
+}
+.amt .big{font-size:46px;font-weight:600;color:#fff;letter-spacing:-1.8px;text-shadow:0 0 30px rgba(52,211,153,0.15);}
+.amt .dec{font-size:24px;font-weight:500;color:rgba(255,255,255,0.4);letter-spacing:-0.5px;}
+.amt .cur{font-size:13px;color:rgba(255,255,255,0.4);margin-left:6px;font-weight:500;}
+.amt-meta{display:flex;align-items:center;gap:8px;margin:6px 0 22px;}
+.amt-meta span{font-size:13px;color:rgba(255,255,255,0.55);}
+.amt-meta .div{width:3px;height:3px;border-radius:50%;background:rgba(255,255,255,0.25);}
+
+.alloc{height:7px;background:rgba(255,255,255,0.04);border-radius:4px;display:flex;overflow:hidden;gap:2px;box-shadow:inset 0 1px 1px rgba(0,0,0,0.2);margin-bottom:10px;}
+.alloc div{border-radius:4px;}
+.alloc .ob{background:linear-gradient(90deg,var(--mint),var(--mint-2));box-shadow:0 0 8px rgba(52,211,153,0.4);}
+.alloc .sv{background:linear-gradient(90deg,var(--blue),#3B82F6);}
+.alloc .bf{background:linear-gradient(90deg,var(--amber),#F59E0B);}
+.alloc .rt{background:rgba(255,255,255,0.10);}
+.legend{display:flex;justify-content:space-between;padding-top:4px;font-size:11px;color:rgba(255,255,255,0.5);}
+.legend .swatch{display:inline-block;width:5px;height:5px;border-radius:50%;margin-right:5px;vertical-align:middle;}
+
+/* INSIGHT */
+.insight{
+  background:linear-gradient(135deg,rgba(255,255,255,0.04) 0%,rgba(255,255,255,0.02) 100%);
+  backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:18px;padding:16px;margin-bottom:16px;
+  display:flex;gap:12px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.04), 0 8px 24px -12px rgba(0,0,0,0.4);
+  position:relative;overflow:hidden;
+}
+.insight::before{content:'';position:absolute;top:0;left:16px;right:16px;height:1px;background:linear-gradient(90deg,transparent,rgba(52,211,153,0.3),transparent);}
+.insight .ic{
+  width:36px;height:36px;border-radius:11px;
+  background:linear-gradient(135deg,rgba(52,211,153,0.18),rgba(52,211,153,0.06));
+  border:1px solid rgba(52,211,153,0.25);
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  box-shadow:0 0 20px rgba(52,211,153,0.15), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.insight .body{flex:1;min-width:0;}
+.insight .head{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;}
+.insight .head .l{font-size:11px;color:var(--mint-light);font-weight:600;letter-spacing:0.5px;}
+.insight .head .t{font-size:11px;color:rgba(255,255,255,0.35);}
+.insight p{font-size:14px;color:rgba(255,255,255,0.85);line-height:1.45;margin:0 0 12px;}
+.insight p strong{color:#fff;font-weight:500;}
+.insight p .accent{color:var(--mint);font-weight:500;}
+.btn-row{display:flex;gap:8px;}
+.btn-pri{
+  background:linear-gradient(180deg,var(--mint),var(--mint-2));
+  border:none;border-radius:9px;padding:7px 14px;
+  font-size:12px;font-weight:600;color:#052E16;cursor:pointer;
+  box-shadow:0 4px 12px -2px rgba(52,211,153,0.4), inset 0 1px 0 rgba(255,255,255,0.2);
+}
+.btn-sec{
+  background:rgba(255,255,255,0.04);
+  border:1px solid rgba(255,255,255,0.1);
+  border-radius:9px;padding:7px 14px;
+  font-size:12px;font-weight:500;color:rgba(255,255,255,0.7);cursor:pointer;
+  backdrop-filter:blur(10px);
+}
+
+/* STATS GRID */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:24px;}
+.stat{
+  background:linear-gradient(135deg,rgba(255,255,255,0.04) 0%,rgba(255,255,255,0.015) 100%);
+  backdrop-filter:blur(20px);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:16px;padding:14px;position:relative;
+  box-shadow:0 4px 16px -8px rgba(0,0,0,0.3), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+.stat .top{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:10px;}
+.stat .stat-ic{width:30px;height:30px;border-radius:9px;display:flex;align-items:center;justify-content:center;}
+.stat-ic.blue{background:linear-gradient(135deg,rgba(96,165,250,0.18),rgba(96,165,250,0.05));border:1px solid rgba(96,165,250,0.2);}
+.stat-ic.amber{background:linear-gradient(135deg,rgba(251,191,36,0.18),rgba(251,191,36,0.05));border:1px solid rgba(251,191,36,0.2);}
+.stat .lbl{font-size:10px;color:rgba(255,255,255,0.4);font-weight:500;letter-spacing:0.4px;}
+.stat .nm{font-size:11px;color:rgba(255,255,255,0.5);margin-top:2px;}
+.stat .val{font-size:17px;font-weight:600;color:#fff;font-feature-settings:'tnum';letter-spacing:-0.3px;margin-top:2px;}
+.stat .meta{font-size:11px;margin-top:2px;}
+.stat .meta.warn{color:var(--amber);}
+.stat .meta.muted{color:rgba(255,255,255,0.45);}
+
+/* SECTION */
+.sect{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;padding:0 4px;}
+.sect h2{font-size:12px;color:rgba(255,255,255,0.5);font-weight:600;letter-spacing:0.6px;}
+.sect .meta{font-size:12px;color:rgba(255,255,255,0.45);}
+
+/* ACCOUNTS */
+.accs{
+  background:linear-gradient(135deg,rgba(255,255,255,0.035) 0%,rgba(255,255,255,0.015) 100%);
+  backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 4px 20px -8px rgba(0,0,0,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+  margin-bottom:16px;
+}
+.acc{padding:14px 16px;display:flex;align-items:center;gap:12px;}
+.acc + .acc{border-top:1px solid rgba(255,255,255,0.04);}
+.acc .logo{
+  width:38px;height:38px;border-radius:11px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:12px;letter-spacing:-0.3px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.2);
+  flex-shrink:0;
+}
+.logo.ing{background:linear-gradient(135deg,#FF6B00,#E55A00);color:#fff;box-shadow:0 4px 12px -4px rgba(255,107,0,0.5), inset 0 1px 0 rgba(255,255,255,0.2);}
+.logo.bt{background:linear-gradient(135deg,#FFEB00,#FACC15);color:#1a1a1a;box-shadow:0 4px 12px -4px rgba(255,235,0,0.4), inset 0 1px 0 rgba(255,255,255,0.4);}
+.logo.cash{background:linear-gradient(135deg,rgba(52,211,153,0.18),rgba(52,211,153,0.06));border:1px solid rgba(52,211,153,0.25);box-shadow:inset 0 1px 0 rgba(255,255,255,0.06);}
+.acc .info{flex:1;min-width:0;}
+.acc .nm{font-size:14px;font-weight:500;color:#fff;}
+.acc .iban{font-size:12px;color:rgba(255,255,255,0.4);font-feature-settings:'tnum';margin-top:1px;}
+.acc .bal{text-align:right;}
+.acc .bal .num{font-size:15px;font-weight:600;color:#fff;font-feature-settings:'tnum';letter-spacing:-0.3px;}
+.acc .bal .cur{font-size:11px;color:rgba(255,255,255,0.35);margin-top:1px;}
+
+/* TABBAR */
+.tabbar{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(10,10,10,0.7);
+  backdrop-filter:blur(40px) saturate(180%);
+  border-top:1px solid rgba(255,255,255,0.06);
+  padding:12px 24px 28px;
+  display:flex;justify-content:space-around;
+  box-shadow:0 -8px 32px -8px rgba(0,0,0,0.4);
+}
+.nav{background:none;border:none;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;padding:4px 12px;position:relative;}
+.nav.active svg{filter:drop-shadow(0 0 6px rgba(52,211,153,0.4));}
+.nav .lbl{font-size:10px;font-weight:500;}
+.nav .lbl.on{color:var(--mint);font-weight:600;}
+.nav .lbl.off{color:rgba(255,255,255,0.4);}
+.nav .ndot{position:absolute;top:-2px;right:6px;width:6px;height:6px;border-radius:50%;background:var(--mint);box-shadow:0 0 8px var(--mint);}
+</style></head><body>
+<div class="iphone">
+  <div class="mesh-1"></div><div class="mesh-2"></div><div class="mesh-3"></div><div class="noise"></div>
+  <div class="layer">
+
+    <div class="statusbar">
+      <span>9:41</span>
+      <span class="ic">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="none"><path d="M1 8h2v2H1zM5 6h2v4H5zM9 4h2v6H9zM13 1h2v9h-2z" fill="#fff"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><path d="M8 2.5c2.4 0 4.6.9 6.3 2.4l1.4-1.5C13.6 1.4 10.9.3 8 .3S2.4 1.4.3 3.4l1.4 1.5C3.4 3.4 5.6 2.5 8 2.5z" fill="#fff"/><path d="M8 6.3c1.4 0 2.7.5 3.7 1.4l1.5-1.5c-1.4-1.3-3.2-2-5.2-2s-3.8.7-5.2 2l1.5 1.5c1-.9 2.3-1.4 3.7-1.4z" fill="#fff"/><circle cx="8" cy="10" r="1.5" fill="#fff"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="22" height="11" rx="3" stroke="#fff" stroke-opacity="0.4"/><rect x="3" y="3" width="18" height="7" rx="1.5" fill="#fff"/><rect x="24" y="4.5" width="1.5" height="4" rx="0.5" fill="#fff" fill-opacity="0.4"/></svg>
+      </span>
+    </div>
+
+    <div class="scroll">
+
+      <div class="appbar">
+        <div>
+          <div class="brand">SOLOMON</div>
+          <div class="h-greet">Bună, Andrei</div>
+        </div>
+        <div class="actions">
+          <button class="iconbtn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="M14 14l-3-3"/></svg></button>
+          <button class="iconbtn"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a5 5 0 0110 0v3l1.5 2H1.5L3 9z"/><path d="M5.5 12a2.5 2.5 0 005 0"/></svg><span class="dot"></span></button>
+        </div>
+      </div>
+
+      <!-- HERO -->
+      <div class="hero-wrap">
+        <div class="hero-glow"></div>
+        <div class="hero">
+          <div class="badge"><span class="d"></span><span>SAFE TO SPEND</span></div>
+          <div class="hero-label">DISPONIBIL LIBER · 9 ZILE</div>
+          <div class="amt">
+            <span class="big">3.660</span><span class="dec">,00</span><span class="cur">RON</span>
+          </div>
+          <div class="amt-meta">
+            <span>~407 RON/zi</span><span class="div"></span><span>până 8 mai</span>
+          </div>
+          <div class="alloc">
+            <div class="ob" style="width:32%;"></div>
+            <div class="sv" style="width:14%;"></div>
+            <div class="bf" style="width:8%;"></div>
+            <div class="rt" style="width:46%;"></div>
+          </div>
+          <div class="legend">
+            <span><span class="swatch" style="background:var(--mint);"></span>Obligații 1.580</span>
+            <span><span class="swatch" style="background:var(--blue);"></span>Savings 700</span>
+            <span><span class="swatch" style="background:var(--amber);"></span>Buffer 380</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- INSIGHT -->
+      <div class="insight">
+        <div class="ic"><svg width="15" height="15" viewBox="0 0 14 14" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1l1.5 4 4 .5L9.5 8.5l1 4L7 10.5 3.5 12.5l1-4L1.5 5.5l4-.5z"/></svg></div>
+        <div class="body">
+          <div class="head"><span class="l">SOLOMON · INSIGHT</span><span class="t">acum 2 ore</span></div>
+          <p>3 abonamente nefolosite costă <strong>104 RON/lună</strong>. Recuperabili: <span class="accent">1.248 RON/an</span>.</p>
+          <div class="btn-row">
+            <button class="btn-pri">Vezi audit</button>
+            <button class="btn-sec">Mai târziu</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- STATS -->
+      <div class="stats">
+        <div class="stat">
+          <div class="top">
+            <div class="stat-ic blue"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#60A5FA" stroke-width="1.5" stroke-linecap="round"><path d="M2 4h10v8H2zM2 7h10M5 4V2M9 4V2"/></svg></div>
+            <span class="lbl">URM. PLATĂ</span>
+          </div>
+          <div class="nm">Chirie</div>
+          <div class="val">1.500 RON</div>
+          <div class="meta warn">în 3 zile</div>
+        </div>
+        <div class="stat">
+          <div class="top">
+            <div class="stat-ic amber"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#FBBF24" stroke-width="1.5" stroke-linecap="round"><path d="M7 1v6l4 2"/><circle cx="7" cy="7" r="6"/></svg></div>
+            <span class="lbl">PATTERN</span>
+          </div>
+          <div class="nm">Glovo · vin/sea</div>
+          <div class="val">+187 RON</div>
+          <div class="meta muted">săptămâna asta</div>
+        </div>
+      </div>
+
+      <!-- ACCOUNTS -->
+      <div class="sect"><h2>CONTURI</h2><span class="meta">3 active</span></div>
+      <div class="accs">
+        <div class="acc">
+          <div class="logo ing">ING</div>
+          <div class="info"><div class="nm">ING Personal</div><div class="iban">RO•••• 4521</div></div>
+          <div class="bal"><div class="num">8.420,00</div><div class="cur">RON</div></div>
+        </div>
+        <div class="acc">
+          <div class="logo bt">BT</div>
+          <div class="info"><div class="nm">BT Card</div><div class="iban">RO•••• 0842</div></div>
+          <div class="bal"><div class="num">3.180,00</div><div class="cur">RON</div></div>
+        </div>
+        <div class="acc">
+          <div class="logo cash"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="#34D399" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="12" height="9" rx="1.5"/><path d="M2 7h12M5 10h2"/></svg></div>
+          <div class="info"><div class="nm">Numerar</div><div class="iban">manual · ieri</div></div>
+          <div class="bal"><div class="num">1.247,00</div><div class="cur">RON</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="tabbar">
+      <button class="nav active"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l8-6 8 6v9a1 1 0 01-1 1h-4v-6H8v6H4a1 1 0 01-1-1z"/></svg><span class="lbl on">Acasă</span></button>
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"><path d="M3 18V8M8 18V4M13 18v-7M18 18v-3"/></svg><span class="lbl off">Analiză</span></button>
+      <button class="nav"><span class="ndot"></span><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="11" r="3"/></svg><span class="lbl off">Obiective</span></button>
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="8" r="4"/><path d="M3 19c0-3.5 3.5-6 8-6s8 2.5 8 6"/></svg><span class="lbl off">Profil</span></button>
+    </div>
+
+  </div>
+</div>
+</body></html>

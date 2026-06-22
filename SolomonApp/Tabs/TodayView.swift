@@ -18,7 +18,7 @@ import SolomonStorage
 
 struct TodayView: View {
 
-    @State private var vm = TodayViewModel()
+    let vm: TodayViewModel
     @State private var ingestion = NotificationIngestionService.shared
     @State private var showManualEntry = false
     @State private var showCanIAfford = false
@@ -34,9 +34,19 @@ struct TodayView: View {
                 ScrollView {
                     VStack(spacing: SolSpacing.base) {
                         navRow
-                            .padding(.top, SolSpacing.sm)
+                            .padding(.top, SolSpacing.base)
 
                         heroCard
+
+                        if let diagnostic = vm.diagnostic {
+                            sectionDiagnosticHeader
+                            diagnosticCard(diagnostic)
+                        }
+
+                        // ─── LIMITE CATEGORII ─────────────────────────
+                        if !vm.categoryLimitWarnings.isEmpty {
+                            categoryLimitWarningRow
+                        }
 
                         ctaPill
 
@@ -65,6 +75,10 @@ struct TodayView: View {
                             section03Header
                             historyRail
                         }
+
+                        // ─── 04 SFATUL ZILEI ──────────────────────────
+                        section04Header
+                        dailyTipCard
 
                         Spacer(minLength: SolSpacing.xxxl)
                     }
@@ -286,6 +300,50 @@ struct TodayView: View {
                 heroMetaCell(key: "SALARIU", value: vm.paydayDateFormatted, isMint: false)
             }
             .padding(.top, SolSpacing.md)
+
+            // ── Zile Solomon + Zero Balance ──────────────────────────────
+            if vm.financialSafetyDays > 0 {
+                Rectangle()
+                    .fill(Color.white.opacity(0.06))
+                    .frame(height: 0.5)
+                    .padding(.top, SolSpacing.md)
+
+                HStack(alignment: .center, spacing: SolSpacing.sm) {
+                    VStack(alignment: .leading, spacing: 2) {
+                        Text("ZILE SOLOMON")
+                            .font(.system(size: 9, weight: .bold))
+                            .foregroundStyle(Color.white.opacity(0.32))
+                            .tracking(0.14 * 9)
+                        HStack(alignment: .firstTextBaseline, spacing: 5) {
+                            Text("\(vm.financialSafetyDays)")
+                                .font(.system(size: 22, weight: .bold))
+                                .foregroundStyle(safetyDaysColor)
+                                .monospacedDigit()
+                            Text("zile")
+                                .font(.system(size: 13, weight: .medium))
+                                .foregroundStyle(safetyDaysColor.opacity(0.7))
+                            Text("·")
+                                .foregroundStyle(Color.white.opacity(0.2))
+                            Text(vm.safetyDaysTier.label)
+                                .font(.system(size: 11, weight: .semibold))
+                                .foregroundStyle(safetyDaysColor)
+                        }
+                    }
+
+                    Spacer()
+
+                    // Zero balance sentence
+                    if !vm.zeroBalanceSentence.isEmpty {
+                        Text(vm.zeroBalanceSentence)
+                            .font(.system(size: 11))
+                            .foregroundStyle(Color.white.opacity(0.45))
+                            .multilineTextAlignment(.trailing)
+                            .lineSpacing(2)
+                            .frame(maxWidth: 160)
+                    }
+                }
+                .padding(.top, SolSpacing.sm)
+            }
         }
         .padding(SolSpacing.lg)
         .background {
@@ -416,6 +474,68 @@ struct TodayView: View {
         .buttonStyle(.plain)
     }
 
+    // MARK: - Category limit warnings banner
+
+    @ViewBuilder
+    private var categoryLimitWarningRow: some View {
+        VStack(spacing: 8) {
+            ForEach(vm.categoryLimitWarnings.prefix(3)) { warning in
+                HStack(spacing: 12) {
+                    // Accent bar
+                    RoundedRectangle(cornerRadius: 2)
+                        .fill(warning.isExceeded ? Color.solRoseExact : Color.solAmberExact)
+                        .frame(width: 3, height: 36)
+
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack(spacing: 6) {
+                            Text(warning.category.displayNameRO)
+                                .font(.system(size: 13, weight: .semibold))
+                                .foregroundStyle(.white)
+                            Spacer()
+                            Text(warning.isExceeded ? "DEPĂȘIT" : "\(warning.spentPercent)%")
+                                .font(.system(size: 11, weight: .bold))
+                                .foregroundStyle(warning.isExceeded ? Color.solRoseExact : Color.solAmberExact)
+                        }
+                        GeometryReader { geo in
+                            ZStack(alignment: .leading) {
+                                Capsule()
+                                    .fill(Color.white.opacity(0.08))
+                                    .frame(height: 4)
+                                Capsule()
+                                    .fill(warning.isExceeded ? Color.solRoseExact : Color.solAmberExact)
+                                    .frame(
+                                        width: min(geo.size.width,
+                                                   geo.size.width * CGFloat(warning.spentPercent) / 100),
+                                        height: 4
+                                    )
+                            }
+                        }
+                        .frame(height: 4)
+                    }
+
+                    Text("\(warning.spentRON)/\(warning.limitRON) RON")
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color.white.opacity(0.45))
+                }
+                .padding(.horizontal, 16)
+                .padding(.vertical, 10)
+                .background(
+                    RoundedRectangle(cornerRadius: 12)
+                        .fill(Color.white.opacity(0.04))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 12)
+                                .stroke(
+                                    warning.isExceeded
+                                        ? Color.solRoseExact.opacity(0.30)
+                                        : Color.solAmberExact.opacity(0.25),
+                                    lineWidth: 0.75
+                                )
+                        )
+                )
+            }
+        }
+    }
+
     // MARK: - Editorial section headers (01 / 02 / 03)
 
     @ViewBuilder
@@ -450,9 +570,19 @@ struct TodayView: View {
         .padding(.bottom, SolSpacing.xs)
     }
 
+    // Culoare dinamică pentru badge-ul "Zile Solomon"
+    private var safetyDaysColor: Color {
+        switch vm.safetyDaysTier {
+        case .danger:  return Color(red: 1.0, green: 0.35, blue: 0.35)
+        case .caution: return Color(red: 1.0, green: 0.72, blue: 0.18)
+        case .stable:  return Color(red: 0.98, green: 0.92, blue: 0.30)
+        case .free:    return Color.solMintExact
+        }
+    }
+
     private var section01Header: some View {
         editorialHeader(
-            num: "01",
+            num: "02",
             label: "SOLOMON SPUNE",
             trailing: vm.currentMoment?.timeAgoString
         )
@@ -460,14 +590,311 @@ struct TodayView: View {
 
     private var section02Header: some View {
         editorialHeader(
-            num: "02",
+            num: "03",
             label: "OBIECTIV ACTIV",
             trailing: "Vezi toate →"
         )
     }
 
     private var section03Header: some View {
-        editorialHeader(num: "03", label: "ISTORIC", trailing: "Toate")
+        editorialHeader(num: "04", label: "ISTORIC", trailing: "Toate")
+    }
+
+    private var section04Header: some View {
+        editorialHeader(num: "05", label: "SFATUL ZILEI", trailing: nil)
+    }
+
+    private var sectionDiagnosticHeader: some View {
+        editorialHeader(num: "01", label: "DIAGNOSTIC SOLOMON", trailing: "Luna ta")
+    }
+
+    // MARK: - Diagnostic Solomon
+
+    @ViewBuilder
+    private func diagnosticCard(_ diagnostic: SolomonDiagnostic) -> some View {
+        VStack(alignment: .leading, spacing: SolSpacing.base) {
+            HStack(alignment: .center, spacing: SolSpacing.sm) {
+                ZStack {
+                    RoundedRectangle(cornerRadius: 10, style: .continuous)
+                        .fill(diagnosticAccentColor(diagnostic.accent).opacity(0.16))
+                        .overlay(
+                            RoundedRectangle(cornerRadius: 10, style: .continuous)
+                                .stroke(diagnosticAccentColor(diagnostic.accent).opacity(0.38), lineWidth: 0.5)
+                        )
+                    Image(systemName: "waveform.path.ecg.rectangle.fill")
+                        .font(.system(size: 16, weight: .semibold))
+                        .foregroundStyle(diagnosticAccentColor(diagnostic.accent))
+                }
+                .frame(width: 38, height: 38)
+
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(diagnostic.headline)
+                        .font(.system(size: 18, weight: .bold))
+                        .foregroundStyle(.white)
+                        .tracking(-0.01 * 18)
+                    Text(diagnostic.statusLabel)
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(diagnosticAccentColor(diagnostic.accent))
+                        .tracking(0.12 * 10)
+                }
+
+                Spacer()
+            }
+
+            Text(diagnostic.summary)
+                .font(.system(size: 13))
+                .foregroundStyle(Color.white.opacity(0.68))
+                .lineSpacing(4)
+                .fixedSize(horizontal: false, vertical: true)
+
+            diagnosticDataCoverageBlock(diagnostic)
+
+            VStack(spacing: 0) {
+                diagnosticSignalRow(diagnostic.moneyDestination)
+                diagnosticDivider
+                diagnosticSignalRow(diagnostic.monthlyRisk)
+                diagnosticDivider
+                diagnosticSignalRow(diagnostic.runawayCategory)
+                diagnosticDivider
+                diagnosticSignalRow(diagnostic.goalRisk)
+            }
+            .padding(.vertical, 2)
+
+            diagnosticVulnerabilityBlock(diagnostic.vulnerability)
+
+            HStack(alignment: .top, spacing: SolSpacing.sm) {
+                Image(systemName: "checkmark.circle.fill")
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundStyle(Color.solMintExact)
+                    .padding(.top, 1)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text("ACȚIUNEA DE AZI")
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(Color.solMintExact.opacity(0.80))
+                        .tracking(0.16 * 9)
+                    Text(diagnostic.actionToday)
+                        .font(.system(size: 13, weight: .semibold))
+                        .foregroundStyle(Color.white.opacity(0.86))
+                        .lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+            }
+            .padding(SolSpacing.md)
+            .background(Color.solMintExact.opacity(0.07))
+            .overlay(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .stroke(Color.solMintExact.opacity(0.18), lineWidth: 0.5)
+            )
+            .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+
+            monthlyReportBlock(diagnostic.monthlyReport)
+        }
+        .padding(SolSpacing.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            RoundedRectangle(cornerRadius: 22, style: .continuous)
+                .fill(Color.white.opacity(0.045))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 22, style: .continuous)
+                        .stroke(diagnosticAccentColor(diagnostic.accent).opacity(0.18), lineWidth: 0.5)
+                )
+        }
+    }
+
+    private func diagnosticDataCoverageBlock(_ diagnostic: SolomonDiagnostic) -> some View {
+        VStack(alignment: .leading, spacing: SolSpacing.xs) {
+            HStack(spacing: SolSpacing.xs) {
+                Image(systemName: "eye.fill")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(diagnosticAccentColor(diagnostic.accent))
+                Text(diagnostic.dataCoverageLabel.uppercased())
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(diagnosticAccentColor(diagnostic.accent))
+                    .tracking(0.14 * 9)
+                Spacer()
+            }
+
+            Text(diagnostic.dataSourceBreakdown)
+                .font(.system(size: 11, weight: .semibold))
+                .foregroundStyle(Color.white.opacity(0.78))
+
+            Text(diagnostic.dataCoverageDetail)
+                .font(.system(size: 11))
+                .foregroundStyle(Color.white.opacity(0.58))
+                .lineSpacing(3)
+                .fixedSize(horizontal: false, vertical: true)
+
+            if !diagnostic.dataCoverageNextStep.isEmpty {
+                HStack(alignment: .top, spacing: 8) {
+                    Image(systemName: "lightbulb.fill")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(diagnosticAccentColor(diagnostic.accent))
+                    Text(diagnostic.dataCoverageNextStep)
+                        .font(.system(size: 11))
+                        .foregroundStyle(Color.white.opacity(0.78))
+                        .lineSpacing(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
+                .padding(.top, 6)
+            }
+        }
+        .padding(SolSpacing.md)
+        .background(Color.white.opacity(0.035))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(diagnosticAccentColor(diagnostic.accent).opacity(0.16), lineWidth: 0.5)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    private var diagnosticDivider: some View {
+        Rectangle()
+            .fill(Color.white.opacity(0.07))
+            .frame(height: 0.5)
+            .padding(.leading, 46)
+    }
+
+    @ViewBuilder
+    private func diagnosticSignalRow(_ signal: DiagnosticSignal) -> some View {
+        HStack(alignment: .top, spacing: SolSpacing.sm) {
+            ZStack {
+                Circle()
+                    .fill(diagnosticAccentColor(signal.accent).opacity(0.12))
+                Image(systemName: signal.systemIcon)
+                    .font(.system(size: 13, weight: .semibold))
+                    .foregroundStyle(diagnosticAccentColor(signal.accent))
+            }
+            .frame(width: 34, height: 34)
+
+            VStack(alignment: .leading, spacing: 3) {
+                HStack(alignment: .firstTextBaseline) {
+                    Text(signal.title.uppercased())
+                        .font(.system(size: 9, weight: .bold))
+                        .foregroundStyle(Color.white.opacity(0.38))
+                        .tracking(0.14 * 9)
+                    Spacer()
+                    Text(signal.value)
+                        .font(.system(size: 12, weight: .bold))
+                        .foregroundStyle(diagnosticAccentColor(signal.accent))
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                }
+                Text(signal.caption)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.white.opacity(0.62))
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(.vertical, SolSpacing.sm)
+    }
+
+    @ViewBuilder
+    private func diagnosticVulnerabilityBlock(_ signal: DiagnosticSignal) -> some View {
+        HStack(alignment: .top, spacing: SolSpacing.sm) {
+            Image(systemName: signal.systemIcon)
+                .font(.system(size: 15, weight: .semibold))
+                .foregroundStyle(diagnosticAccentColor(signal.accent))
+                .frame(width: 24)
+
+            VStack(alignment: .leading, spacing: 4) {
+                Text(signal.title.uppercased())
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(Color.white.opacity(0.38))
+                    .tracking(0.14 * 9)
+                Text(signal.value)
+                    .font(.system(size: 14, weight: .bold))
+                    .foregroundStyle(.white)
+                Text(signal.caption)
+                    .font(.system(size: 12))
+                    .foregroundStyle(Color.white.opacity(0.62))
+                    .lineSpacing(3)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(SolSpacing.md)
+        .background(diagnosticAccentColor(signal.accent).opacity(0.07))
+        .overlay(
+            RoundedRectangle(cornerRadius: 14, style: .continuous)
+                .stroke(diagnosticAccentColor(signal.accent).opacity(0.16), lineWidth: 0.5)
+        )
+        .clipShape(RoundedRectangle(cornerRadius: 14, style: .continuous))
+    }
+
+    @ViewBuilder
+    private func monthlyReportBlock(_ report: [DiagnosticReportPoint]) -> some View {
+        VStack(alignment: .leading, spacing: SolSpacing.sm) {
+            Text("LUNA TA ÎN 5 PUNCTE")
+                .font(.system(size: 9, weight: .bold))
+                .foregroundStyle(Color.white.opacity(0.38))
+                .tracking(0.16 * 9)
+
+            VStack(spacing: 7) {
+                ForEach(report) { point in
+                    HStack(alignment: .firstTextBaseline, spacing: SolSpacing.sm) {
+                        Text(point.label)
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(Color.white.opacity(0.52))
+                            .frame(width: 72, alignment: .leading)
+                        Text(point.value)
+                            .font(.system(size: 12, weight: .medium))
+                            .foregroundStyle(Color.white.opacity(0.78))
+                            .lineLimit(2)
+                            .minimumScaleFactor(0.85)
+                        Spacer(minLength: 0)
+                    }
+                }
+            }
+        }
+        .padding(.top, 2)
+    }
+
+    private func diagnosticAccentColor(_ accent: DiagnosticAccent) -> Color {
+        switch accent {
+        case .mint: return .solMintExact
+        case .blue: return .solBlueExact
+        case .amber: return .solAmberExact
+        case .rose: return .solRoseExact
+        case .violet: return .solVioletExact
+        }
+    }
+
+    // MARK: - Daily tip card (educație financiară)
+
+    @ViewBuilder
+    private var dailyTipCard: some View {
+        let tip = vm.dailyTip
+        HStack(alignment: .top, spacing: SolSpacing.md) {
+            // Emoji badge
+            Text(tip.emoji)
+                .font(.system(size: 28))
+                .frame(width: 44, height: 44)
+                .background(Color.white.opacity(0.06))
+                .clipShape(RoundedRectangle(cornerRadius: 12, style: .continuous))
+
+            VStack(alignment: .leading, spacing: 5) {
+                Text(tip.category.uppercased())
+                    .font(.system(size: 9, weight: .bold))
+                    .foregroundStyle(Color.solMintExact.opacity(0.75))
+                    .tracking(0.15 * 9)
+
+                Text(tip.text)
+                    .font(.system(size: 14, weight: .regular))
+                    .foregroundStyle(Color.white.opacity(0.80))
+                    .lineSpacing(4)
+                    .fixedSize(horizontal: false, vertical: true)
+            }
+        }
+        .padding(SolSpacing.lg)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background {
+            RoundedRectangle(cornerRadius: 20, style: .continuous)
+                .fill(Color.white.opacity(0.04))
+                .overlay(
+                    RoundedRectangle(cornerRadius: 20, style: .continuous)
+                        .stroke(Color.white.opacity(0.09), lineWidth: 0.5)
+                )
+        }
     }
 
     // MARK: - Moment card (RICH — subscription audit + fallback)
@@ -1080,6 +1507,6 @@ struct TodayView: View {
 }
 
 #Preview {
-    TodayView()
+    TodayView(vm: TodayViewModel())
         .preferredColorScheme(.dark)
 }

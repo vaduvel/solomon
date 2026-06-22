@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"/><title>Solomon · Editare abonament</title>
+<link rel="stylesheet" href="_shared.css"/>
+<style>
+.preview-card{
+  background:linear-gradient(135deg,rgba(251,113,133,0.06),rgba(251,113,133,0.01));
+  border:1px solid rgba(251,113,133,0.2);
+  border-radius:16px;padding:14px;margin-top:6px;
+}
+.usage-bar{display:flex;align-items:center;gap:8px;margin-top:6px;}
+.usage-bar .b{flex:1;height:5px;background:rgba(255,255,255,0.05);border-radius:3px;overflow:hidden;}
+.usage-bar .b > div{height:100%;background:linear-gradient(90deg,#FB7185,#E11D48);border-radius:3px;}
+.usage-bar .v{font-size:11px;color:#FB7185;font-weight:600;}
+</style>
+</head><body>
+<div class="iphone">
+  <div class="mesh-1"></div><div class="mesh-2"></div><div class="mesh-3"></div><div class="noise"></div>
+  <div class="layer">
+    <div class="statusbar"><span>9:41</span>
+      <span class="ic">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="none"><path d="M1 8h2v2H1zM5 6h2v4H5zM9 4h2v6H9zM13 1h2v9h-2z" fill="#fff"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10" r="1.5" fill="#fff"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="22" height="11" rx="3" stroke="#fff" stroke-opacity="0.4"/><rect x="3" y="3" width="18" height="7" rx="1.5" fill="#fff"/></svg>
+      </span>
+    </div>
+    <div class="scroll">
+      <div class="sheet-handle"><div class="h"></div></div>
+      <div class="appbar with-back" style="margin-bottom:18px;">
+        <button class="back"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7l5-5M2 7l5 5M2 7h12"/></svg></button>
+        <div style="flex:1;display:flex;align-items:center;justify-content:center;gap:10px;">
+          <div class="logo netflix" style="width:36px;height:36px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-weight:700;">HBO</div>
+          <div>
+            <div class="brand">EDITARE</div>
+            <div class="h-page" style="font-size:18px;">HBO Max</div>
+          </div>
+        </div>
+        <div style="width:38px;"></div>
+      </div>
+
+      <!-- Decision banner -->
+      <div class="hero-wrap" style="margin-bottom:14px;">
+        <div class="hero-glow rose"></div>
+        <div class="hero rose" style="padding:18px;">
+          <div class="badge rose"><span class="d"></span><span>SOLOMON SUGEREAZĂ</span></div>
+          <div class="hero-label">UTILIZARE · ULTIMELE 3 LUNI</div>
+          <div style="font-size:22px;font-weight:600;color:#fff;letter-spacing:-0.4px;margin:6px 0 4px;">Anulează — recuperabil 468 RON/an</div>
+          <div style="font-size:12px;color:rgba(255,255,255,0.6);line-height:1.4;margin-bottom:10px;">Ultim stream: 8 ianuarie 2025. Plătești dar nu folosești.</div>
+          <div class="usage-bar">
+            <span style="font-size:10px;color:rgba(255,255,255,0.5);width:24px;">112z</span>
+            <div class="b"><div style="width:6%;"></div></div>
+            <span class="v">6%</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>NUME</label>
+        <input class="input" value="HBO Max"/>
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label>COST</label>
+          <input class="input" value="39,00 RON" style="font-size:17px;font-weight:600;"/>
+        </div>
+        <div class="field">
+          <label>FRECVENȚĂ</label>
+          <input class="input" value="lunar"/>
+        </div>
+      </div>
+
+      <div class="field">
+        <label>URMĂTOAREA PLATĂ</label>
+        <input class="input" value="3 mai 2026 · ING ····4521"/>
+      </div>
+
+      <div class="field">
+        <label>CATEGORIE</label>
+        <div class="priority-row" style="display:flex;gap:6px;flex-wrap:wrap;">
+          <button class="pill" style="font-size:12px;">Streaming</button>
+          <button class="pill active" style="font-size:12px;">Entertainment</button>
+          <button class="pill" style="font-size:12px;">Productivity</button>
+          <button class="pill" style="font-size:12px;">Sport</button>
+        </div>
+      </div>
+
+      <!-- ALTERNATIVE -->
+      <div class="sect" style="margin:18px 0 8px;"><h2>ALTERNATIVE</h2></div>
+      <div class="list">
+        <div class="row">
+          <div class="logo netflix">N</div>
+          <div class="info">
+            <div class="nm">Pari pe Netflix</div>
+            <div class="sub">14h/lună · gata folosit</div>
+          </div>
+          <div class="right"><div class="num mint">−39 / lună</div><div class="lbl">economisești</div></div>
+        </div>
+        <div class="row">
+          <div class="logo dotted">3M</div>
+          <div class="info">
+            <div class="nm">Doar 3 luni / an</div>
+            <div class="sub">când e sezon nou</div>
+          </div>
+          <div class="right"><div class="num mint">−351 / an</div><div class="lbl">vs lunar</div></div>
+        </div>
+      </div>
+
+      <button class="btn-pri rose full" style="margin-bottom:10px;">Anulează abonamentul</button>
+      <button class="btn-sec full">Păstrează · setează reminder</button>
+    </div>
+  </div>
+</div>
+</body></html>

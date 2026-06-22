@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ro"><head><meta charset="utf-8"/><title>Solomon · Alerte</title>
+<link rel="stylesheet" href="_shared.css"/>
+<style>
+.alert-card{
+  background:linear-gradient(135deg,rgba(255,255,255,0.04) 0%,rgba(255,255,255,0.015) 100%);
+  backdrop-filter:blur(30px);
+  border:1px solid rgba(255,255,255,0.07);
+  border-radius:18px;padding:14px 16px;margin-bottom:10px;
+  display:flex;gap:12px;align-items:flex-start;
+  box-shadow:0 4px 16px -8px rgba(0,0,0,0.3);
+  position:relative;overflow:hidden;
+}
+.alert-card.rose{border-color:rgba(251,113,133,0.2);background:linear-gradient(135deg,rgba(251,113,133,0.05),rgba(251,113,133,0.01));}
+.alert-card.amber{border-color:rgba(251,191,36,0.2);background:linear-gradient(135deg,rgba(251,191,36,0.04),rgba(251,191,36,0.01));}
+.alert-card.mint{border-color:rgba(52,211,153,0.18);background:linear-gradient(135deg,rgba(52,211,153,0.05),rgba(52,211,153,0.01));}
+.alert-ic{width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+.alert-body{flex:1;min-width:0;}
+.alert-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:3px;}
+.alert-title{font-size:14px;font-weight:600;color:#fff;}
+.alert-time{font-size:11px;color:rgba(255,255,255,0.4);flex-shrink:0;}
+.alert-body p{font-size:13px;color:rgba(255,255,255,0.7);line-height:1.4;margin-bottom:10px;}
+.alert-body strong{color:#fff;font-weight:600;}
+.alert-actions{display:flex;gap:8px;}
+.btn-mini{padding:5px 11px;border-radius:7px;font-size:11px;font-weight:600;cursor:pointer;border:none;}
+.btn-mini.pri-rose{background:rgba(251,113,133,0.15);color:#FB7185;border:1px solid rgba(251,113,133,0.3);}
+.btn-mini.pri-amber{background:rgba(251,191,36,0.15);color:var(--amber);border:1px solid rgba(251,191,36,0.3);}
+.btn-mini.pri-mint{background:rgba(52,211,153,0.15);color:var(--mint);border:1px solid rgba(52,211,153,0.3);}
+.btn-mini.sec{background:rgba(255,255,255,0.04);color:rgba(255,255,255,0.6);border:1px solid rgba(255,255,255,0.08);}
+</style>
+</head><body>
+<div class="iphone">
+  <div class="mesh-1"></div><div class="mesh-2"></div><div class="mesh-3"></div><div class="noise"></div>
+  <div class="layer">
+    <div class="statusbar"><span>9:41</span>
+      <span class="ic">
+        <svg width="18" height="11" viewBox="0 0 18 11" fill="none"><path d="M1 8h2v2H1zM5 6h2v4H5zM9 4h2v6H9zM13 1h2v9h-2z" fill="#fff"/></svg>
+        <svg width="16" height="12" viewBox="0 0 16 12" fill="none"><circle cx="8" cy="10" r="1.5" fill="#fff"/></svg>
+        <svg width="26" height="13" viewBox="0 0 26 13" fill="none"><rect x="1" y="1" width="22" height="11" rx="3" stroke="#fff" stroke-opacity="0.4"/><rect x="3" y="3" width="18" height="7" rx="1.5" fill="#fff"/></svg>
+      </span>
+    </div>
+    <div class="scroll">
+      <div class="appbar">
+        <div>
+          <div class="brand">SOLOMON · ALERTE</div>
+          <div class="h-greet">5 noi</div>
+        </div>
+        <div class="actions">
+          <button class="iconbtn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><path d="M3 7l3 3 5-6"/></svg></button>
+          <button class="iconbtn"><svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="1"/><circle cx="7" cy="2" r="1"/><circle cx="7" cy="12" r="1"/></svg></button>
+        </div>
+      </div>
+
+      <div class="pills">
+        <div class="pill active">Toate</div>
+        <div class="pill">Critice</div>
+        <div class="pill">Insights</div>
+        <div class="pill">Plăți</div>
+      </div>
+
+      <!-- AZI -->
+      <div class="sect" style="margin-bottom:8px;"><h2>AZI · 28 APRILIE</h2><span class="meta">3</span></div>
+
+      <div class="alert-card rose">
+        <div class="alert-ic" style="background:rgba(251,113,133,0.15);border:1px solid rgba(251,113,133,0.3);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#FB7185" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1l6 11H1z"/><path d="M7 5v3M7 10v.5"/></svg>
+        </div>
+        <div class="alert-body">
+          <div class="alert-head"><span class="alert-title">Spirală weekend</span><span class="alert-time">acum 12 min</span></div>
+          <p>+847 RON peste buget în 7 zile. Pattern Glovo+Bolt vineri-sâmbătă. <strong>La fel ca martie.</strong></p>
+          <div class="alert-actions">
+            <button class="btn-mini pri-rose">Vezi detalii</button>
+            <button class="btn-mini sec">Mai târziu</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert-card amber">
+        <div class="alert-ic" style="background:rgba(251,191,36,0.15);border:1px solid rgba(251,191,36,0.3);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#FBBF24" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="10" height="8" rx="1.5"/><path d="M2 7h10M5 4V2M9 4V2"/></svg>
+        </div>
+        <div class="alert-body">
+          <div class="alert-head"><span class="alert-title">Chirie în 3 zile</span><span class="alert-time">acum 2h</span></div>
+          <p><strong>1.500 RON</strong> · 1 mai · ING Personal acoperă. Nu ai nevoie să transferi nimic.</p>
+          <div class="alert-actions">
+            <button class="btn-mini pri-amber">OK, văzut</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="alert-card mint">
+        <div class="alert-ic" style="background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.3);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#34D399" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 1l1.5 4 4 .5L9.5 8.5l1 4L7 10.5 3.5 12.5l1-4L1.5 5.5l4-.5z"/></svg>
+        </div>
+        <div class="alert-body">
+          <div class="alert-head"><span class="alert-title">Audit gata</span><span class="alert-time">acum 4h</span></div>
+          <p>3 abonamente nefolosite în 90+ zile. Recuperabil: <strong>1.248 RON/an</strong>.</p>
+          <div class="alert-actions">
+            <button class="btn-mini pri-mint">Vezi audit</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- IERI -->
+      <div class="sect" style="margin:14px 0 8px;"><h2>IERI</h2><span class="meta">2</span></div>
+
+      <div class="alert-card">
+        <div class="alert-ic" style="background:rgba(96,165,250,0.15);border:1px solid rgba(96,165,250,0.25);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#60A5FA" stroke-width="1.6" stroke-linecap="round"><path d="M2 12L7 7l3 3 4-5"/></svg>
+        </div>
+        <div class="alert-body">
+          <div class="alert-head"><span class="alert-title" style="color:rgba(255,255,255,0.85);">Salariu primit</span><span class="alert-time">17:42</span></div>
+          <p style="color:rgba(255,255,255,0.55);">+8.000 RON · ING Personal · contribuții auto către obiective: <strong>+450 RON</strong></p>
+        </div>
+      </div>
+
+      <div class="alert-card">
+        <div class="alert-ic" style="background:rgba(139,92,246,0.15);border:1px solid rgba(139,92,246,0.25);">
+          <svg width="14" height="14" viewBox="0 0 14 14" fill="none" stroke="#8B5CF6" stroke-width="1.6" stroke-linecap="round"><circle cx="7" cy="7" r="5"/><path d="M7 4v3l2 1"/></svg>
+        </div>
+        <div class="alert-body">
+          <div class="alert-head"><span class="alert-title" style="color:rgba(255,255,255,0.85);">Insight săptămânal</span><span class="alert-time">09:00</span></div>
+          <p style="color:rgba(255,255,255,0.55);">Săpt. 17: cheltuit <strong>1.184 RON</strong> · cu 12% sub limită · venit acoperă 4.2 luni</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="tabbar">
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linejoin="round"><path d="M3 9l8-6 8 6v9a1 1 0 01-1 1h-4v-6H8v6H4a1 1 0 01-1-1z"/></svg><span class="lbl off">Acasă</span></button>
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"><path d="M3 18V8M8 18V4M13 18v-7M18 18v-3"/></svg><span class="lbl off">Analiză</span></button>
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><circle cx="11" cy="11" r="3"/></svg><span class="lbl off">Obiective</span></button>
+      <button class="nav"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="rgba(255,255,255,0.4)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="8" r="4"/><path d="M3 19c0-3.5 3.5-6 8-6s8 2.5 8 6"/></svg><span class="lbl off">Profil</span></button>
+    </div>
+  </div>
+</div>
+</body></html>
