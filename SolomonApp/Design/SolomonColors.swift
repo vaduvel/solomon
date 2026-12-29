@@ -12,11 +12,11 @@ import SwiftUI
 
 public extension Color {
 
-    // MARK: - Brand accent (singurul nostru token "custom" — e .mint Apple nativ)
+    // MARK: - Brand accent (Volt #C5E84B — Solomon DS v2)
 
-    /// Brandul Solomon = .mint (Apple iOS 26 system color, ~#00C896)
+    /// Brandul Solomon = Volt (#C5E84B) — galben-verde vibrant
     /// Pentru tint() pe butoane, controls, segments. NU pentru bg/text.
-    static let solBrand = Color.mint
+    static let solBrand = Color.solMintExact
 
     // MARK: - Background layers (Apple iOS 26 semantic)
 
@@ -46,14 +46,14 @@ public extension Color {
 
     // MARK: - Brand semantic (mapat la Apple system colors iOS 26)
 
-    /// Primary CTA / success — .mint (iOS 26 vibrant green)
-    static let solPrimary = Color.mint
+    /// Primary CTA / success — Volt (#C5E84B)
+    static let solPrimary = Color.solMintExact
     /// Secondary accent — .cyan (iOS 26 cyan)
     static let solCyan = Color.cyan
     /// Aliasuri legacy
-    static let solMint = Color.mint
-    static let solMintHover = Color.mint
-    static let solMintDim = Color.mint.opacity(0.6)
+    static let solMint = Color.solMintExact
+    static let solMintHover = Color.solMintExact
+    static let solMintDim = Color.solMintExact.opacity(0.6)
 
     // MARK: - Semantic state (Apple system colors)
 
@@ -77,16 +77,16 @@ public extension Color {
 
 public extension LinearGradient {
 
-    /// Brand gradient mint→cyan — DOAR pentru hero CTAs (Welcome, CanIAfford)
+    /// Brand gradient Volt→VoltDeep — DOAR pentru hero CTAs (Welcome, CanIAfford)
     static let solPrimaryCTA = LinearGradient(
-        colors: [Color.mint, Color.cyan],
+        colors: [Color.solMintLight, Color.solMintExact],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )
 
-    /// Hero / Avatar gradient (alias)
+    /// Hero / Avatar gradient Volt (alias)
     static let solHero = LinearGradient(
-        colors: [Color.mint, Color.cyan],
+        colors: [Color.solMintLight, Color.solMintDeep],
         startPoint: .topLeading,
         endPoint: .bottomTrailing
     )

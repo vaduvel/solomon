@@ -1,0 +1,1018 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		C0DE00000000000000000102 /* SolomonFinancialConsistency.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000101 /* SolomonFinancialConsistency.swift */; };
+		C0DE00000000000000000104 /* SolomonPriorityScenarioTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C0DE00000000000000000103 /* SolomonPriorityScenarioTests.swift */; };
+		E5B134B1A8E3A177F2C8E481 /* ConnectBankView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F68CC9382F780D281829BD1 /* ConnectBankView.swift */; };
+		F30D2E5798F7C66CF81CCECB /* EnableBankingModels.swift in Sources */ = {isa = PBXBuildFile; fileRef = 42A3A5085855EEDAA2A48A90 /* EnableBankingModels.swift */; };
+		623BCA63404B008713DBC167 /* EnableBankingConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDC64B20E4AF0FB1222A0858 /* EnableBankingConfig.swift */; };
+		49D71E1B56908AEAA968EBC0 /* EnableBankingClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = 118006F77EBFC583AB6288ED /* EnableBankingClient.swift */; };
+		479E85C544CCC3B5BC47A986 /* BankConnectionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95D697E21FE777921EB9B482 /* BankConnectionService.swift */; };
+		BD5F27DC716C81CD46DAB9D3 /* SupertonicHelper.swift in Sources */ = {isa = PBXBuildFile; fileRef = B430CA9E4A680F1D1682A22C /* SupertonicHelper.swift */; };
+		3FBB875DF229F9080BA6F287 /* SolomonTTS.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EDF33F4773D1154547C11C0 /* SolomonTTS.swift */; };
+		187472E900B1C2F648AE7F68 /* onnxruntime in Frameworks */ = {isa = PBXBuildFile; productRef = 6236F2CD4D7D3B7FE04F0EA2 /* onnxruntime */; };
+		088C2B567E1BA6DC847BC65D /* TodayViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = B11779B242C384E657986636 /* TodayViewModel.swift */; };
+		171384A1467AFA6E5A620250 /* StandardSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = E233450E9B92F11DA4AFCAA7 /* StandardSheet.swift */; };
+		1955BFBA7EAE6998FB5C0B70 /* NotificationIngestionService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95DD13FC58E0210700F37513 /* NotificationIngestionService.swift */; };
+		1DDF7F0B2DB26A7C360A23C7 /* OnboardingScreen5Obligations.swift in Sources */ = {isa = PBXBuildFile; fileRef = D77FE6D04AC422B96043B81A /* OnboardingScreen5Obligations.swift */; };
+		1F03F311C9AD10F68FC6AB29 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = BF67C63CABF52D38F7FAD549 /* PrivacyInfo.xcprivacy */; };
+		208BCAD98C0DE0939D99B7BE /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 834861430F25B81037A063C9 /* SettingsView.swift */; };
+		257FC69CC340BB809C4CA96F /* ProcessingTaskRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5243134BBBF2930BFAAF9B15 /* ProcessingTaskRow.swift */; };
+		2618EC6AFC19C617050162A0 /* OnboardingState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AD410A892EEA03559C5A3B48 /* OnboardingState.swift */; };
+		269A1FAAA6CE8411505F6D8C /* SolomonWeb in Frameworks */ = {isa = PBXBuildFile; productRef = 45D90AE14D7C234DF020F914 /* SolomonWeb */; };
+		2F6BDE0455922CC0F1B8DFC6 /* SolomonTextInput.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB8D25F440CC2E129F84E793 /* SolomonTextInput.swift */; };
+		346D05573AC1082AB8B95A40 /* SuspiciousTransactionsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F51F3CF53579ABBB5E0F5CD7 /* SuspiciousTransactionsView.swift */; };
+		35CF40398773B6B05D78BA23 /* AIFloatingBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = D627F2CE7DAFD552958D1FEA /* AIFloatingBubble.swift */; };
+		397E465A4637817610A13C8C /* SelectableChip.swift in Sources */ = {isa = PBXBuildFile; fileRef = C147E27187F0FF75B2426A40 /* SelectableChip.swift */; };
+		3C543A2D610EC2CD57919F36 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 4A3281F3F720B33A6DB78C95 /* Assets.xcassets */; };
+		423AF226F7FEF97A91F39AD1 /* OnboardingScreen8Processing.swift in Sources */ = {isa = PBXBuildFile; fileRef = EEA18CB67499203D3C3DA526 /* OnboardingScreen8Processing.swift */; };
+		42425D4C63034FC9F85A2B6E /* OnboardingScreen7Permissions.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67796B5831AC212BEF2E55AB /* OnboardingScreen7Permissions.swift */; };
+		4CFB9807F82F637BA84086C1 /* IngestionToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7DB07AF3C67A8B3013EE3163 /* IngestionToast.swift */; };
+		54DC2353C6113476993C7521 /* ModelDownloadService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A7AA8CE7705E2B1CC269DBD /* ModelDownloadService.swift */; };
+		58C719D5E4C6AD6C3392CBF5 /* SolomonTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C3E523A9FDC171B76553DAB /* SolomonTypography.swift */; };
+		59C5822F17118E960FCFAC53 /* GoalEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B53FFFA5C7F2FEF49A25A5FD /* GoalEditView.swift */; };
+		5B9F3C720D4E8A1693F2E047 /* ChatViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4D6E1890CB23F74512B7E3D /* ChatViewModel.swift */; };
+		5BA8901B657B1EAF9107D276 /* SubscriptionAuditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B9BE5C505B6F57CE5F476E7 /* SubscriptionAuditView.swift */; };
+		5DAB609D259C1A5C92DB6C5E /* CalendarSafeDate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C28F7C6FB8F9289698E0BA2 /* CalendarSafeDate.swift */; };
+		5E3724E5256170BBE25D3AB3 /* GoalsListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF4E52BD6CC5974DDFC3104F /* GoalsListView.swift */; };
+		5FAB2055B9228DCA1254DB7A /* AlertsSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 38B6B04D94FD5E872E70B0B5 /* AlertsSheet.swift */; };
+		625ADA69F1C3BD1ED55BF0AF /* ProfileEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5EA5B55458E19BEA63FC740 /* ProfileEditView.swift */; };
+		62BE4925630DDC4A57D81CC5 /* SolomonButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06F38B6B372F63FC6DF2899E /* SolomonButton.swift */; };
+		633FF273F4F7F70FD927EBE4 /* SolomonToggle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 621FF656CD8BC90FCE33F60C /* SolomonToggle.swift */; };
+		66810EB92A0125A6C56BEE0C /* CSALBDeeplink.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43790520E9E0D15195A03AE3 /* CSALBDeeplink.swift */; };
+		6BF58692D0A1EBB5004510F3 /* WalletView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9FCBD096826F2236E21F38C0 /* WalletView.swift */; };
+		6E56CBC44B52886EE97A64B0 /* ModelDownloadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D270E6B28A6B624763D1AE8A /* ModelDownloadView.swift */; };
+		6FDA434CA2D20C69813B3F2D /* NeonProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5EDD31CEB0F9026AE7C5AEA /* NeonProgressBar.swift */; };
+		73A9611CD39031A439E733D2 /* ChatBubble.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9049D78EAFF10016051DB838 /* ChatBubble.swift */; };
+		7C2E9B4D1A85F3067E48C910 /* ChatView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8A12C4B7D9E05621F4A839 /* ChatView.swift */; };
+		7E6F5310973307AAC2723BB7 /* SolomonAnalytics in Frameworks */ = {isa = PBXBuildFile; productRef = 6B97E4ED89D3AA32FF0AA7E0 /* SolomonAnalytics */; };
+		7F4542343DF368875C133F49 /* EmailParserSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE3E61522D3E6EED3DA47B57 /* EmailParserSheet.swift */; };
+		82699859E3E92B72A44A81B7 /* SolomonStorage in Frameworks */ = {isa = PBXBuildFile; productRef = BD0D5B55647B67EF110D8AEB /* SolomonStorage */; };
+		84E4A1445D80CF86BEDD7083 /* DayOfMonthPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5691A4EEC8EA1C4D2407AB01 /* DayOfMonthPicker.swift */; };
+		85098BC54237FB5A053B3116 /* ManualTransactionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AEE8703E93EB5C18DBDE85A6 /* ManualTransactionView.swift */; };
+		85D96B725539B7E5060791DB /* Logger+Solomon.swift in Sources */ = {isa = PBXBuildFile; fileRef = 028DB18BC2C9F59F2D53377B /* Logger+Solomon.swift */; };
+		8E61CBAC0C07A5C3BF504D5D /* ShortcutSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EA3B6DD784E7A502910037E /* ShortcutSetupView.swift */; };
+		8ED2F3B6732E9FEE7723CDCE /* BackgroundTaskService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12621DF2D24FD1FCF5A788E0 /* BackgroundTaskService.swift */; };
+		902C91D011C4DCEC7EE78503 /* SolomonLLM in Frameworks */ = {isa = PBXBuildFile; productRef = 94F869603C449230B31147B4 /* SolomonLLM */; };
+		91FD7D9B05F84D694C033B36 /* OnboardingStepDots.swift in Sources */ = {isa = PBXBuildFile; fileRef = D27897EB5C3CD114BC5A3D02 /* OnboardingStepDots.swift */; };
+		92588C40D72A2247362B03EE /* IconContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 55CA979099830DF1CACA473F /* IconContainer.swift */; };
+		92980C631178DB95FAEB7413 /* SolomonCore in Frameworks */ = {isa = PBXBuildFile; productRef = EA0B87319B2DF28D5AE29C61 /* SolomonCore */; };
+		933836F60FCAB2B61114195B /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3AD852BB0247D1219EA91110 /* ContentView.swift */; };
+		93D15525661BD8A555A08766 /* BankPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A478E7A96325DFF9D6311DFD /* BankPicker.swift */; };
+		9C8505D2DAEE6168AB01D119 /* SolomonMoments in Frameworks */ = {isa = PBXBuildFile; productRef = 773F50611C5BAC7B562BF697 /* SolomonMoments */; };
+		9D7D81AB9166C2875847CDEE /* AnalysisView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44C4EE06943ACF4345A21952 /* AnalysisView.swift */; };
+		9F81B44F88129E7C134ADE75 /* OnboardingContainerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 141B470BFCE03E6FC9D2D276 /* OnboardingContainerView.swift */; };
+		A1150A2CFD89191193A8DC40 /* SubscriptionEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75B7F00D80FA0C9344A65F7F /* SubscriptionEditView.swift */; };
+		A34BA57B83D943184AD72596 /* SolomonEmail in Frameworks */ = {isa = PBXBuildFile; productRef = E6FA7A720C0E2FB86AD27580 /* SolomonEmail */; };
+		A7E0A8E8CFDEF2B4A81EB7B7 /* SolomonApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AA23A34B27924380756D7CD /* SolomonApp.swift */; };
+		A81390EE2306A9787435B1B8 /* TodayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C0DDCA5B689BDA8AD798361 /* TodayView.swift */; };
+		B2C3F42D29D51DD5C862606A /* OnboardingScreen3Income.swift in Sources */ = {isa = PBXBuildFile; fileRef = 218337C341B63920D06B20B0 /* OnboardingScreen3Income.swift */; };
+		B317E961158052D5B7FBEEFA /* OnboardingScreen2Identity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2C7BB8338F8AFD81B07868D0 /* OnboardingScreen2Identity.swift */; };
+		B32D62041CBC4B4DE4A42E9E /* SolomonSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 25AA4B5CECA184845C93F6D9 /* SolomonSpacing.swift */; };
+		B68A42C351393E470690854D /* ObligationEditView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 650AFD6139DE27453CE85CD3 /* ObligationEditView.swift */; };
+		C631394C553819E4D50F9166 /* CategoryMiniCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 18BB61CA8A4BC8ADD1D0F23E /* CategoryMiniCard.swift */; };
+		C9F207098BC574B5930C9648 /* StateViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = A169CC8E7E7A70C610C2AE71 /* StateViews.swift */; };
+		CDC1668ADAD51BF8FD8B5CB3 /* MomentCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = F90E70448A8733B02A11DF41 /* MomentCard.swift */; };
+		D347D6F7FFE2B22FD00B26CF /* CanIAffordSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5EE40F9B51347A588A76F510 /* CanIAffordSheet.swift */; };
+		D50CB8A9B667905C15428B39 /* OnboardingScreen1Welcome.swift in Sources */ = {isa = PBXBuildFile; fileRef = 556074E285D0E03E27F394EE /* OnboardingScreen1Welcome.swift */; };
+		D591C6BB2FB5CD6E000CAD73 /* CategoryLimitsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D591C6B62FB5CD6E000CAD73 /* CategoryLimitsStore.swift */; };
+		D591C6BC2FB5CD6E000CAD73 /* ForecastEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = D591C6B72FB5CD6E000CAD73 /* ForecastEngine.swift */; };
+		D591C6BD2FB5CD6E000CAD73 /* LLMToolExecutor.swift in Sources */ = {isa = PBXBuildFile; fileRef = D591C6B82FB5CD6E000CAD73 /* LLMToolExecutor.swift */; };
+		AABB001100000000000000A1 /* GeminiAPIConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABB001100000000000000A0 /* GeminiAPIConfig.swift */; };
+		AABB001100000000000000B1 /* GeminiLLMProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AABB001100000000000000B0 /* GeminiLLMProvider.swift */; };
+		D591C6BE2FB5CD6E000CAD73 /* MomentCooldownManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = D591C6B92FB5CD6E000CAD73 /* MomentCooldownManager.swift */; };
+		D591C6BF2FB5CD6E000CAD73 /* TodayContextBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = D591C6BA2FB5CD6E000CAD73 /* TodayContextBridge.swift */; };
+		D591C6C12FB5CDC5000CAD73 /* CategoryLimitsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D591C6C02FB5CDC5000CAD73 /* CategoryLimitsView.swift */; };
+		D5D574AC2FB5FA44007F3971 /* GeminiLLMProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D574AB2FB5FA44007F3971 /* GeminiLLMProvider.swift */; };
+		D5D574AD2FB5FA44007F3971 /* GeminiAPIConfig.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5D574AA2FB5FA44007F3971 /* GeminiAPIConfig.swift */; };
+		D5DF9A3F2FB4D8770098DF9C /* VoiceInputService.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5DF9A3E2FB4D8770098DF9C /* VoiceInputService.swift */; };
+		DD1D768E52C030B6EFCF0E6B /* HapticManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 95E3CE7891EE3E3AD672D860 /* HapticManager.swift */; };
+		DF598FBFCA8CEF03392F0E0E /* DemoDataGenerator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 17A64D6724AF0B48DED3E0FF /* DemoDataGenerator.swift */; };
+		E54B40F2001EA8B8BFBE79FE /* PermissionCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68AEE2E0028393782FBAFC1A /* PermissionCard.swift */; };
+		E9221AA054F6F559F3D52EFB /* SolomonColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 053FEB73DFE715CF5D38A7EB /* SolomonColors.swift */; };
+		EDDF9228A6DFA63707205257 /* SolomonDefaults.swift in Sources */ = {isa = PBXBuildFile; fileRef = 225065CF578E33D6C618C96C /* SolomonDefaults.swift */; };
+		EE386D5AAB19CD8E5FF0703F /* OnboardingScreen6Goal.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D574B3081730091A464302D /* OnboardingScreen6Goal.swift */; };
+		F0228A13F5ABE28B83B66DA1 /* SolomonDesignKit.swift in Sources */ = {isa = PBXBuildFile; fileRef = 816BC239CE1F4147E175751E /* SolomonDesignKit.swift */; };
+		F122839E1634141FD145059C /* OnboardingScreen4Bank.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9324AAFF9C2DCB2040D0C259 /* OnboardingScreen4Bank.swift */; };
+		F818BB895BB7A18B03749817 /* SpiralAlertView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 773F5EA746874A5915520DED /* SpiralAlertView.swift */; };
+		F90393C3C1C2C4821013C391 /* OnboardingScreen9WowMoment.swift in Sources */ = {isa = PBXBuildFile; fileRef = CECE5447E9E3AEC8D29E745F /* OnboardingScreen9WowMoment.swift */; };
+		FA1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Light.ttf in Resources */ = {isa = PBXBuildFile; fileRef = AA1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Light.ttf */; };
+		FB1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Regular.ttf in Resources */ = {isa = PBXBuildFile; fileRef = BB1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Regular.ttf */; };
+		FBEE2E74FBD39D355C500EAB /* StatusBadge.swift in Sources */ = {isa = PBXBuildFile; fileRef = CB5613E8D8CF00096999A7DC /* StatusBadge.swift */; };
+		FC1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Medium.ttf in Resources */ = {isa = PBXBuildFile; fileRef = CC1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Medium.ttf */; };
+		FD1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-SemiBold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = DD1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-SemiBold.ttf */; };
+		FE1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Bold.ttf in Resources */ = {isa = PBXBuildFile; fileRef = EE1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Bold.ttf */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		B1565ECF9AB61ADDCB85514C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 1B8C6A51054B0CF3B9D778EA /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 61D5E9E5393B5BBA45DADC19;
+			remoteInfo = SolomonApp;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		C0DE00000000000000000101 /* SolomonFinancialConsistency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolomonFinancialConsistency.swift; sourceTree = "<group>"; };
+		C0DE00000000000000000103 /* SolomonPriorityScenarioTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolomonPriorityScenarioTests.swift; sourceTree = "<group>"; };
+		028DB18BC2C9F59F2D53377B /* Logger+Solomon.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Logger+Solomon.swift"; sourceTree = "<group>"; };
+		053FEB73DFE715CF5D38A7EB /* SolomonColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolomonColors.swift; sourceTree = "<group>"; };
+		06F38B6B372F63FC6DF2899E /* SolomonButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolomonButton.swift; sourceTree = "<group>"; };
+		0C3E523A9FDC171B76553DAB /* SolomonTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolomonTypography.swift; sourceTree = "<group>"; };
+		12621DF2D24FD1FCF5A788E0 /* BackgroundTaskService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BackgroundTaskService.swift; sourceTree = "<group>"; };
+		141B470BFCE03E6FC9D2D276 /* OnboardingContainerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingContainerView.swift; sourceTree = "<group>"; };
+		17A64D6724AF0B48DED3E0FF /* DemoDataGenerator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DemoDataGenerator.swift; sourceTree = "<group>"; };
+		18BB61CA8A4BC8ADD1D0F23E /* CategoryMiniCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryMiniCard.swift; sourceTree = "<group>"; };
+		1D574B3081730091A464302D /* OnboardingScreen6Goal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen6Goal.swift; sourceTree = "<group>"; };
+		218337C341B63920D06B20B0 /* OnboardingScreen3Income.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen3Income.swift; sourceTree = "<group>"; };
+		225065CF578E33D6C618C96C /* SolomonDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolomonDefaults.swift; sourceTree = "<group>"; };
+		25AA4B5CECA184845C93F6D9 /* SolomonSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolomonSpacing.swift; sourceTree = "<group>"; };
+		2C7BB8338F8AFD81B07868D0 /* OnboardingScreen2Identity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen2Identity.swift; sourceTree = "<group>"; };
+		34C3C4224D831E7DFB5CF608 /* solomon */ = {isa = PBXFileReference; lastKnownFileType = folder; name = solomon; path = .; sourceTree = SOURCE_ROOT; };
+		38B6B04D94FD5E872E70B0B5 /* AlertsSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AlertsSheet.swift; sourceTree = "<group>"; };
+		3AD852BB0247D1219EA91110 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		3F8A12C4B7D9E05621F4A839 /* ChatView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatView.swift; sourceTree = "<group>"; };
+		43790520E9E0D15195A03AE3 /* CSALBDeeplink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CSALBDeeplink.swift; sourceTree = "<group>"; };
+		44C4EE06943ACF4345A21952 /* AnalysisView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalysisView.swift; sourceTree = "<group>"; };
+		4A3281F3F720B33A6DB78C95 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		4AA23A34B27924380756D7CD /* SolomonApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolomonApp.swift; sourceTree = "<group>"; };
+		5243134BBBF2930BFAAF9B15 /* ProcessingTaskRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProcessingTaskRow.swift; sourceTree = "<group>"; };
+		556074E285D0E03E27F394EE /* OnboardingScreen1Welcome.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen1Welcome.swift; sourceTree = "<group>"; };
+		55CA979099830DF1CACA473F /* IconContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IconContainer.swift; sourceTree = "<group>"; };
+		5691A4EEC8EA1C4D2407AB01 /* DayOfMonthPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DayOfMonthPicker.swift; sourceTree = "<group>"; };
+		5B9BE5C505B6F57CE5F476E7 /* SubscriptionAuditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionAuditView.swift; sourceTree = "<group>"; };
+		5EE40F9B51347A588A76F510 /* CanIAffordSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CanIAffordSheet.swift; sourceTree = "<group>"; };
+		621FF656CD8BC90FCE33F60C /* SolomonToggle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolomonToggle.swift; sourceTree = "<group>"; };
+		650AFD6139DE27453CE85CD3 /* ObligationEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ObligationEditView.swift; sourceTree = "<group>"; };
+		67796B5831AC212BEF2E55AB /* OnboardingScreen7Permissions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen7Permissions.swift; sourceTree = "<group>"; };
+		68AEE2E0028393782FBAFC1A /* PermissionCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PermissionCard.swift; sourceTree = "<group>"; };
+		6B3384FFAB5D88926ACF0EA7 /* SolomonApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SolomonApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		75B7F00D80FA0C9344A65F7F /* SubscriptionEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SubscriptionEditView.swift; sourceTree = "<group>"; };
+		773F5EA746874A5915520DED /* SpiralAlertView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SpiralAlertView.swift; sourceTree = "<group>"; };
+		7C28F7C6FB8F9289698E0BA2 /* CalendarSafeDate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarSafeDate.swift; sourceTree = "<group>"; };
+		7DB07AF3C67A8B3013EE3163 /* IngestionToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IngestionToast.swift; sourceTree = "<group>"; };
+		816BC239CE1F4147E175751E /* SolomonDesignKit.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolomonDesignKit.swift; sourceTree = "<group>"; };
+		0F68CC9382F780D281829BD1 /* ConnectBankView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConnectBankView.swift; sourceTree = "<group>"; };
+		834861430F25B81037A063C9 /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsView.swift; sourceTree = "<group>"; };
+		9049D78EAFF10016051DB838 /* ChatBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatBubble.swift; sourceTree = "<group>"; };
+		9324AAFF9C2DCB2040D0C259 /* OnboardingScreen4Bank.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen4Bank.swift; sourceTree = "<group>"; };
+		95DD13FC58E0210700F37513 /* NotificationIngestionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationIngestionService.swift; sourceTree = "<group>"; };
+		95E3CE7891EE3E3AD672D860 /* HapticManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HapticManager.swift; sourceTree = "<group>"; };
+		9A7AA8CE7705E2B1CC269DBD /* ModelDownloadService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelDownloadService.swift; sourceTree = "<group>"; };
+		9B6132F308DDE43AB0A528BA /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		9C0DDCA5B689BDA8AD798361 /* TodayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayView.swift; sourceTree = "<group>"; };
+		9EA3B6DD784E7A502910037E /* ShortcutSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ShortcutSetupView.swift; sourceTree = "<group>"; };
+		9FCBD096826F2236E21F38C0 /* WalletView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WalletView.swift; sourceTree = "<group>"; };
+		A169CC8E7E7A70C610C2AE71 /* StateViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StateViews.swift; sourceTree = "<group>"; };
+		A478E7A96325DFF9D6311DFD /* BankPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BankPicker.swift; sourceTree = "<group>"; };
+		A4D6E1890CB23F74512B7E3D /* ChatViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChatViewModel.swift; sourceTree = "<group>"; };
+		A5EA5B55458E19BEA63FC740 /* ProfileEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileEditView.swift; sourceTree = "<group>"; };
+		AA1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Light.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Light.ttf"; sourceTree = "<group>"; };
+		AD410A892EEA03559C5A3B48 /* OnboardingState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingState.swift; sourceTree = "<group>"; };
+		AE3E61522D3E6EED3DA47B57 /* EmailParserSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EmailParserSheet.swift; sourceTree = "<group>"; };
+		AEE8703E93EB5C18DBDE85A6 /* ManualTransactionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ManualTransactionView.swift; sourceTree = "<group>"; };
+		AF4E52BD6CC5974DDFC3104F /* GoalsListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalsListView.swift; sourceTree = "<group>"; };
+		B11779B242C384E657986636 /* TodayViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayViewModel.swift; sourceTree = "<group>"; };
+		B45FE67281A20B1211B03E11 /* SolomonAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SolomonAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B53FFFA5C7F2FEF49A25A5FD /* GoalEditView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GoalEditView.swift; sourceTree = "<group>"; };
+		BB1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Regular.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Regular.ttf"; sourceTree = "<group>"; };
+		BF67C63CABF52D38F7FAD549 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		C147E27187F0FF75B2426A40 /* SelectableChip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SelectableChip.swift; sourceTree = "<group>"; };
+		CB5613E8D8CF00096999A7DC /* StatusBadge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatusBadge.swift; sourceTree = "<group>"; };
+		CB8D25F440CC2E129F84E793 /* SolomonTextInput.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SolomonTextInput.swift; sourceTree = "<group>"; };
+		CC1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Medium.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Medium.ttf"; sourceTree = "<group>"; };
+		CECE5447E9E3AEC8D29E745F /* OnboardingScreen9WowMoment.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen9WowMoment.swift; sourceTree = "<group>"; };
+		D270E6B28A6B624763D1AE8A /* ModelDownloadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ModelDownloadView.swift; sourceTree = "<group>"; };
+		D27897EB5C3CD114BC5A3D02 /* OnboardingStepDots.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStepDots.swift; sourceTree = "<group>"; };
+		D591C6B62FB5CD6E000CAD73 /* CategoryLimitsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryLimitsStore.swift; sourceTree = "<group>"; };
+		42A3A5085855EEDAA2A48A90 /* EnableBankingModels.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EnableBanking/EnableBankingModels.swift"; sourceTree = "<group>"; };
+		FDC64B20E4AF0FB1222A0858 /* EnableBankingConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EnableBanking/EnableBankingConfig.swift"; sourceTree = "<group>"; };
+		118006F77EBFC583AB6288ED /* EnableBankingClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EnableBanking/EnableBankingClient.swift"; sourceTree = "<group>"; };
+		95D697E21FE777921EB9B482 /* BankConnectionService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "EnableBanking/BankConnectionService.swift"; sourceTree = "<group>"; };
+		B430CA9E4A680F1D1682A22C /* SupertonicHelper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Supertonic/SupertonicHelper.swift"; sourceTree = "<group>"; };
+		4EDF33F4773D1154547C11C0 /* SolomonTTS.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Supertonic/SolomonTTS.swift"; sourceTree = "<group>"; };
+		E696E577B27F3418BF532E97 /* Supertonic */ = {isa = PBXFileReference; lastKnownFileType = folder; name = Supertonic; path = "Resources/Supertonic"; sourceTree = "<group>"; };
+		D591C6B72FB5CD6E000CAD73 /* ForecastEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ForecastEngine.swift; sourceTree = "<group>"; };
+		D591C6B82FB5CD6E000CAD73 /* LLMToolExecutor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LLMToolExecutor.swift; sourceTree = "<group>"; };
+		D591C6B92FB5CD6E000CAD73 /* MomentCooldownManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MomentCooldownManager.swift; sourceTree = "<group>"; };
+		D591C6BA2FB5CD6E000CAD73 /* TodayContextBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TodayContextBridge.swift; sourceTree = "<group>"; };
+		D591C6C02FB5CDC5000CAD73 /* CategoryLimitsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CategoryLimitsView.swift; sourceTree = "<group>"; };
+		D5D574AA2FB5FA44007F3971 /* GeminiAPIConfig.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiAPIConfig.swift; sourceTree = "<group>"; };
+		D5D574AB2FB5FA44007F3971 /* GeminiLLMProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GeminiLLMProvider.swift; sourceTree = "<group>"; };
+		D5DF9A3E2FB4D8770098DF9C /* VoiceInputService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = VoiceInputService.swift; sourceTree = "<group>"; };
+		D5EDD31CEB0F9026AE7C5AEA /* NeonProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NeonProgressBar.swift; sourceTree = "<group>"; };
+		D627F2CE7DAFD552958D1FEA /* AIFloatingBubble.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIFloatingBubble.swift; sourceTree = "<group>"; };
+		D77FE6D04AC422B96043B81A /* OnboardingScreen5Obligations.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen5Obligations.swift; sourceTree = "<group>"; };
+		DD1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-SemiBold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-SemiBold.ttf"; sourceTree = "<group>"; };
+		E233450E9B92F11DA4AFCAA7 /* StandardSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StandardSheet.swift; sourceTree = "<group>"; };
+		EE1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Bold.ttf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Bold.ttf"; sourceTree = "<group>"; };
+		EEA18CB67499203D3C3DA526 /* OnboardingScreen8Processing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingScreen8Processing.swift; sourceTree = "<group>"; };
+		F51F3CF53579ABBB5E0F5CD7 /* SuspiciousTransactionsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SuspiciousTransactionsView.swift; sourceTree = "<group>"; };
+		F90E70448A8733B02A11DF41 /* MomentCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MomentCard.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		A0D6F2C4EE45C2DDF6FC3A67 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				92980C631178DB95FAEB7413 /* SolomonCore in Frameworks */,
+				902C91D011C4DCEC7EE78503 /* SolomonLLM in Frameworks */,
+				9C8505D2DAEE6168AB01D119 /* SolomonMoments in Frameworks */,
+				7E6F5310973307AAC2723BB7 /* SolomonAnalytics in Frameworks */,
+				82699859E3E92B72A44A81B7 /* SolomonStorage in Frameworks */,
+				269A1FAAA6CE8411505F6D8C /* SolomonWeb in Frameworks */,
+				A34BA57B83D943184AD72596 /* SolomonEmail in Frameworks */,
+				187472E900B1C2F648AE7F68 /* onnxruntime in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		138BAEA73032769EBE1B652F /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				A4D6E1890CB23F74512B7E3D /* ChatViewModel.swift */,
+				B11779B242C384E657986636 /* TodayViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+		2B8479143B92B70606B773CB /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				141B470BFCE03E6FC9D2D276 /* OnboardingContainerView.swift */,
+				65FE9CB134904A8A299EE1E6 /* Components */,
+				8A631570A3A08BC83759ECFD /* Screens */,
+				BC5E624478FE1EC155BD80E5 /* State */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		345BC1C60C1209EBDF292AB2 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				7DB07AF3C67A8B3013EE3163 /* IngestionToast.swift */,
+				F90E70448A8733B02A11DF41 /* MomentCard.swift */,
+				06F38B6B372F63FC6DF2899E /* SolomonButton.swift */,
+				E233450E9B92F11DA4AFCAA7 /* StandardSheet.swift */,
+				A169CC8E7E7A70C610C2AE71 /* StateViews.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		40997CA9338DDECDA65E5657 /* Utilities */ = {
+			isa = PBXGroup;
+			children = (
+				7C28F7C6FB8F9289698E0BA2 /* CalendarSafeDate.swift */,
+				028DB18BC2C9F59F2D53377B /* Logger+Solomon.swift */,
+				225065CF578E33D6C618C96C /* SolomonDefaults.swift */,
+			);
+			path = Utilities;
+			sourceTree = "<group>";
+		};
+		556EC8F0C284AE5C79900CF0 /* Sheets */ = {
+			isa = PBXGroup;
+			children = (
+				38B6B04D94FD5E872E70B0B5 /* AlertsSheet.swift */,
+			);
+			path = Sheets;
+			sourceTree = "<group>";
+		};
+		65FE9CB134904A8A299EE1E6 /* Components */ = {
+			isa = PBXGroup;
+			children = (
+				D627F2CE7DAFD552958D1FEA /* AIFloatingBubble.swift */,
+				A478E7A96325DFF9D6311DFD /* BankPicker.swift */,
+				18BB61CA8A4BC8ADD1D0F23E /* CategoryMiniCard.swift */,
+				9049D78EAFF10016051DB838 /* ChatBubble.swift */,
+				5691A4EEC8EA1C4D2407AB01 /* DayOfMonthPicker.swift */,
+				55CA979099830DF1CACA473F /* IconContainer.swift */,
+				D5EDD31CEB0F9026AE7C5AEA /* NeonProgressBar.swift */,
+				D27897EB5C3CD114BC5A3D02 /* OnboardingStepDots.swift */,
+				68AEE2E0028393782FBAFC1A /* PermissionCard.swift */,
+				5243134BBBF2930BFAAF9B15 /* ProcessingTaskRow.swift */,
+				C147E27187F0FF75B2426A40 /* SelectableChip.swift */,
+				CB8D25F440CC2E129F84E793 /* SolomonTextInput.swift */,
+				621FF656CD8BC90FCE33F60C /* SolomonToggle.swift */,
+				CB5613E8D8CF00096999A7DC /* StatusBadge.swift */,
+			);
+			path = Components;
+			sourceTree = "<group>";
+		};
+		8A631570A3A08BC83759ECFD /* Screens */ = {
+			isa = PBXGroup;
+			children = (
+				556074E285D0E03E27F394EE /* OnboardingScreen1Welcome.swift */,
+				2C7BB8338F8AFD81B07868D0 /* OnboardingScreen2Identity.swift */,
+				218337C341B63920D06B20B0 /* OnboardingScreen3Income.swift */,
+				9324AAFF9C2DCB2040D0C259 /* OnboardingScreen4Bank.swift */,
+				D77FE6D04AC422B96043B81A /* OnboardingScreen5Obligations.swift */,
+				1D574B3081730091A464302D /* OnboardingScreen6Goal.swift */,
+				67796B5831AC212BEF2E55AB /* OnboardingScreen7Permissions.swift */,
+				EEA18CB67499203D3C3DA526 /* OnboardingScreen8Processing.swift */,
+				CECE5447E9E3AEC8D29E745F /* OnboardingScreen9WowMoment.swift */,
+			);
+			path = Screens;
+			sourceTree = "<group>";
+		};
+		8C6CE71C2FBA66C4F9127B3F /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				6B3384FFAB5D88926ACF0EA7 /* SolomonApp.app */,
+				B45FE67281A20B1211B03E11 /* SolomonAppTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		9EB8DE02BD122A64868924FE /* Packages */ = {
+			isa = PBXGroup;
+			children = (
+				34C3C4224D831E7DFB5CF608 /* solomon */,
+			);
+			name = Packages;
+			sourceTree = "<group>";
+		};
+		BC5E624478FE1EC155BD80E5 /* State */ = {
+			isa = PBXGroup;
+			children = (
+				AD410A892EEA03559C5A3B48 /* OnboardingState.swift */,
+			);
+			path = State;
+			sourceTree = "<group>";
+		};
+		C1317D0F1AC89C4081B7A7A9 = {
+			isa = PBXGroup;
+			children = (
+				9EB8DE02BD122A64868924FE /* Packages */,
+				F7375D969DF0790248645E39 /* SolomonApp */,
+				C0DE00000000000000000105 /* SolomonAppTests */,
+				8C6CE71C2FBA66C4F9127B3F /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		D36654AA3BD588734551BDE0 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				D5D574AA2FB5FA44007F3971 /* GeminiAPIConfig.swift */,
+				D5D574AB2FB5FA44007F3971 /* GeminiLLMProvider.swift */,
+								C0DE00000000000000000101 /* SolomonFinancialConsistency.swift */,
+				EBA6892059D89C1E29A8C5D6 /* FinancialEducationTip.swift */,
+				BE8AEC5970A8C9AFBF86A53E /* TrueCostComparator.swift */,
+				1C419BE801E12E30FBF70BA2 /* MissionEngine.swift */,
+				D591C6B62FB5CD6E000CAD73 /* CategoryLimitsStore.swift */,
+				D591C6B72FB5CD6E000CAD73 /* ForecastEngine.swift */,
+				D591C6B82FB5CD6E000CAD73 /* LLMToolExecutor.swift */,
+				D591C6B92FB5CD6E000CAD73 /* MomentCooldownManager.swift */,
+				D591C6BA2FB5CD6E000CAD73 /* TodayContextBridge.swift */,
+				D5DF9A3E2FB4D8770098DF9C /* VoiceInputService.swift */,
+				12621DF2D24FD1FCF5A788E0 /* BackgroundTaskService.swift */,
+				43790520E9E0D15195A03AE3 /* CSALBDeeplink.swift */,
+				17A64D6724AF0B48DED3E0FF /* DemoDataGenerator.swift */,
+				9A7AA8CE7705E2B1CC269DBD /* ModelDownloadService.swift */,
+				95DD13FC58E0210700F37513 /* NotificationIngestionService.swift */,
+			
+				B430CA9E4A680F1D1682A22C /* SupertonicHelper.swift */,
+				4EDF33F4773D1154547C11C0 /* SolomonTTS.swift */,
+				E696E577B27F3418BF532E97 /* Supertonic */,
+				42A3A5085855EEDAA2A48A90 /* EnableBankingModels.swift */,
+				FDC64B20E4AF0FB1222A0858 /* EnableBankingConfig.swift */,
+				118006F77EBFC583AB6288ED /* EnableBankingClient.swift */,
+				95D697E21FE777921EB9B482 /* BankConnectionService.swift */,);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		ECC182D8469E5E8F0A2877F8 /* Design */ = {
+			isa = PBXGroup;
+			children = (
+				95E3CE7891EE3E3AD672D860 /* HapticManager.swift */,
+				053FEB73DFE715CF5D38A7EB /* SolomonColors.swift */,
+				816BC239CE1F4147E175751E /* SolomonDesignKit.swift */,
+				25AA4B5CECA184845C93F6D9 /* SolomonSpacing.swift */,
+				0C3E523A9FDC171B76553DAB /* SolomonTypography.swift */,
+			);
+			path = Design;
+			sourceTree = "<group>";
+		};
+		F39EB23387195ADC268FCF19 /* Tabs */ = {
+			isa = PBXGroup;
+			children = (
+				D591C6C02FB5CDC5000CAD73 /* CategoryLimitsView.swift */,
+				44C4EE06943ACF4345A21952 /* AnalysisView.swift */,
+				5EE40F9B51347A588A76F510 /* CanIAffordSheet.swift */,
+				3F8A12C4B7D9E05621F4A839 /* ChatView.swift */,
+				AE3E61522D3E6EED3DA47B57 /* EmailParserSheet.swift */,
+				B53FFFA5C7F2FEF49A25A5FD /* GoalEditView.swift */,
+				AF4E52BD6CC5974DDFC3104F /* GoalsListView.swift */,
+				AEE8703E93EB5C18DBDE85A6 /* ManualTransactionView.swift */,
+				D270E6B28A6B624763D1AE8A /* ModelDownloadView.swift */,
+				650AFD6139DE27453CE85CD3 /* ObligationEditView.swift */,
+				A5EA5B55458E19BEA63FC740 /* ProfileEditView.swift */,
+				834861430F25B81037A063C9 /* SettingsView.swift */,
+				9EA3B6DD784E7A502910037E /* ShortcutSetupView.swift */,
+				773F5EA746874A5915520DED /* SpiralAlertView.swift */,
+				5B9BE5C505B6F57CE5F476E7 /* SubscriptionAuditView.swift */,
+				75B7F00D80FA0C9344A65F7F /* SubscriptionEditView.swift */,
+				F51F3CF53579ABBB5E0F5CD7 /* SuspiciousTransactionsView.swift */,
+				9C0DDCA5B689BDA8AD798361 /* TodayView.swift */,
+				9FCBD096826F2236E21F38C0 /* WalletView.swift */,
+			
+				0F68CC9382F780D281829BD1 /* ConnectBankView.swift */,);
+			path = Tabs;
+			sourceTree = "<group>";
+		};
+		F7375D969DF0790248645E39 /* SolomonApp */ = {
+			isa = PBXGroup;
+			children = (
+				4A3281F3F720B33A6DB78C95 /* Assets.xcassets */,
+				FF1B2C3D4E5F6A7B8C9D0E1F /* Resources/Fonts */,
+				3AD852BB0247D1219EA91110 /* ContentView.swift */,
+				9B6132F308DDE43AB0A528BA /* Info.plist */,
+				BF67C63CABF52D38F7FAD549 /* PrivacyInfo.xcprivacy */,
+				4AA23A34B27924380756D7CD /* SolomonApp.swift */,
+				345BC1C60C1209EBDF292AB2 /* Components */,
+				ECC182D8469E5E8F0A2877F8 /* Design */,
+				2B8479143B92B70606B773CB /* Onboarding */,
+				D36654AA3BD588734551BDE0 /* Services */,
+				556EC8F0C284AE5C79900CF0 /* Sheets */,
+				F39EB23387195ADC268FCF19 /* Tabs */,
+				40997CA9338DDECDA65E5657 /* Utilities */,
+				138BAEA73032769EBE1B652F /* ViewModels */,
+			);
+			path = SolomonApp;
+			sourceTree = "<group>";
+		};
+		FF1B2C3D4E5F6A7B8C9D0E1F /* Resources/Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				AA1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Light.ttf */,
+				BB1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Regular.ttf */,
+				CC1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Medium.ttf */,
+				DD1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-SemiBold.ttf */,
+				EE1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Bold.ttf */,
+			);
+			path = Resources/Fonts;
+			sourceTree = "<group>";
+		};
+		C0DE00000000000000000105 /* SolomonAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				C0DE00000000000000000103 /* SolomonPriorityScenarioTests.swift */,
+			);
+			path = SolomonAppTests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		61D5E9E5393B5BBA45DADC19 /* SolomonApp */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 8ED51839AFEAE9532B1804FD /* Build configuration list for PBXNativeTarget "SolomonApp" */;
+			buildPhases = (
+				8268D53DC270EBE7C09DC531 /* Sources */,
+				9995458AD2E3A0C2CCB3A508 /* Resources */,
+				A0D6F2C4EE45C2DDF6FC3A67 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SolomonApp;
+			packageProductDependencies = (
+				EA0B87319B2DF28D5AE29C61 /* SolomonCore */,
+				94F869603C449230B31147B4 /* SolomonLLM */,
+				773F50611C5BAC7B562BF697 /* SolomonMoments */,
+				6B97E4ED89D3AA32FF0AA7E0 /* SolomonAnalytics */,
+				BD0D5B55647B67EF110D8AEB /* SolomonStorage */,
+				45D90AE14D7C234DF020F914 /* SolomonWeb */,
+				E6FA7A720C0E2FB86AD27580 /* SolomonEmail */,
+				6236F2CD4D7D3B7FE04F0EA2 /* onnxruntime */,
+			);
+			productName = SolomonApp;
+			productReference = 6B3384FFAB5D88926ACF0EA7 /* SolomonApp.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6CDE8456CE5D7A1DCF81A23C /* SolomonAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 7630C362728CB1D5EBE697D0 /* Build configuration list for PBXNativeTarget "SolomonAppTests" */;
+			buildPhases = (
+				B43D197548EE4DB893B812BE /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				14FDC3913FCAB661D44810ED /* PBXTargetDependency */,
+			);
+			name = SolomonAppTests;
+			packageProductDependencies = (
+			);
+			productName = SolomonAppTests;
+			productReference = B45FE67281A20B1211B03E11 /* SolomonAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		1B8C6A51054B0CF3B9D778EA /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1640;
+			};
+			buildConfigurationList = 0A05BA149A4160E0C1D108F0 /* Build configuration list for PBXProject "SolomonApp" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = C1317D0F1AC89C4081B7A7A9;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				143FF02EF4FA84ED1A8BA28B /* XCLocalSwiftPackageReference "." */,
+				B2C82EA2D42FC3AC19A77261 /* XCLocalSwiftPackageReference "." */,
+				AF5E315729466A167D47141E /* XCLocalSwiftPackageReference "." */,
+				485A04A92255FF5B72BF7FAC /* XCLocalSwiftPackageReference "." */,
+				499C807049BFB42AEBCCFEED /* XCLocalSwiftPackageReference "." */,
+				1B2ADF75B50E706D3DF60898 /* XCLocalSwiftPackageReference "." */,
+				642AA081B99927FA9FAB6703 /* XCLocalSwiftPackageReference "." */,
+				43B54C4AE4029409A7047EB0 /* XCRemoteSwiftPackageReference "onnxruntime-swift-package-manager" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 8C6CE71C2FBA66C4F9127B3F /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				61D5E9E5393B5BBA45DADC19 /* SolomonApp */,
+				6CDE8456CE5D7A1DCF81A23C /* SolomonAppTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		9995458AD2E3A0C2CCB3A508 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				3C543A2D610EC2CD57919F36 /* Assets.xcassets in Resources */,
+				1F03F311C9AD10F68FC6AB29 /* PrivacyInfo.xcprivacy in Resources */,
+				FA1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Light.ttf in Resources */,
+				FB1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Regular.ttf in Resources */,
+				FC1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Medium.ttf in Resources */,
+				FD1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-SemiBold.ttf in Resources */,
+				FE1B2C3D4E5F6A7B8C9D0E1F /* SpaceGrotesk-Bold.ttf in Resources */,
+			
+				DF4BAAA7B03FFC0D562DC2FF /* Supertonic in Resources */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		8268D53DC270EBE7C09DC531 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				35CF40398773B6B05D78BA23 /* AIFloatingBubble.swift in Sources */,
+				5FAB2055B9228DCA1254DB7A /* AlertsSheet.swift in Sources */,
+				9D7D81AB9166C2875847CDEE /* AnalysisView.swift in Sources */,
+				D5DF9A3F2FB4D8770098DF9C /* VoiceInputService.swift in Sources */,
+				8ED2F3B6732E9FEE7723CDCE /* BackgroundTaskService.swift in Sources */,
+				93D15525661BD8A555A08766 /* BankPicker.swift in Sources */,
+				66810EB92A0125A6C56BEE0C /* CSALBDeeplink.swift in Sources */,
+				D591C6BB2FB5CD6E000CAD73 /* CategoryLimitsStore.swift in Sources */,
+				D591C6BC2FB5CD6E000CAD73 /* ForecastEngine.swift in Sources */,
+								7C38FB31262411C79DD84629 /* FinancialEducationTip.swift in Sources */,
+				511D4538EDFDD0A75F53FC31 /* TrueCostComparator.swift in Sources */,
+				A1ACC2B644E12121D66EED5C /* MissionEngine.swift in Sources */,
+				D591C6BD2FB5CD6E000CAD73 /* LLMToolExecutor.swift in Sources */,
+				511D4538EDFDD0A75F53FC31 /* TrueCostComparator.swift in Sources */,
+				A1ACC2B644E12121D66EED5C /* MissionEngine.swift in Sources */,
+				7C38FB31262411C79DD84629 /* FinancialEducationTip.swift in Sources */,
+				511D4538EDFDD0A75F53FC31 /* TrueCostComparator.swift in Sources */,
+				D591C6BE2FB5CD6E000CAD73 /* MomentCooldownManager.swift in Sources */,
+				D591C6BF2FB5CD6E000CAD73 /* TodayContextBridge.swift in Sources */,
+				5DAB609D259C1A5C92DB6C5E /* CalendarSafeDate.swift in Sources */,
+				D347D6F7FFE2B22FD00B26CF /* CanIAffordSheet.swift in Sources */,
+				C631394C553819E4D50F9166 /* CategoryMiniCard.swift in Sources */,
+				73A9611CD39031A439E733D2 /* ChatBubble.swift in Sources */,
+				7C2E9B4D1A85F3067E48C910 /* ChatView.swift in Sources */,
+				5B9F3C720D4E8A1693F2E047 /* ChatViewModel.swift in Sources */,
+				933836F60FCAB2B61114195B /* ContentView.swift in Sources */,
+				84E4A1445D80CF86BEDD7083 /* DayOfMonthPicker.swift in Sources */,
+				D5D574AC2FB5FA44007F3971 /* GeminiLLMProvider.swift in Sources */,
+				D5D574AD2FB5FA44007F3971 /* GeminiAPIConfig.swift in Sources */,
+				C0DE00000000000000000102 /* SolomonFinancialConsistency.swift in Sources */,
+				DF598FBFCA8CEF03392F0E0E /* DemoDataGenerator.swift in Sources */,
+				7F4542343DF368875C133F49 /* EmailParserSheet.swift in Sources */,
+				59C5822F17118E960FCFAC53 /* GoalEditView.swift in Sources */,
+				5E3724E5256170BBE25D3AB3 /* GoalsListView.swift in Sources */,
+				DD1D768E52C030B6EFCF0E6B /* HapticManager.swift in Sources */,
+				92588C40D72A2247362B03EE /* IconContainer.swift in Sources */,
+				4CFB9807F82F637BA84086C1 /* IngestionToast.swift in Sources */,
+				85D96B725539B7E5060791DB /* Logger+Solomon.swift in Sources */,
+				85098BC54237FB5A053B3116 /* ManualTransactionView.swift in Sources */,
+				54DC2353C6113476993C7521 /* ModelDownloadService.swift in Sources */,
+				6E56CBC44B52886EE97A64B0 /* ModelDownloadView.swift in Sources */,
+				CDC1668ADAD51BF8FD8B5CB3 /* MomentCard.swift in Sources */,
+				6FDA434CA2D20C69813B3F2D /* NeonProgressBar.swift in Sources */,
+				1955BFBA7EAE6998FB5C0B70 /* NotificationIngestionService.swift in Sources */,
+				B68A42C351393E470690854D /* ObligationEditView.swift in Sources */,
+				9F81B44F88129E7C134ADE75 /* OnboardingContainerView.swift in Sources */,
+				D50CB8A9B667905C15428B39 /* OnboardingScreen1Welcome.swift in Sources */,
+				B317E961158052D5B7FBEEFA /* OnboardingScreen2Identity.swift in Sources */,
+				B2C3F42D29D51DD5C862606A /* OnboardingScreen3Income.swift in Sources */,
+				F122839E1634141FD145059C /* OnboardingScreen4Bank.swift in Sources */,
+				1DDF7F0B2DB26A7C360A23C7 /* OnboardingScreen5Obligations.swift in Sources */,
+				EE386D5AAB19CD8E5FF0703F /* OnboardingScreen6Goal.swift in Sources */,
+				42425D4C63034FC9F85A2B6E /* OnboardingScreen7Permissions.swift in Sources */,
+				423AF226F7FEF97A91F39AD1 /* OnboardingScreen8Processing.swift in Sources */,
+				F90393C3C1C2C4821013C391 /* OnboardingScreen9WowMoment.swift in Sources */,
+				2618EC6AFC19C617050162A0 /* OnboardingState.swift in Sources */,
+				91FD7D9B05F84D694C033B36 /* OnboardingStepDots.swift in Sources */,
+				E54B40F2001EA8B8BFBE79FE /* PermissionCard.swift in Sources */,
+				257FC69CC340BB809C4CA96F /* ProcessingTaskRow.swift in Sources */,
+				625ADA69F1C3BD1ED55BF0AF /* ProfileEditView.swift in Sources */,
+				397E465A4637817610A13C8C /* SelectableChip.swift in Sources */,
+				208BCAD98C0DE0939D99B7BE /* SettingsView.swift in Sources */,
+				8E61CBAC0C07A5C3BF504D5D /* ShortcutSetupView.swift in Sources */,
+				A7E0A8E8CFDEF2B4A81EB7B7 /* SolomonApp.swift in Sources */,
+				62BE4925630DDC4A57D81CC5 /* SolomonButton.swift in Sources */,
+				E9221AA054F6F559F3D52EFB /* SolomonColors.swift in Sources */,
+				EDDF9228A6DFA63707205257 /* SolomonDefaults.swift in Sources */,
+				F0228A13F5ABE28B83B66DA1 /* SolomonDesignKit.swift in Sources */,
+				B32D62041CBC4B4DE4A42E9E /* SolomonSpacing.swift in Sources */,
+				2F6BDE0455922CC0F1B8DFC6 /* SolomonTextInput.swift in Sources */,
+				633FF273F4F7F70FD927EBE4 /* SolomonToggle.swift in Sources */,
+				58C719D5E4C6AD6C3392CBF5 /* SolomonTypography.swift in Sources */,
+				F818BB895BB7A18B03749817 /* SpiralAlertView.swift in Sources */,
+				171384A1467AFA6E5A620250 /* StandardSheet.swift in Sources */,
+				C9F207098BC574B5930C9648 /* StateViews.swift in Sources */,
+				FBEE2E74FBD39D355C500EAB /* StatusBadge.swift in Sources */,
+				D591C6C12FB5CDC5000CAD73 /* CategoryLimitsView.swift in Sources */,
+				5BA8901B657B1EAF9107D276 /* SubscriptionAuditView.swift in Sources */,
+				A1150A2CFD89191193A8DC40 /* SubscriptionEditView.swift in Sources */,
+				346D05573AC1082AB8B95A40 /* SuspiciousTransactionsView.swift in Sources */,
+				A81390EE2306A9787435B1B8 /* TodayView.swift in Sources */,
+				088C2B567E1BA6DC847BC65D /* TodayViewModel.swift in Sources */,
+				6BF58692D0A1EBB5004510F3 /* WalletView.swift in Sources */,
+			
+				BD5F27DC716C81CD46DAB9D3 /* SupertonicHelper.swift in Sources */,
+				3FBB875DF229F9080BA6F287 /* SolomonTTS.swift in Sources */,
+				F30D2E5798F7C66CF81CCECB /* EnableBankingModels.swift in Sources */,
+				623BCA63404B008713DBC167 /* EnableBankingConfig.swift in Sources */,
+				49D71E1B56908AEAA968EBC0 /* EnableBankingClient.swift in Sources */,
+				479E85C544CCC3B5BC47A986 /* BankConnectionService.swift in Sources */,
+				E5B134B1A8E3A177F2C8E481 /* ConnectBankView.swift in Sources */,);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B43D197548EE4DB893B812BE /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				C0DE00000000000000000104 /* SolomonPriorityScenarioTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		14FDC3913FCAB661D44810ED /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 61D5E9E5393B5BBA45DADC19 /* SolomonApp */;
+			targetProxy = B1565ECF9AB61ADDCB85514C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		29523C5324E4876F069A5D30 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = CWUAV28RP6;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ro.solomon.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SolomonApp.app/SolomonApp";
+			};
+			name = Release;
+		};
+		901250D822A52331E53F3253 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = CWUAV28RP6;
+				INFOPLIST_FILE = SolomonApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ro.solomon.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		B30BBB8E59D6D4AAAC29CBA7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		D0F65420A1F00E354C3CEB3F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = CWUAV28RP6;
+				INFOPLIST_FILE = SolomonApp/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0.0;
+				PRODUCT_BUNDLE_IDENTIFIER = ro.solomon.app;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		DD7A5731D1E48A6644DC8F7E /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGNING_ALLOWED = YES;
+				CODE_SIGNING_REQUIRED = YES;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = CWUAV28RP6;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = ro.solomon.app.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SolomonApp.app/SolomonApp";
+			};
+			name = Debug;
+		};
+		F18BBE05FDE3C76BDC082422 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_PREVIEWS = YES;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_STRICT_CONCURRENCY = complete;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		0A05BA149A4160E0C1D108F0 /* Build configuration list for PBXProject "SolomonApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B30BBB8E59D6D4AAAC29CBA7 /* Debug */,
+				F18BBE05FDE3C76BDC082422 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		7630C362728CB1D5EBE697D0 /* Build configuration list for PBXNativeTarget "SolomonAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DD7A5731D1E48A6644DC8F7E /* Debug */,
+				29523C5324E4876F069A5D30 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		8ED51839AFEAE9532B1804FD /* Build configuration list for PBXNativeTarget "SolomonApp" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				901250D822A52331E53F3253 /* Debug */,
+				D0F65420A1F00E354C3CEB3F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		143FF02EF4FA84ED1A8BA28B /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+		1B2ADF75B50E706D3DF60898 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+		485A04A92255FF5B72BF7FAC /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+		499C807049BFB42AEBCCFEED /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+		642AA081B99927FA9FAB6703 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+		AF5E315729466A167D47141E /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+		B2C82EA2D42FC3AC19A77261 /* XCLocalSwiftPackageReference "." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = .;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		43B54C4AE4029409A7047EB0 /* XCRemoteSwiftPackageReference "onnxruntime-swift-package-manager" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/microsoft/onnxruntime-swift-package-manager.git";
+			requirement = {
+				kind = upToNextMajorVersion;
+				minimumVersion = 1.16.0;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		6236F2CD4D7D3B7FE04F0EA2 /* onnxruntime */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 43B54C4AE4029409A7047EB0 /* XCRemoteSwiftPackageReference "onnxruntime-swift-package-manager" */;
+			productName = onnxruntime;
+		};
+		45D90AE14D7C234DF020F914 /* SolomonWeb */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SolomonWeb;
+		};
+		6B97E4ED89D3AA32FF0AA7E0 /* SolomonAnalytics */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SolomonAnalytics;
+		};
+		773F50611C5BAC7B562BF697 /* SolomonMoments */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SolomonMoments;
+		};
+		94F869603C449230B31147B4 /* SolomonLLM */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SolomonLLM;
+		};
+		BD0D5B55647B67EF110D8AEB /* SolomonStorage */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SolomonStorage;
+		};
+		E6FA7A720C0E2FB86AD27580 /* SolomonEmail */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SolomonEmail;
+		};
+		EA0B87319B2DF28D5AE29C61 /* SolomonCore */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SolomonCore;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 1B8C6A51054B0CF3B9D778EA /* Project object */;
+}

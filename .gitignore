@@ -46,8 +46,13 @@ GoogleService-Info.plist
 *.mlx
 *.safetensors
 *.gguf
+*.onnx
 Models/
 .cache/
+
+# Large binary assets (ONNX voice models, build screenshots)
+SolomonApp/Resources/Supertonic/onnx/
+.build_screenshot/
 
 # IDE
 .vscode/

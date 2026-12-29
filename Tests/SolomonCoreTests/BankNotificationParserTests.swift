@@ -62,6 +62,36 @@ import Foundation
         #expect(tx?.amount.amount == 45)
     }
 
+    @Test func ingCompactWalletNotificationFromLockScreen() {
+        let raw = """
+        ING Romania
+        Lidl
+        71,12 RON
+        """
+
+        #expect(BankNotificationParser.looksLikeBankNotification(raw) == true)
+        let tx = BankNotificationParser.parse(raw: raw)
+
+        #expect(tx != nil)
+        #expect(tx?.amount.amount == 71)
+        #expect(tx?.merchant == "Lidl")
+        #expect(tx?.category == .foodGrocery)
+        #expect(tx?.direction == .outgoing)
+    }
+
+    @Test func homeBankAuthorizedTransactionFromLockScreen() {
+        let raw = "Ai autorizat tranzactia de 71.12 RON la LIDL RO-174 din contul 999919051147 in 22-05-2026. Sold: 16.04 RON."
+
+        #expect(BankNotificationParser.looksLikeBankNotification(raw) == true)
+        let tx = BankNotificationParser.parse(raw: raw)
+
+        #expect(tx != nil)
+        #expect(tx?.amount.amount == 71)
+        #expect(tx?.merchant == "Lidl")
+        #expect(tx?.category == .foodGrocery)
+        #expect(tx?.direction == .outgoing)
+    }
+
     // MARK: - Raiffeisen Bank
 
     @Test func raiffeisenPlataCard() {

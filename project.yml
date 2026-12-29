@@ -104,3 +104,20 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: ro.solomon.app.tests
+
+schemes:
+  SolomonApp:
+    build:
+      targets:
+        SolomonApp: all
+    run:
+      config: Debug
+      preActions:
+        - name: Solomon personal
+          settingsTarget: SolomonApp
+          script: |
+            /bin/bash "$SRCROOT/Scripts/PreparePersonalGemini.sh"
+    test:
+      config: Debug
+      targets:
+        - SolomonAppTests

@@ -16,6 +16,10 @@ public enum TransactionSource: String, Codable, Sendable, Hashable {
     case derivedFromObligation = "derived_from_obligation"
     /// Tranzacție parsată din notificarea push a unei bănci (via iOS Shortcuts).
     case notificationParsed = "notification_parsed"
+    /// Tranzacție importată oficial dintr-o automatizare Apple Pay / Wallet via App Intents.
+    case applePayShortcut = "apple_pay_shortcut"
+    /// Tranzacție citită direct din contul bancar prin Open Banking (Enable Banking).
+    case bankConnection = "bank_connection"
 }
 
 /// O tranzacție financiară individuală — cărămida pe care toată analiza Solomon o folosește.

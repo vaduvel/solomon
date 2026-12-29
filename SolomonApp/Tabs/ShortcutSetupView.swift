@@ -2,11 +2,11 @@ import SwiftUI
 
 // MARK: - ShortcutSetupView
 //
-// Ghid pas-cu-pas pentru conectarea băncilor via iOS Shortcuts.
-// Userul creează o automatizare care trimite notificările bancare
-// la Solomon prin URL scheme `solomon://transaction?raw=...`
+// Ghid pas-cu-pas pentru Apple Pay / Wallet via iOS Shortcuts.
+// Userul creează o automatizare care cheamă App Intent-ul nativ
+// `ImportApplePayTransactionIntent`, fără URL scheme fragil.
 //
-// Accesibil din: Settings → Conectează banca
+// Accesibil din: Settings → Conectează Apple Pay
 //
 // Redesenat 1:1 cu Solomon DS (Claude Design): MeshBackground, SolHeroCard,
 // SolInsightCard, SolListCard cu pași numerotați, SolPrimaryButton.
@@ -33,19 +33,24 @@ struct ShortcutSetupView: View {
             icon: "app.badge"
         ),
         SetupStep(
-            title: "Apasă „+\" creează shortcut nou",
-            detail: "În tab-ul Automation, apasă „+\" și alege Personal Automation.",
+            title: "Creează o automatizare",
+            detail: "În tab-ul Automation, apasă „+\" și alege Transaction / Wallet. Dacă nu apare, folosește trigger-ul Notification pentru banca ta.",
             icon: "plus.square.on.square"
         ),
         SetupStep(
-            title: "Adaugă acțiunea „When notification\"",
-            detail: "Selectează trigger-ul „Notification\" și alege aplicația băncii.",
-            icon: "bell.badge"
+            title: "Alege acțiunea Solomon",
+            detail: "Caută „Solomon” și selectează „Importă notificare bancară”. Asta înlocuiește complet pasul Open URL.",
+            icon: "creditcard.and.123"
         ),
         SetupStep(
-            title: "Wire-uire la Solomon",
-            detail: "Adaugă „Open URL\" cu solomon://transaction?raw=[Notification Content].",
-            icon: "link"
+            title: "Leagă textul extras",
+            detail: "În câmpul „Text notificare”, pune rezultatul din „Extract Text from Image”. Solomon extrage singur suma, comerciantul și categoria.",
+            icon: "slider.horizontal.3"
+        ),
+        SetupStep(
+            title: "Rulează fără întrebare",
+            detail: "Dezactivează „Ask Before Running”, ca plata să intre automat în Solomon după Apple Pay.",
+            icon: "bolt.badge.automatic"
         )
     ]
 
@@ -69,6 +74,7 @@ struct ShortcutSetupView: View {
                         whyInsight
                         stepsHeader
                         stepsList
+                        troubleshootingInsight
                         ctaButtons
                     }
                     .padding(.horizontal, SolSpacing.screenHorizontal)
@@ -103,7 +109,7 @@ struct ShortcutSetupView: View {
                     .foregroundStyle(Color.solMintExact)
                     .tracking(1.4)
                     .textCase(.uppercase)
-                Text("Conectează banca prin Shortcut")
+                Text("Conectează Apple Pay Shortcut")
                     .font(.system(size: 22, weight: .semibold))
                     .foregroundStyle(Color.white)
                     .tracking(-0.4)
@@ -124,13 +130,13 @@ struct ShortcutSetupView: View {
             VStack(alignment: .leading, spacing: 6) {
                 SolHeroLabel("AUTOMATIZARE NATIVĂ · IOS")
 
-                Text("Ascult automat")
+                Text("Prind plățile")
                     .font(.system(size: 28, weight: .semibold))
                     .foregroundStyle(Color.white)
                     .tracking(-0.6)
                     .padding(.top, 4)
 
-                Text("Solomon ascultă notificările bancare automat — fără să mai introduci nimic manual.")
+                Text("Solomon primește plățile Apple Pay printr-o acțiune nativă în Shortcuts — fără să mai introduci totul manual.")
                     .font(.system(size: 14))
                     .foregroundStyle(Color.white.opacity(0.7))
                     .lineSpacing(2)
@@ -161,13 +167,13 @@ struct ShortcutSetupView: View {
     }
 
     private var whyInsightAttributedText: Text {
-        var attr = AttributedString("Notificările tale nu părăsesc telefonul. iOS Shortcuts e o funcție nativă Apple — Solomon doar primește textul prin URL scheme și îl procesează ")
+        var attr = AttributedString("Datele tale nu părăsesc telefonul pentru import. iOS Shortcuts cheamă o acțiune nativă Solomon — noi salvăm tranzacția și o procesăm ")
         attr.foregroundColor = .white.opacity(0.85)
         var local = AttributedString("local")
         local.foregroundColor = .solBlueExact
         local.font = .system(size: 14, weight: .medium)
         attr += local
-        var rest = AttributedString(", on-device. Nimic în cloud.")
+        var rest = AttributedString(", on-device. Nu citim parola băncii și nu vedem soldul real fără bank sync.")
         rest.foregroundColor = .white.opacity(0.85)
         attr += rest
         return Text(attr)
@@ -181,6 +187,21 @@ struct ShortcutSetupView: View {
                     SolHairlineDivider()
                 }
             }
+        }
+    }
+
+    private var troubleshootingInsight: some View {
+        SolInsightCard(
+            icon: "exclamationmark.triangle",
+            label: "DACĂ APARE EROAREA",
+            timestamp: "Niciun URL specificat",
+            accent: .amber
+        ) {
+            Text("Shortcut-ul încearcă să deschidă un URL gol. Șterge acțiunile „Encode URL”, „Text” și „Open URL”, apoi adaugă acțiunea nativă Solomon „Importă notificare bancară”.")
+                .font(.system(size: 13))
+                .foregroundStyle(Color.white.opacity(0.82))
+                .lineSpacing(2)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

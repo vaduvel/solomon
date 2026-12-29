@@ -30,7 +30,14 @@ public final class TemplateLLMProvider: LLMProvider, @unchecked Sendable {
             return "Solomon procesează datele tale."
         }
 
-        let momentType = (dict["moment_type"] as? String)?.lowercased() ?? "unknown"
+        // Dacă contextul are cheia "q" (format chat din ChatViewModel),
+        // îl tratăm ca moment "chat" și extragem câmpurile relevante.
+        let momentType: String
+        if let qKey = dict["q"] as? String, !qKey.isEmpty {
+            momentType = "chat"
+        } else {
+            momentType = (dict["moment_type"] as? String)?.lowercased() ?? "unknown"
+        }
         let userBlock = dict["user"] as? [String: Any]
         let name = (userBlock?["name"] as? String) ?? "prietene"
         let address = (userBlock?["addressing"] as? String) ?? "tu"
@@ -46,7 +53,8 @@ public final class TemplateLLMProvider: LLMProvider, @unchecked Sendable {
         case "subscription_audit":    response = renderSubscriptionAudit(dict, name: name, formal: isFormal)
         case "spiral_alert":          response = renderSpiralAlert(dict, name: name, formal: isFormal)
         case "weekly_summary":        response = renderWeeklySummary(dict, name: name, formal: isFormal)
-        default:                      response = "Solomon analizează."
+        case "chat":                  response = renderChat(dict, name: name, formal: isFormal)
+        default:                      response = "Văd că ai \(0) RON disponibili. Încearcă din nou pentru un răspuns complet."
         }
 
         // Trim la maxWords dacă a depășit
@@ -257,6 +265,52 @@ public final class TemplateLLMProvider: LLMProvider, @unchecked Sendable {
             msg += " 🎉 \(w)"
         }
         return msg
+    }
+
+    // MARK: - Chat (fallback când Gemma nu e loaded)
+    // Voce first-person — Solomon vorbește din perspectiva sa, nu ca un asistent extern.
+
+    private func renderChat(_ ctx: [String: Any], name: String, formal: Bool) -> String {
+        let safeToSpend = (ctx["safe_to_spend"] as? Int) ?? 0
+        let perDay = (ctx["per_day"] as? Int) ?? 0
+        let daysUntilPayday = (ctx["days_until_payday"] as? Int) ?? 0
+        // Suportă atât cheia "question" (momente) cât și "q" (format chat ChatViewModel)
+        let question = (ctx["q"] as? String) ?? (ctx["question"] as? String) ?? ""
+        let q = question.lowercased()
+
+        // Răspunsuri contextuale cu voce first-person
+        if q.contains("cât") && (q.contains("cheltuit") || q.contains("cheltuiel")) {
+            return "Aș vrea să-ți arăt exact unde s-au dus banii, dar pentru asta am nevoie de Gemma 4 E2B activată. Mergi în Setări și descarcă modelul — merită."
+        }
+        if q.contains("pot") || q.contains("permit") || q.contains("afford") {
+            if safeToSpend > 0 {
+                return "Cred că poți. Văd \(safeToSpend) RON disponibili acum — \(perDay) RON/zi până la salariu. Depinde de ce anume, dar cifrele spun da."
+            }
+            return "Aș verifica mai întâi în secțiunea \"Pot să-mi permit?\" — calculez exact acolo, cu toate obligațiile la zi."
+        }
+        if q.contains("salari") || q.contains("salariu") || q.contains("zile") && q.contains("salariu") {
+            if daysUntilPayday > 0 {
+                return "Salariul vine în \(daysUntilPayday) \(daysUntilPayday == 1 ? "zi" : "zile"). Până atunci am rezervat \(safeToSpend) RON — \(perDay) RON pe zi."
+            }
+            return "Salariul ar trebui să intre în curând. Disponibil acum: \(safeToSpend) RON."
+        }
+        if q.contains("economis") || q.contains("strâng") || q.contains("pun de-o parte") {
+            if perDay > 0 {
+                let weekly = perDay * 7
+                return "Dacă păstrezi \(perDay) RON/zi fără să atingi, în 7 zile aduni \(weekly) RON. Nu e mult, dar e un obicei real."
+            }
+        }
+        if q.contains("obligat") || q.contains("rate") || q.contains("facturi") {
+            let obligations = (ctx["obligations_remaining"] as? Double).flatMap { Int($0) } ?? 0
+            if obligations > 0 {
+                return "Văd \(obligations) RON în obligații până la salariu. Le-am scos deja din calculul tău disponibil."
+            }
+        }
+        // Fallback generic cu contextul financiar
+        if safeToSpend > 0 {
+            return "Văd \(safeToSpend) RON disponibili — \(perDay) RON/zi pentru \(daysUntilPayday) \(daysUntilPayday == 1 ? "zi" : "zile"). Încearcă din nou pentru un răspuns mai detaliat."
+        }
+        return "Procesez datele tale financiare. Încearcă din nou."
     }
 
     // MARK: - Helpers

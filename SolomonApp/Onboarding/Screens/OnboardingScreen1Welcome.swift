@@ -91,7 +91,7 @@ struct OnboardingScreen1Welcome: View {
                         Image(systemName: "lock.shield.fill")
                             .font(.system(size: 11, weight: .medium))
                             .foregroundStyle(Color.solMintLight)
-                        Text("100% pe telefonul tău. Datele nu pleacă nicăieri.")
+                        Text("Bugetul e pe telefon. Când ceri ajutor, Gemini răspunde online.")
                             .font(.system(size: 11, weight: .regular))
                             .foregroundStyle(Color.white.opacity(0.45))
                             .tracking(0.2)

@@ -10,6 +10,7 @@ import SwiftUI
 struct AlertsSheet: View {
 
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     let moments: [DisplayMoment]
     let currentMoment: DisplayMoment?
@@ -84,6 +85,8 @@ struct AlertsSheet: View {
             Capsule()
                 .fill(Color.white.opacity(0.18))
                 .frame(width: 36, height: 5)
+                .scaleEffect(reduceMotion ? 1.0 : 0.98)
+                .animation(.easeInOut(duration: 1.6).repeatForever(autoreverses: true), value: moments.count)
             Spacer()
         }
     }
@@ -158,6 +161,7 @@ struct AlertsSheet: View {
         let accent = accentForMoment(moment)
         let titleColor = dimmed ? Color.white.opacity(0.85) : Color.white
         let bodyColor = dimmed ? Color.white.opacity(0.55) : Color.white.opacity(0.7)
+        let noMotion = reduceMotion
 
         Button {
             Haptics.light()
@@ -203,8 +207,15 @@ struct AlertsSheet: View {
                     .stroke(alertCardStroke(accent: accent, dimmed: dimmed), lineWidth: 1)
             )
             .shadow(color: Color.black.opacity(0.3), radius: 8, x: 0, y: 4)
+            .transition(.asymmetric(insertion: .move(edge: .trailing).combined(with: .opacity), removal: .opacity))
+            .scaleEffect(reduceMotion ? 1.0 : 0.997)
         }
         .buttonStyle(.plain)
+        .scrollTransition(.animated.threshold(.visible(0.2))) { content, phase in
+            content
+                .opacity(noMotion ? 1 : (phase.isIdentity ? 1 : 0.85))
+                .scaleEffect(noMotion ? 1.0 : (phase.isIdentity ? 1.0 : 0.995))
+        }
     }
 
     @ViewBuilder
@@ -294,3 +305,4 @@ struct AlertsSheet: View {
     )
     .preferredColorScheme(.dark)
 }
+

@@ -6,20 +6,27 @@ import MLX
 import MLXLLM
 import MLXLMCommon
 import MLXHuggingFace
+import CoreImage        // CIImage(data:) pentru input imagine în generate()
 @preconcurrency import HuggingFace
 @preconcurrency import Tokenizers
+// MLXVLM înregistrează VLMModelFactory → necesar pentru Gemma 4 multimodal
+// Importat condiționat: dacă nu e disponibil (build config vechi), text-only funcționează
+#if canImport(MLXVLM)
+import MLXVLM
+#endif
 #endif
 
 // MARK: - MLXLLMProvider
 //
-// Provider on-device pentru Gemma 4 (E2B / E4B) folosind MLX Swift via shareup/mlx-swift-lm.
+// Provider on-device pentru Gemma 4 E2B (text + vision) folosind MLX Swift.
 // Apple-native, optimizat Metal/Apple Silicon.
 //
-// Modele recomandate:
-//   - "mlx-community/gemma-2-2b-it-4bit"     ~1.5GB → iPhone 14+ (calibrare → E2B)
-//   - "mlx-community/gemma-2-9b-it-4bit"     ~5.0GB → iPhone 15 Pro+ (production → E4B)
+// Model principal:
+//   - "unsloth/gemma-4-E2B-it-UD-MLX-4bit"  ~3GB · iPhone 13 Pro+ · PLE layers bf16 (fix quantization)
 //
-// Calibrarea (system prompts, JSON contexts, max words) e identică între cele 2 modele.
+// Alternative (text-only):
+//   - "mlx-community/Llama-3.2-3B-Instruct-4bit"   ~1.8GB · calitate excelentă română
+//   - "mlx-community/Phi-3.5-mini-instruct-4bit"    ~2.1GB · Microsoft, bun pentru instrucțiuni
 
 public actor MLXLLMProvider: LLMProvider {
 
@@ -33,31 +40,45 @@ public actor MLXLLMProvider: LLMProvider {
         public let temperature: Float
         public let topP: Float
 
-        public static let gemmaE2B = Config(
-            modelId: "mlx-community/gemma-2-2b-it-4bit",
-            displayName: "Gemma 2 (2B)",
-            approximateSizeBytes: 1_550_000_000,
-            maxTokens: 200,
+        /// Gemma 4 E2B — model multimodal principal (text + vision).
+        /// ~3 GB, PLE layers bf16 (Unsloth fix), suportat nativ MLX 3.31.3.
+        /// Recomandat iPhone 13 Pro+ (6GB RAM).
+        public static let gemma4E2B = Config(
+            modelId: "unsloth/gemma-4-E2B-it-UD-MLX-4bit",
+            displayName: "Gemma 4 E2B",
+            approximateSizeBytes: 3_000_000_000,
+            maxTokens: 220,
             temperature: 0.4,
             topP: 0.9
         )
 
+        /// Llama 3.2 3B — model text-only, calitate excelentă în română, 1.81 GB.
+        /// maxTokens redus la 150 pentru a limita KV cache și presiunea pe RAM (iPhone 13 Pro).
+        public static let gemmaE2B = Config(
+            modelId: "mlx-community/Llama-3.2-3B-Instruct-4bit",
+            displayName: "Llama 3.2 3B",
+            approximateSizeBytes: 1_810_000_000,
+            maxTokens: 150,
+            temperature: 0.4,
+            topP: 0.9
+        )
+
+        /// Phi-3.5 Mini — model alternativ Microsoft, 2.15 GB.
         public static let gemmaE4B = Config(
-            modelId: "mlx-community/gemma-2-9b-it-4bit",
-            displayName: "Gemma 2 (9B)",
-            approximateSizeBytes: 5_200_000_000,
+            modelId: "mlx-community/Phi-3.5-mini-instruct-4bit",
+            displayName: "Phi-3.5 Mini",
+            approximateSizeBytes: 2_150_000_000,
             maxTokens: 240,
             temperature: 0.4,
             topP: 0.9
         )
 
-        /// Gemma 3 4B — raport calitate/RAM optim: mai bun decât 2B, accesibil pe iPhone 15 Pro+.
-        /// Model: mlx-community/gemma-3-4b-it-4bit (~2.8 GB)
+        /// Gemma 2 2B — fallback mic și stabil. ~1.5 GB, testat pe iPhone 13 Pro.
         public static let gemma3_4b = Config(
-            modelId: "mlx-community/gemma-3-4b-it-4bit",
-            displayName: "Gemma 3 (4B)",
-            approximateSizeBytes: 2_800_000_000,
-            maxTokens: 220,
+            modelId: "mlx-community/gemma-2-2b-it-4bit",
+            displayName: "Gemma 2 2B",
+            approximateSizeBytes: 1_500_000_000,
+            maxTokens: 200,
             temperature: 0.4,
             topP: 0.9
         )
@@ -97,7 +118,7 @@ public actor MLXLLMProvider: LLMProvider {
 
     // MARK: - Init
 
-    public init(config: Config = .gemmaE2B) {
+    public init(config: Config = .gemma4E2B) {
         self.config = config
     }
 
@@ -115,16 +136,27 @@ public actor MLXLLMProvider: LLMProvider {
         #if canImport(MLXLLM) && canImport(MLXLMCommon)
         do {
             state = .downloading(progress: 0.0)
-            let configuration = ModelConfiguration(id: config.modelId)
 
-            // Folosim macro-urile MLXHuggingFace pentru download + tokenizer
-            let container = try await #huggingFaceLoadModelContainer(
-                configuration: configuration,
-                progressHandler: { progress in
+            // Faza 1 — Descărcare cu progres real la nivel de octeți
+            let downloader = MLXModelDownloader()
+            let localDir = try await downloader.modelDirectory(for: config.modelId)
+            try await downloader.ensureModelDownloaded(
+                modelId: config.modelId,
+                progress: { progress in
                     Task { [weak self] in
-                        await self?.updateProgress(progress.fractionCompleted)
+                        await self?.updateProgress(progress)
                     }
                 }
+            )
+
+            // Faza 2 — Încarcă modelul din directorul local (zero network)
+            // loadModelContainer auto-rutează via ModelFactoryRegistry:
+            //   model_type "gemma4" → VLMModelFactory (MLXVLM)
+            //   model_type "llama" / "phi3" / "gemma" → LLMModelFactory (MLXLLM)
+            state = .downloading(progress: 0.99)
+            let container = try await loadModelContainer(
+                from: localDir,
+                using: #huggingFaceTokenizerLoader()
             )
             modelContainer = container
             state = .loaded
@@ -150,12 +182,23 @@ public actor MLXLLMProvider: LLMProvider {
         state = .notDownloaded
     }
 
-    // MARK: - LLMProvider — generate
+    // MARK: - LLMProvider — generate (text only)
 
     public func generate(
         systemPrompt: String,
         userContext: String,
         maxWords: Int
+    ) async throws -> String {
+        try await generate(systemPrompt: systemPrompt, userContext: userContext, maxWords: maxWords, imageData: nil)
+    }
+
+    // MARK: - Multimodal generate (text + optional image)
+
+    public func generate(
+        systemPrompt: String,
+        userContext: String,
+        maxWords: Int,
+        imageData: Data?
     ) async throws -> String {
         #if canImport(MLXLLM) && canImport(MLXLMCommon)
         guard let container = modelContainer else {
@@ -165,10 +208,9 @@ public actor MLXLLMProvider: LLMProvider {
         let chatPrompt = """
         \(systemPrompt)
 
-        Context (JSON):
         \(userContext)
 
-        Răspuns (max \(maxWords) cuvinte, în română):
+        Solomon:
         """
 
         let parameters = GenerateParameters(
@@ -176,36 +218,65 @@ public actor MLXLLMProvider: LLMProvider {
             topP: config.topP
         )
 
-        let result = try await container.perform { context in
-            let userInput = UserInput(prompt: .text(chatPrompt))
-            let lmInput = try await context.processor.prepare(input: userInput)
-
-            var output = ""
-            let stream = try MLXLMCommon.generate(
-                input: lmInput,
-                parameters: parameters,
-                context: context
-            )
-            for await item in stream {
-                switch item {
-                case .chunk(let text):
-                    output += text
-                    let wordCount = output.split { $0.isWhitespace }.count
-                    if wordCount > maxWords + 30 {
-                        return output
+        // Încearcă de două ori — primul inference poate produce output gol
+        // din cauza Metal shader warm-up sau EOS sampling imediat.
+        // Al doilea attempt prinde modelul deja cald și reușește consistent.
+        var lastError: Error = LLMError.emptyResponse
+        for attempt in 0..<2 {
+            do {
+                let result = try await container.perform { context in
+                    // Construim UserInput — cu sau fără imagine
+                    let userInput: UserInput
+                    #if canImport(MLXVLM)
+                    // MLXVLM disponibil: Gemma 4 VLM poate procesa imaginea direct
+                    if let imageData, let ciImage = CIImage(data: imageData) {
+                        userInput = UserInput(prompt: .text(chatPrompt), images: [.ciImage(ciImage)])
+                    } else {
+                        userInput = UserInput(prompt: .text(chatPrompt))
                     }
-                case .info, .toolCall:
-                    continue
-                @unknown default:
+                    #else
+                    // Text-only fallback (MLXVLM indisponibil)
+                    userInput = UserInput(prompt: .text(chatPrompt))
+                    #endif
+
+                    let lmInput = try await context.processor.prepare(input: userInput)
+
+                    var output = ""
+                    let stream = try MLXLMCommon.generate(
+                        input: lmInput,
+                        parameters: parameters,
+                        context: context
+                    )
+                    for await item in stream {
+                        switch item {
+                        case .chunk(let text):
+                            output += text
+                            let wordCount = output.split { $0.isWhitespace }.count
+                            if wordCount > maxWords + 30 {
+                                return output
+                            }
+                        case .info, .toolCall:
+                            continue
+                        @unknown default:
+                            continue
+                        }
+                    }
+                    return output
+                }
+
+                let trimmed = result.trimmingCharacters(in: .whitespacesAndNewlines)
+                if !trimmed.isEmpty { return trimmed }
+                // Output gol — retry dacă mai avem attempts
+                lastError = LLMError.emptyResponse
+            } catch {
+                lastError = error
+                if attempt == 0 {
+                    // Retry o singură dată pe eroare tranzitorie
                     continue
                 }
             }
-            return output
         }
-
-        let trimmed = result.trimmingCharacters(in: .whitespacesAndNewlines)
-        if trimmed.isEmpty { throw LLMError.emptyResponse }
-        return trimmed
+        throw lastError
         #else
         throw LLMError.modelNotLoaded
         #endif

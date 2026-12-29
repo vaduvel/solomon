@@ -35,6 +35,7 @@ struct WalletView: View {
     @State private var showAddSubscription = false
     @State private var editingObligation: Obligation?
     @State private var editingSubscription: Subscription?
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     var body: some View {
         NavigationStack {
@@ -159,6 +160,8 @@ struct WalletView: View {
         } badge: {
             SolHeroBadge("SAFE TO SPEND", accent: .mint)
         }
+        .opacity(vm.transactions.isEmpty && vm.obligations.isEmpty && vm.subscriptions.isEmpty ? 0.95 : 1)
+        .transition(.scale(scale: 0.98).combined(with: .opacity))
     }
 
     @ViewBuilder
@@ -193,6 +196,8 @@ struct WalletView: View {
                             tail: ". Recuperabili: ", accent: "\(ghost * 12) RON/an", tailEnd: ".")
                 insightActions(primaryTitle: "Vezi audit", primaryAction: { showSubscriptionAudit = true })
             }
+            .transition(.move(edge: .top).combined(with: .opacity))
+            .animation(.snappy(duration: 0.35), value: vm.ghostSavingsPotential)
         } else if !vm.subscriptions.isEmpty {
             SolInsightCard(
                 icon: "sparkles",
@@ -205,6 +210,8 @@ struct WalletView: View {
                             accent: nil, tailEnd: nil)
                 insightActions(primaryTitle: "Vezi tot", primaryAction: { selectedSegment = 1 })
             }
+            .transition(.move(edge: .top).combined(with: .opacity))
+            .animation(.snappy(duration: 0.35), value: vm.ghostSavingsPotential)
         } else {
             SolInsightCard(
                 icon: "sparkles",
@@ -217,6 +224,8 @@ struct WalletView: View {
                             tail: ".", accent: nil, tailEnd: nil)
                 insightActions(primaryTitle: "Adaugă obligație", primaryAction: { showAddObligation = true })
             }
+            .transition(.move(edge: .top).combined(with: .opacity))
+            .animation(.snappy(duration: 0.35), value: vm.ghostSavingsPotential)
         }
     }
 
@@ -259,6 +268,7 @@ struct WalletView: View {
 
     @ViewBuilder
     private var statsGrid: some View {
+        let noMotion = reduceMotion
         let nextObligation = vm.obligations
             .map { (obl: Obligation) -> (Obligation, Int) in (obl, daysUntil(dayOfMonth: obl.dayOfMonth)) }
             .sorted { $0.1 < $1.1 }
@@ -311,6 +321,12 @@ struct WalletView: View {
                 )
             }
         }
+        .opacity(0.999)
+        .scrollTransition(.animated.threshold(.visible(0.15))) { content, phase in
+            content
+                .opacity(noMotion ? 1 : (phase.isIdentity ? 1 : 0.85))
+                .scaleEffect(noMotion ? 1.0 : (phase.isIdentity ? 1.0 : 0.995))
+        }
     }
 
     // MARK: - Custom 3-segment picker (SolPill)
@@ -329,6 +345,7 @@ struct WalletView: View {
             }
             Spacer(minLength: 0)
         }
+        .animation(.spring(response: 0.3, dampingFraction: 0.85), value: selectedSegment)
     }
 
     private var currentSectionTitle: String {
@@ -362,6 +379,7 @@ struct WalletView: View {
 
     @ViewBuilder
     private var obligationsList: some View {
+        let noMotion = reduceMotion
         if vm.obligations.isEmpty {
             emptyStateInsight(
                 text: "Nu ai obligații încă. Adaugă chiria, ratele sau abonamentele tale.",
@@ -373,6 +391,12 @@ struct WalletView: View {
                     if idx > 0 { SolHairlineDivider() }
                     obligationRow(obl)
                 }
+            }
+            .transition(.opacity.combined(with: .scale(scale: 0.995)))
+            .scrollTransition(.animated.threshold(.visible(0.1))) { content, phase in
+                content
+                    .opacity(noMotion ? 1 : (phase.isIdentity ? 1 : 0.9))
+                    .scaleEffect(noMotion ? 1.0 : (phase.isIdentity ? 1.0 : 0.997))
             }
         }
     }
@@ -441,6 +465,7 @@ struct WalletView: View {
 
     @ViewBuilder
     private var subscriptionsList: some View {
+        let noMotion = reduceMotion
         if vm.subscriptions.isEmpty {
             emptyStateInsight(
                 text: "Niciun abonament încă. Solomon le va detecta din emails sau le poți adăuga manual.",
@@ -452,6 +477,12 @@ struct WalletView: View {
                     if idx > 0 { SolHairlineDivider() }
                     subscriptionRow(sub)
                 }
+            }
+            .transition(.opacity.combined(with: .scale(scale: 0.995)))
+            .scrollTransition(.animated.threshold(.visible(0.1))) { content, phase in
+                content
+                    .opacity(noMotion ? 1 : (phase.isIdentity ? 1 : 0.9))
+                    .scaleEffect(noMotion ? 1.0 : (phase.isIdentity ? 1.0 : 0.997))
             }
         }
     }
@@ -523,6 +554,7 @@ struct WalletView: View {
 
     @ViewBuilder
     private var transactionsList: some View {
+        let noMotion = reduceMotion
         if vm.transactions.isEmpty {
             emptyStateInsight(
                 text: "Nu ai tranzacții recente. Adaugă manual prima ta tranzacție sau conectează banca via Shortcuts.",
@@ -534,6 +566,12 @@ struct WalletView: View {
                     if idx > 0 { SolHairlineDivider() }
                     transactionRow(tx)
                 }
+            }
+            .transition(.opacity.combined(with: .scale(scale: 0.995)))
+            .scrollTransition(.animated.threshold(.visible(0.1))) { content, phase in
+                content
+                    .opacity(noMotion ? 1 : (phase.isIdentity ? 1 : 0.9))
+                    .scaleEffect(noMotion ? 1.0 : (phase.isIdentity ? 1.0 : 0.997))
             }
         }
     }
@@ -805,7 +843,14 @@ final class WalletViewModel {
     var transactions: [SolomonCore.Transaction] = []
     /// Salariul real al userului — încărcat din UserProfile pentru calcule corecte.
     /// Fallback la SolomonDefaults dacă profilul lipsește încă (race onboarding ↔ wallet).
-    private var salaryMidRON: Int = SolomonDefaults.salaryMidpointFallbackRON
+    private(set) var salaryMidRON: Int = SolomonDefaults.salaryMidpointFallbackRON
+    private(set) var secondaryIncomeRON: Int = 0
+    private(set) var paydayDay: Int = 28
+    private(set) var hasFinancialProfile: Bool = false
+
+    var totalMonthlyIncomeRON: Int {
+        max(0, salaryMidRON + secondaryIncomeRON)
+    }
 
     private var transactionRepo: (any TransactionRepository)?
     private var obligationRepo: (any ObligationRepository)?

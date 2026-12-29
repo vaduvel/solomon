@@ -50,7 +50,7 @@ struct OnboardingScreen7Permissions: View {
                             icon: "lock.shield.fill",
                             iconAccent: .blue,
                             title: "Date private",
-                            subtitle: "Tot pe device, nicio cloud",
+                            subtitle: "Buget pe telefon, asistent online",
                             isGranted: true
                         )
                     }
@@ -61,7 +61,7 @@ struct OnboardingScreen7Permissions: View {
                         label: "DE CE?",
                         accent: .blue
                     ) {
-                        Text("Notificările te previn la timp, nu post-factum. Datele rămân pe device — Solomon rulează local, fără cloud, fără tracking.")
+                        Text("Notificările te anunță din timp. Când folosești Gemini, mesajele și contextul necesar sau bonul trimis sunt procesate de Google. Folosește date fictive.")
                             .font(.system(size: 13))
                             .foregroundStyle(Color.white.opacity(0.75))
                             .fixedSize(horizontal: false, vertical: true)

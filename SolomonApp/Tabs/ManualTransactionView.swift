@@ -29,6 +29,7 @@ struct ManualTransactionView: View {
 
     @Environment(\.dismiss) private var dismiss
     @Environment(\.managedObjectContext) private var moc
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     // MARK: - Form state
 
@@ -38,6 +39,8 @@ struct ManualTransactionView: View {
     @State private var category: TransactionCategory = .unknown
     @State private var date: Date = Date()
     @State private var description: String = ""
+    @State private var pressedKey: String? = nil
+    @State private var amountBump: Bool = false
 
     @State private var saveError: String?
     @State private var isSaving = false
@@ -89,6 +92,8 @@ struct ManualTransactionView: View {
                     }
                     .opacity((amountValue == 0 || isSaving) ? 0.4 : 1)
                     .disabled(amountValue == 0 || isSaving)
+                    .animation(.spring(response: 0.2, dampingFraction: 0.8), value: isSaving)
+                    .animation(.spring(response: 0.2, dampingFraction: 0.8), value: amountValue)
 
                     SolSecondaryButton("Renunță", fullWidth: true) {
                         dismiss()
@@ -160,7 +165,10 @@ struct ManualTransactionView: View {
                     .foregroundStyle(Color.white)
                     .tracking(-2)
                     .monospacedDigit()
+                    .contentTransition(.numericText(countsDown: false))
+                    .scaleEffect(amountBump ? 1.03 : 1.0)
                     .shadow(color: amountAccent.color.opacity(0.18), radius: 30)
+                    .animation(.spring(response: 0.25, dampingFraction: 0.8), value: amountBump)
 
                 Text("RON")
                     .font(.system(size: 20, weight: .medium))
@@ -185,6 +193,13 @@ struct ManualTransactionView: View {
             RoundedRectangle(cornerRadius: 18, style: .continuous)
                 .stroke(Color.white.opacity(0.08), lineWidth: 1)
         )
+        .onChange(of: amountText) { _, _ in
+            guard !reduceMotion else { return }
+            amountBump = true
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.15) {
+                amountBump = false
+            }
+        }
     }
 
     // MARK: Numpad
@@ -211,7 +226,15 @@ struct ManualTransactionView: View {
     @ViewBuilder
     private func padKey(_ key: String) -> some View {
         Button {
-            tapKey(key)
+            if !key.isEmpty {
+                if !reduceMotion {
+                    pressedKey = key
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.12) {
+                        pressedKey = nil
+                    }
+                }
+                tapKey(key)
+            }
         } label: {
             ZStack {
                 if !key.isEmpty {
@@ -237,9 +260,12 @@ struct ManualTransactionView: View {
                     }
                 }
             }
+            .scaleEffect((!key.isEmpty && pressedKey == key) ? 0.92 : 1.0)
+            .animation(.spring(response: 0.25, dampingFraction: 0.7), value: pressedKey)
             .frame(maxWidth: .infinity, minHeight: 56)
         }
         .buttonStyle(.plain)
+        .sensoryFeedback(.selection, trigger: pressedKey == key)
         .disabled(key.isEmpty)
     }
 
@@ -479,3 +505,4 @@ struct ManualTransactionView: View {
     ManualTransactionView()
         .preferredColorScheme(.dark)
 }
+
